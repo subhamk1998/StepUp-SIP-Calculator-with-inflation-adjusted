@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Step-Up SIP & Lumpsum Wealth Terminal</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            terminal: {
+              950: '#090d16',
+              900: '#0f1623',
+              850: '#151e2e',
+              800: '#1e293b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Tabular numerals to eliminate layout jitter during live slider drags */
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Custom Precision Range Slider */
+    input[type="range"].fintech-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      outline: none;
+      cursor: pointer;
+    }
+    .dark input[type="range"].fintech-slider {
+      background: #1e293b;
+    }
+    input[type="range"].fintech-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #10b981;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(16, 185, 129, 0.45);
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.12s ease;
+    }
+    .dark input[type="range"].fintech-slider::-webkit-slider-thumb {
+      border-color: #0f1623;
+    }
+    input[type="range"].fintech-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.16);
+      background: #059669;
+    }
+    input[type="range"].fintech-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #10b981;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(16, 185, 129, 0.45);
+      cursor: pointer;
+    }
+
+    /* Amber inflation slider accent */
+    input[type="range"].amber-slider::-webkit-slider-thumb {
+      background: #f59e0b;
+      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.45);
+    }
+    input[type="range"].amber-slider::-webkit-slider-thumb:hover {
+      background: #d97706;
+    }
+    input[type="range"].amber-slider::-moz-range-thumb {
+      background: #f59e0b;
+    }
+
+    /* Clean number inputs */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    /* Custom subtle scrollbars */
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .dark .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #334155;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-terminal-950 text-slate-900 dark:text-slate-100 antialiased selection:bg-emerald-500/20 selection:text-emerald-600 transition-colors duration-200">
+
+  <!-- Top Institutional Header -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/90 dark:border-slate-800/90 bg-white/90 dark:bg-terminal-900/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-sm shadow-emerald-500/30 shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941" />
+          </svg>
+        </div>
+        <div class="truncate">
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white truncate">
+              WealthStep Terminal
+            </h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+              Inflation-Adjusted
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Initial Lumpsum + Annual Step-Up SIP Forecaster</p>
+        </div>
+      </div>
+
+      <!-- Right Utility Actions -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Share Scenario Link Button + Popover -->
+        <div class="relative" id="sharePopoverWrapper">
+          <button id="shareLinkBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs shadow-emerald-600/20 transition-colors">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z" />
+            </svg>
+            <span>Share Link</span>
+          </button>
+
+          <!-- Share Popover -->
+          <div id="sharePopover" class="hidden absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-white dark:bg-terminal-900 border border-slate-200 dark:border-slate-700 shadow-2xl p-4 z-50 space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white">Shareable Scenario Link</h3>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">Anyone opening this link sees your exact numbers</p>
+              </div>
+              <button id="closeSharePopover" type="button" aria-label="Close share popover" class="p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              <input id="shareUrlInput" type="text" readonly value=""
+                class="w-full px-2.5 py-2 text-[11px] font-mono bg-slate-50 dark:bg-terminal-850 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-700 dark:text-slate-200 outline-none select-all">
+              <button id="copyPopoverUrlBtn" type="button" class="shrink-0 px-3 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition">
+                Copy
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-100 dark:border-slate-800">
+              <a id="whatsappShareLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#25D366]/15 text-[#15803d] dark:text-[#4ade80] hover:bg-[#25D366]/25 transition">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.188-1.359a9.923 9.923 0 004.843 1.258h.004c5.515 0 9.969-4.453 9.969-9.969 0-2.663-1.037-5.166-2.92-7.049A9.903 9.903 0 0012.031 2zm5.818 14.258c-.244.688-1.416 1.316-1.969 1.398-.504.075-1.141.107-1.842-.115-.426-.135-.973-.316-1.674-.619-2.946-1.272-4.87-4.242-5.017-4.438-.147-.196-1.198-1.594-1.198-3.041 0-1.447.759-2.159 1.028-2.453.269-.294.588-.368.784-.368.196 0 .392.002.563.01.181.009.423-.069.662.505.245.588.833 2.035.906 2.182.074.147.123.319.025.515-.098.196-.147.319-.294.49-.147.172-.309.383-.441.515-.147.147-.3.306-.129.6.171.294.761 1.255 1.634 2.033 1.123 1.001 2.069 1.311 2.363 1.458.294.147.466.123.638-.074.172-.196.736-.858.932-1.152.196-.294.392-.245.662-.147.27.098 1.716.809 2.01.956.294.147.49.221.563.343.074.123.074.711-.17 1.399z"/>
+                </svg>
+                <span>WhatsApp</span>
+              </a>
+
+              <button id="popoverResetBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                Reset to Default
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button id="resetBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition-colors">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+          </svg>
+          <span>Reset</span>
+        </button>
+
+        <button id="themeToggle" type="button" aria-label="Toggle color theme" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
+          <svg id="sunIcon" class="w-4 h-4 hidden text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+          </svg>
+          <svg id="moonIcon" class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Top Scenario Presets Bar -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white dark:bg-terminal-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl px-4 py-3 shadow-xs">
+      <div class="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span>Strategy Presets:</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" data-preset="starter" class="preset-pill px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/70 hover:border-emerald-500 hover:text-emerald-600 dark:hover:text-emerald-400 transition-all">
+          Starter <span class="text-slate-400 font-normal ml-1">₹0L + ₹10k • 15Y</span>
+        </button>
+        <button type="button" data-preset="wealth" class="preset-pill px-3 py-1.5 rounded-xl text-xs font-semibold border border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 transition-all">
+          Wealth Builder <span class="opacity-75 font-normal ml-1">₹5L + ₹25k • 20Y</span>
+        </button>
+        <button type="button" data-preset="aggressive" class="preset-pill px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/70 hover:border-emerald-500 hover:text-emerald-600 dark:hover:text-emerald-400 transition-all">
+          Aggressive <span class="text-slate-400 font-normal ml-1">₹15L + ₹50k • 20Y</span>
+        </button>
+        <button type="button" data-preset="booster50" class="preset-pill px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/70 hover:border-emerald-500 hover:text-emerald-600 dark:hover:text-emerald-400 transition-all">
+          50L Booster <span class="text-slate-400 font-normal ml-1">₹50L + ₹30k • 15Y</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Asymmetric 12-Column Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- LEFT COLUMN: 4-Col Sticky Parameter Control Rail -->
+      <aside class="lg:col-span-4 lg:sticky lg:top-22 space-y-5">
+        <div class="bg-white dark:bg-terminal-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 flex items-center gap-2">
+              <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
+              </svg>
+              Investment Inputs
+            </h2>
+            <span id="lumpSumCompactBadge" class="text-[11px] font-mono font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-md tabular-nums">
+              ₹5.00 L Base
+            </span>
+          </div>
+
+          <!-- 1. Initial Lumpsum (₹0 - ₹50 Lakhs) -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <label for="lumpSumInput" class="text-xs font-bold text-slate-700 dark:text-slate-200 block">
+                  Initial Lumpsum
+                </label>
+                <span class="text-[10px] text-slate-400">Invested upfront at Month 0</span>
+              </div>
+              <div class="relative w-36">
+                <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400">₹</span>
+                <input id="lumpSumInput" type="number" min="0" max="5000000" step="25000" value="500000"
+                  class="w-full pl-6 pr-2.5 py-1.5 text-right text-sm font-bold tabular-nums bg-slate-50 dark:bg-terminal-850 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition">
+              </div>
+            </div>
+            <input id="lumpSumSlider" type="range" min="0" max="5000000" step="25000" value="500000" class="fintech-slider">
+            <!-- Quick Lumpsum Chips -->
+            <div class="grid grid-cols-5 gap-1.5 pt-0.5">
+              <button type="button" data-lump="0" class="lump-chip py-1 rounded-lg text-[11px] font-semibold border border-slate-200 dark:border-slate-700 hover:border-emerald-500 text-slate-600 dark:text-slate-300 transition">₹0</button>
+              <button type="button" data-lump="500000" class="lump-chip py-1 rounded-lg text-[11px] font-semibold border border-emerald-500 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 transition">₹5L</button>
+              <button type="button" data-lump="1500000" class="lump-chip py-1 rounded-lg text-[11px] font-semibold border border-slate-200 dark:border-slate-700 hover:border-emerald-500 text-slate-600 dark:text-slate-300 transition">₹15L</button>
+              <button type="button" data-lump="2500000" class="lump-chip py-1 rounded-lg text-[11px] font-semibold border border-slate-200 dark:border-slate-700 hover:border-emerald-500 text-slate-600 dark:text-slate-300 transition">₹25L</button>
+              <button type="button" data-lump="5000000" class="lump-chip py-1 rounded-lg text-[11px] font-semibold border border-slate-200 dark:border-slate-700 hover:border-emerald-500 text-slate-600 dark:text-slate-300 transition">₹50L</button>
+            </div>
+          </div>
+
+          <!-- 2. Monthly SIP Amount -->
+          <div class="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800/80">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <label for="sipInput" class="text-xs font-bold text-slate-700 dark:text-slate-200 block">
+                  Monthly SIP (Year 1)
+                </label>
+                <span id="sipCompactSub" class="text-[10px] text-slate-400 tabular-nums">₹25,000 / month</span>
+              </div>
+              <div class="relative w-36">
+                <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400">₹</span>
+                <input id="sipInput" type="number" min="500" max="500000" step="500" value="25000"
+                  class="w-full pl-6 pr-2.5 py-1.5 text-right text-sm font-bold tabular-nums bg-slate-50 dark:bg-terminal-850 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition">
+              </div>
+            </div>
+            <input id="sipSlider" type="range" min="500" max="500000" step="500" value="25000" class="fintech-slider">
+            <div class="flex justify-between text-[10px] text-slate-400 font-mono">
+              <span>₹500</span>
+              <span>₹2.5L</span>
+              <span>₹5.0L</span>
+            </div>
+          </div>
+
+          <!-- 3. Annual SIP Step-Up -->
+          <div class="space-y-2.5 p-3.5 rounded-xl bg-slate-50/90 dark:bg-terminal-850/90 border border-slate-200/70 dark:border-slate-800">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-700 dark:text-slate-200">Annual Step-Up</span>
+              <div class="inline-flex rounded-lg p-0.5 bg-slate-200/80 dark:bg-slate-800 text-[11px] font-bold">
+                <button id="stepModePercent" type="button" class="px-2.5 py-1 rounded-md bg-white dark:bg-terminal-900 text-emerald-600 dark:text-emerald-400 shadow-xs transition">
+                  % p.a.
+                </button>
+                <button id="stepModeFixed" type="button" class="px-2.5 py-1 rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition">
+                  ₹ p.a.
+                </button>
+              </div>
+            </div>
+
+            <!-- Percentage Step-Up Panel -->
+            <div id="stepPercentPanel" class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] text-slate-500 dark:text-slate-400">Yearly SIP hike rate</span>
+                <div class="relative w-24">
+                  <input id="stepPercentInput" type="number" min="0" max="50" step="1" value="10"
+                    class="w-full pl-2.5 pr-6 py-1 text-right text-sm font-bold tabular-nums bg-white dark:bg-terminal-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none">
+                  <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400">%</span>
+                </div>
+              </div>
+              <input id="stepPercentSlider" type="range" min="0" max="50" step="1" value="10" class="fintech-slider">
+              <div class="flex justify-between text-[10px] text-slate-400 font-mono">
+                <span>0%</span>
+                <span>25%</span>
+                <span>50%</span>
+              </div>
+            </div>
+
+            <!-- Fixed Rupee Step-Up Panel -->
+            <div id="stepFixedPanel" class="space-y-2 hidden">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] text-slate-500 dark:text-slate-400">Yearly SIP addition</span>
+                <div class="relative w-28">
+                  <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400">₹</span>
+                  <input id="stepFixedInput" type="number" min="0" max="50000" step="500" value="2500"
+                    class="w-full pl-6 pr-2.5 py-1 text-right text-sm font-bold tabular-nums bg-white dark:bg-terminal-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none">
+                </div>
+              </div>
+              <input id="stepFixedSlider" type="range" min="0" max="50000" step="500" value="2500" class="fintech-slider">
+              <div class="flex justify-between text-[10px] text-slate-400 font-mono">
+                <span>₹0</span>
+                <span>₹25,000</span>
+                <span>₹50,000</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Expected Annual Return (CAGR) -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="returnInput" class="text-xs font-bold text-slate-700 dark:text-slate-200">
+                Expected Return (CAGR)
+              </label>
+              <div class="relative w-24">
+                <input id="returnInput" type="number" min="1" max="30" step="0.5" value="12"
+                  class="w-full pl-2.5 pr-6 py-1.5 text-right text-sm font-bold tabular-nums bg-slate-50 dark:bg-terminal-850 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none">
+                <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400">%</span>
+              </div>
+            </div>
+            <input id="returnSlider" type="range" min="1" max="30" step="0.5" value="12" class="fintech-slider">
+            <div class="flex justify-between text-[10px] text-slate-400 font-mono">
+              <span>1%</span>
+              <span>12% Equity</span>
+              <span>30%</span>
+            </div>
+          </div>
+
+          <!-- 5. Investment Horizon -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="yearsInput" class="text-xs font-bold text-slate-700 dark:text-slate-200">
+                Investment Tenure
+              </label>
+              <div class="relative w-24">
+                <input id="yearsInput" type="number" min="1" max="40" step="1" value="20"
+                  class="w-full pl-2.5 pr-9 py-1.5 text-right text-sm font-bold tabular-nums bg-slate-50 dark:bg-terminal-850 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none">
+                <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-400">Yrs</span>
+              </div>
+            </div>
+            <input id="yearsSlider" type="range" min="1" max="40" step="1" value="20" class="fintech-slider">
+            <div class="flex justify-between text-[10px] text-slate-400 font-mono">
+              <span>1 Yr</span>
+              <span>20 Yrs</span>
+              <span>40 Yrs</span>
+            </div>
+          </div>
+
+          <!-- 6. Expected Inflation Rate -->
+          <div class="space-y-2 p-3.5 rounded-xl bg-amber-500/5 dark:bg-amber-500/10 border border-amber-500/20">
+            <div class="flex items-center justify-between">
+              <div>
+                <label for="inflationInput" class="text-xs font-bold text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5 text-amber-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  Inflation Rate (CPI)
+                </label>
+                <span class="text-[10px] text-amber-700/70 dark:text-amber-300/70">Deflates future corpus to today's ₹</span>
+              </div>
+              <div class="relative w-24">
+                <input id="inflationInput" type="number" min="0" max="15" step="0.5" value="6"
+                  class="w-full pl-2.5 pr-6 py-1 text-right text-sm font-bold tabular-nums text-amber-700 dark:text-amber-300 bg-white dark:bg-terminal-900 border border-amber-300 dark:border-amber-700/60 rounded-lg focus:ring-2 focus:ring-amber-500 outline-none">
+                <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-amber-500">%</span>
+              </div>
+            </div>
+            <input id="inflationSlider" type="range" min="0" max="15" step="0.5" value="6" class="fintech-slider amber-slider">
+            <div class="flex justify-between text-[10px] text-amber-700/70 dark:text-amber-400/70 font-mono">
+              <span>0%</span>
+              <span>6% India Avg</span>
+              <span>15%</span>
+            </div>
+          </div>
+
+        </div>
+      </aside>
+
+      <!-- RIGHT COLUMN: 8-Col Executive Analytics Canvas -->
+      <section class="lg:col-span-8 space-y-6">
+
+        <!-- Hero Summary Banner with View Focus Toggle -->
+        <div class="bg-white dark:bg-terminal-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
+          <!-- Header & Focus Toggle -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Projected Maturity Valuation</span>
+              <h2 id="heroSubHeadline" class="text-sm font-semibold text-slate-700 dark:text-slate-300">
+                After 20 years at 12.0% CAGR (6.0% Inflation)
+              </h2>
+            </div>
+
+            <!-- Interactive Hero Focus Switch -->
+            <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+              <div class="inline-flex items-center p-1 rounded-xl bg-slate-100 dark:bg-terminal-850 border border-slate-200/70 dark:border-slate-700/80">
+                <button id="focusRealBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-white shadow-xs transition-all">
+                  Today's Purchasing Power
+                </button>
+                <button id="focusNominalBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all">
+                  Nominal Corpus
+                </button>
+              </div>
+              <button id="copyScenarioSummaryBtn" type="button" title="Copy shareable scenario link" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 transition-colors">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+                </svg>
+                <span>Copy Scenario Link</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Dual Primary Corpus Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Card A: Inflation-Adjusted (Real Value) -->
+            <div id="realHeroCard" class="relative overflow-hidden rounded-2xl p-5 border-2 border-amber-500/80 bg-gradient-to-br from-amber-500/10 via-amber-500/5 to-transparent transition-all">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+                  Inflation-Adjusted Corpus
+                </span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-800 dark:text-amber-300">
+                  Today's Value
+                </span>
+              </div>
+              <div id="heroRealValue" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white tabular-nums">
+                ₹0
+              </div>
+              <div id="heroRealCompact" class="text-xs font-semibold text-amber-700 dark:text-amber-400 mt-0.5 tabular-nums">
+                ₹0.00 Cr in today's purchasing power
+              </div>
+              <div class="mt-3 pt-2.5 border-t border-amber-500/20 flex items-center justify-between text-[11px] text-slate-600 dark:text-slate-400">
+                <span>Inflation Erosion:</span>
+                <span id="heroInflationErosion" class="font-bold text-rose-600 dark:text-rose-400 tabular-nums">-₹0</span>
+              </div>
+            </div>
+
+            <!-- Card B: Nominal Maturity Value -->
+            <div id="nominalHeroCard" class="relative overflow-hidden rounded-2xl p-5 border border-slate-200 dark:border-slate-700/80 bg-slate-50/70 dark:bg-terminal-850/70 transition-all">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                  Nominal Maturity Corpus
+                </span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+                  Future ₹
+                </span>
+              </div>
+              <div id="heroNominalValue" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white tabular-nums">
+                ₹0
+              </div>
+              <div id="heroNominalCompact" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5 tabular-nums">
+                ₹0.00 Cr at maturity
+              </div>
+              <div class="mt-3 pt-2.5 border-t border-slate-200/80 dark:border-slate-700/80 flex items-center justify-between text-[11px] text-slate-600 dark:text-slate-400">
+                <span>Final Year Monthly SIP:</span>
+                <span id="heroFinalSip" class="font-bold text-slate-800 dark:text-slate-200 tabular-nums">₹0/mo</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Secondary KPI Strip -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-terminal-850 border border-slate-200/60 dark:border-slate-800">
+              <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 block">Total Invested</span>
+              <span id="kpiTotalInvested" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white tabular-nums mt-0.5 block">₹0</span>
+              <span id="kpiInvestedSplit" class="text-[10px] text-slate-400 tabular-nums block truncate">Lump: ₹0 | SIP: ₹0</span>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-terminal-850 border border-slate-200/60 dark:border-slate-800">
+              <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 block">Compounded Gains</span>
+              <span id="kpiWealthGain" class="text-base sm:text-lg font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums mt-0.5 block">₹0</span>
+              <span id="kpiRealGain" class="text-[10px] text-slate-400 tabular-nums block truncate">Real Gain: ₹0</span>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-terminal-850 border border-slate-200/60 dark:border-slate-800">
+              <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 block">Wealth Multiple</span>
+              <span id="kpiMultiple" class="text-base sm:text-lg font-extrabold text-indigo-600 dark:text-indigo-400 tabular-nums mt-0.5 block">0.00x</span>
+              <span id="kpiRealMultiple" class="text-[10px] text-slate-400 tabular-nums block truncate">Real Multiple: 0.00x</span>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-terminal-850 border border-slate-200/60 dark:border-slate-800">
+              <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 block">Real CAGR (Fisher)</span>
+              <span id="kpiRealCagr" class="text-base sm:text-lg font-extrabold text-amber-600 dark:text-amber-400 tabular-nums mt-0.5 block">0.00%</span>
+              <span class="text-[10px] text-slate-400 block truncate">Inflation-adjusted yield</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Multi-Series Growth Chart & 3-Way Composition Card -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+          <!-- Interactive Growth Chart (8 cols on xl) -->
+          <div class="xl:col-span-8 bg-white dark:bg-terminal-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-5 shadow-sm flex flex-col justify-between space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900 dark:text-white">Wealth Trajectory & Inflation Gap</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Nominal Corpus vs. Today's Purchasing Power vs. Principal</p>
+              </div>
+              <div class="inline-flex rounded-lg p-0.5 bg-slate-100 dark:bg-terminal-850 text-xs font-semibold">
+                <button id="chartLineBtn" type="button" class="px-2.5 py-1 rounded-md bg-white dark:bg-terminal-900 text-emerald-600 dark:text-emerald-400 shadow-xs transition">Area</button>
+                <button id="chartBarBtn" type="button" class="px-2.5 py-1 rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition">Bars</button>
+              </div>
+            </div>
+
+            <div class="relative h-68 sm:h-72 w-full">
+              <canvas id="growthChart"></canvas>
+              <div id="growthChartFallback" class="hidden absolute inset-0 flex items-center justify-center text-xs text-slate-400 bg-slate-50 dark:bg-terminal-850 rounded-xl">
+                Chart library offline — view full year-by-year numbers in the ledger below.
+              </div>
+            </div>
+          </div>
+
+          <!-- 3-Way Corpus Composition Donut + Stacked Progress Bar (4 cols on xl) -->
+          <div class="xl:col-span-4 bg-white dark:bg-terminal-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-5 shadow-sm flex flex-col justify-between space-y-4">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">Corpus Composition</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Principal sources vs. wealth created</p>
+            </div>
+
+            <!-- Donut Canvas -->
+            <div class="relative h-44 w-44 mx-auto flex items-center justify-center">
+              <canvas id="compositionDonut"></canvas>
+              <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center px-2">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Maturity</span>
+                <span id="donutCenterLabel" class="text-xs font-extrabold text-slate-800 dark:text-slate-100 tabular-nums mt-0.5">₹0</span>
+              </div>
+            </div>
+
+            <!-- Horizontal Stacked Bar -->
+            <div class="space-y-1.5">
+              <div class="h-2.5 w-full rounded-full overflow-hidden flex bg-slate-100 dark:bg-slate-800">
+                <div id="barLumpSeg" class="bg-indigo-500 transition-all duration-300" style="width: 15%"></div>
+                <div id="barSipSeg" class="bg-slate-400 dark:bg-slate-500 transition-all duration-300" style="width: 25%"></div>
+                <div id="barGainSeg" class="bg-emerald-500 transition-all duration-300" style="width: 60%"></div>
+              </div>
+            </div>
+
+            <!-- 3-Way Legend Breakdown -->
+            <div class="space-y-2 pt-1 text-xs">
+              <div class="flex items-center justify-between">
+                <span class="flex items-center gap-2 text-slate-600 dark:text-slate-300">
+                  <span class="w-2.5 h-2.5 rounded-xs bg-indigo-500 shrink-0"></span>
+                  Initial Lumpsum
+                </span>
+                <div class="text-right tabular-nums">
+                  <span id="legendLumpVal" class="font-bold text-slate-900 dark:text-white">₹0</span>
+                  <span id="legendLumpPct" class="text-[10px] text-slate-400 ml-1">(0%)</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between">
+                <span class="flex items-center gap-2 text-slate-600 dark:text-slate-300">
+                  <span class="w-2.5 h-2.5 rounded-xs bg-slate-400 dark:bg-slate-500 shrink-0"></span>
+                  SIP Deposits
+                </span>
+                <div class="text-right tabular-nums">
+                  <span id="legendSipVal" class="font-bold text-slate-900 dark:text-white">₹0</span>
+                  <span id="legendSipPct" class="text-[10px] text-slate-400 ml-1">(0%)</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between">
+                <span class="flex items-center gap-2 text-slate-600 dark:text-slate-300">
+                  <span class="w-2.5 h-2.5 rounded-xs bg-emerald-500 shrink-0"></span>
+                  Compounded Gains
+                </span>
+                <div class="text-right tabular-nums">
+                  <span id="legendGainVal" class="font-bold text-emerald-600 dark:text-emerald-400">₹0</span>
+                  <span id="legendGainPct" class="text-[10px] text-slate-400 ml-1">(0%)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Year-by-Year Amortization Ledger Table -->
+        <div class="bg-white dark:bg-terminal-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                Year-by-Year Amortization Ledger
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
+                  5-Yr Milestones Highlighted
+                </span>
+              </h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Annual SIP escalation, cumulative outlay, nominal value, and real purchasing power</p>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button id="toggleMilestonesBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                5-Yr Milestones Only
+              </button>
+              <button id="exportCsvBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs transition-colors">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                </svg>
+                <span>Export CSV</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto custom-scrollbar rounded-xl border border-slate-200/90 dark:border-slate-800 max-h-96 overflow-y-auto">
+            <table class="w-full text-left text-xs whitespace-nowrap tabular-nums">
+              <thead class="sticky top-0 z-10 bg-slate-100/95 dark:bg-terminal-850/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 font-bold uppercase tracking-wider text-[10px]">
+                <tr>
+                  <th class="py-3 px-3.5">Year</th>
+                  <th class="py-3 px-3.5 text-right">Monthly SIP</th>
+                  <th class="py-3 px-3.5 text-right">Annual SIP Invested</th>
+                  <th class="py-3 px-3.5 text-right">Cumulative Invested</th>
+                  <th class="py-3 px-3.5 text-right">Nominal Corpus</th>
+                  <th class="py-3 px-3.5 text-right">Inflation-Adjusted</th>
+                </tr>
+              </thead>
+              <tbody id="ledgerTableBody" class="divide-y divide-slate-100 dark:divide-slate-800/70 text-slate-700 dark:text-slate-300">
+                <!-- Populated dynamically via JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Transparent Methodology Footer -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 text-[11px] text-slate-500 dark:text-slate-400 border-t border-slate-100 dark:border-slate-800/80">
+            <div class="flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-emerald-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+              </svg>
+              <span>
+                Compounded monthly at effective rate <code class="font-mono text-[10px] px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800">(1 + R)^(1/12) - 1</code>; SIPs deposited at month start &amp; stepped up every 12 months.
+              </span>
+            </div>
+            <span class="font-mono text-[10px] text-slate-400">Real Value = Nominal / (1 + i)^t</span>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 text-white text-xs font-semibold shadow-xl border border-slate-700/80 translate-y-16 opacity-0 pointer-events-none transition-all duration-200">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toastMessage">Updated</span>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Application State
+      const DEFAULT_STATE = {
+        lumpSum: 500000,
+        monthlySIP: 25000,
+        stepUpMode: 'percent', // 'percent' | 'fixed'
+        stepUpPercent: 10,
+        stepUpFixed: 2500,
+        returnRate: 12,
+        years: 20,
+        inflationRate: 6,
+        chartType: 'line', // 'line' | 'bar'
+        heroFocus: 'real', // 'real' | 'nominal'
+        milestonesOnly: false
+      };
+
+      let state = { ...DEFAULT_STATE };
+      let scheduleRows = [];
+      let growthChart = null;
+      let donutChart = null;
+      let toastTimer = null;
+      let lastProjectionSummary = null;
+
+      // URL State Serialization & Hydration
+      function buildShareableURL() {
+        const params = new URLSearchParams();
+        params.set('lumpsum', String(Math.round(state.lumpSum)));
+        params.set('sip', String(Math.round(state.monthlySIP)));
+        params.set('stepMode', state.stepUpMode === 'fixed' ? 'amt' : 'pct');
+        params.set('stepVal', String(state.stepUpMode === 'fixed' ? Math.round(state.stepUpFixed) : state.stepUpPercent));
+        params.set('rate', String(state.returnRate));
+        params.set('inf', String(state.inflationRate));
+        params.set('years', String(state.years));
+        params.set('focus', state.heroFocus);
+        params.set('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+
+        const baseUrl = window.location.href.split('?')[0].split('#')[0];
+        return `${baseUrl}?${params.toString()}`;
+      }
+
+      function syncURLState() {
+        try {
+          const shareUrl = buildShareableURL();
+          if (window.history && typeof window.history.replaceState === 'function') {
+            window.history.replaceState(null, '', shareUrl);
+          }
+          const shareInput = document.getElementById('shareUrlInput');
+          if (shareInput) shareInput.value = shareUrl;
+          updateWhatsAppLink(shareUrl);
+        } catch (err) {
+          // Ignore security errors in sandboxed iframes if replaceState is restricted
+        }
+      }
+
+      function hydrateStateFromURL() {
+        const params = new URLSearchParams(window.location.search);
+        if (!params || Array.from(params.keys()).length === 0) return false;
+
+        if (params.has('lumpsum')) {
+          const v = parseInt(params.get('lumpsum'), 10);
+          if (!Number.isNaN(v)) state.lumpSum = clamp(v, 0, 5000000);
+        }
+        if (params.has('sip')) {
+          const v = parseInt(params.get('sip'), 10);
+          if (!Number.isNaN(v)) state.monthlySIP = clamp(v, 500, 500000);
+        }
+        if (params.has('stepMode')) {
+          const m = params.get('stepMode');
+          state.stepUpMode = (m === 'amt' || m === 'fixed') ? 'fixed' : 'percent';
+        }
+        if (params.has('stepVal')) {
+          const v = parseFloat(params.get('stepVal'));
+          if (!Number.isNaN(v)) {
+            if (state.stepUpMode === 'fixed') {
+              state.stepUpFixed = clamp(Math.round(v), 0, 50000);
+            } else {
+              state.stepUpPercent = clamp(Math.round(v), 0, 50);
+            }
+          }
+        }
+        if (params.has('rate')) {
+          const v = parseFloat(params.get('rate'));
+          if (!Number.isNaN(v)) state.returnRate = clamp(v, 1, 30);
+        }
+        if (params.has('inf')) {
+          const v = parseFloat(params.get('inf'));
+          if (!Number.isNaN(v)) state.inflationRate = clamp(v, 0, 15);
+        }
+        if (params.has('years')) {
+          const v = parseInt(params.get('years'), 10);
+          if (!Number.isNaN(v)) state.years = clamp(v, 1, 40);
+        }
+        if (params.has('focus')) {
+          const f = params.get('focus');
+          if (f === 'nominal' || f === 'real') state.heroFocus = f;
+        }
+        return true;
+      }
+
+      function updateWhatsAppLink(url) {
+        const waLink = document.getElementById('whatsappShareLink');
+        if (!waLink) return;
+        const realText = lastProjectionSummary ? formatCompactINR(lastProjectionSummary.realTotal) : '';
+        const nomText = lastProjectionSummary ? formatCompactINR(lastProjectionSummary.nominalTotal) : '';
+        const message = lastProjectionSummary
+          ? `Check out my ${state.years}-Year Step-Up SIP Wealth Plan (Lumpsum: ${formatCompactINR(state.lumpSum)} + SIP: ${formatCompactINR(state.monthlySIP)}/mo -> ${nomText} Nominal | ${realText} Today's Value): ${url}`
+          : `Explore this Step-Up SIP & Inflation-Adjusted Wealth Calculator: ${url}`;
+        waLink.href = `https://wa.me/?text=${encodeURIComponent(message)}`;
+      }
+
+      function copyTextToClipboard(text) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(text).catch(() => fallbackCopyText(text));
+        } else {
+          fallbackCopyText(text);
+        }
+      }
+
+      function fallbackCopyText(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand('copy');
+        } catch (e) {
+          // Ignore
+        }
+        document.body.removeChild(ta);
+      }
+
+      function handleShareAction(openPopover = true) {
+        const shareUrl = buildShareableURL();
+        const shareInput = document.getElementById('shareUrlInput');
+        if (shareInput) shareInput.value = shareUrl;
+        updateWhatsAppLink(shareUrl);
+        copyTextToClipboard(shareUrl);
+        showToast('Shareable scenario link copied to clipboard!');
+        if (openPopover) {
+          const popover = document.getElementById('sharePopover');
+          if (popover) popover.classList.remove('hidden');
+        }
+      }
+
+      // Formatting Utilities (Indian Numbering System)
+      function formatINR(value) {
+        if (!Number.isFinite(value)) return '₹0';
+        const sign = value < 0 ? '-' : '';
+        return sign + '₹' + Math.round(Math.abs(value)).toLocaleString('en-IN');
+      }
+
+      function formatCompactINR(value) {
+        if (!Number.isFinite(value)) return '₹0';
+        const sign = value < 0 ? '-' : '';
+        const abs = Math.abs(value);
+        if (abs >= 10000000) {
+          return `${sign}₹${(abs / 10000000).toFixed(2)} Cr`;
+        }
+        if (abs >= 100000) {
+          return `${sign}₹${(abs / 100000).toFixed(2)} L`;
+        }
+        if (abs >= 1000) {
+          return `${sign}₹${(abs / 1000).toFixed(1)} K`;
+        }
+        return `${sign}₹${Math.round(abs).toLocaleString('en-IN')}`;
+      }
+
+      function clamp(val, min, max) {
+        return Math.min(Math.max(val, min), max);
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toastMessage');
+        if (!toast || !toastMsg) return;
+        toastMsg.textContent = msg;
+        toast.classList.remove('translate-y-16', 'opacity-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('translate-y-16', 'opacity-0');
+        }, 2400);
+      }
+
+      // Core Financial Engine
+      function computeProjection() {
+        const P0 = clamp(Number(state.lumpSum) || 0, 0, 5000000);
+        const sip0 = clamp(Number(state.monthlySIP) || 0, 500, 500000);
+        const rAnnual = clamp(Number(state.returnRate) || 0, 0, 50) / 100;
+        const iAnnual = clamp(Number(state.inflationRate) || 0, 0, 30) / 100;
+        const years = clamp(Math.round(Number(state.years) || 1), 1, 40);
+        const stepPct = clamp(Number(state.stepUpPercent) || 0, 0, 100) / 100;
+        const stepFix = clamp(Number(state.stepUpFixed) || 0, 0, 500000);
+
+        // Effective monthly rate: (1 + R)^(1/12) - 1
+        const rMonthly = Math.pow(1 + rAnnual, 1 / 12) - 1;
+
+        let lumpBalance = P0;
+        let sipBalance = 0;
+        let cumulativeInvested = P0;
+        let totalSipDeposited = 0;
+        let currentMonthlySip = sip0;
+
+        const rows = [];
+
+        for (let yr = 1; yr <= years; yr++) {
+          let annualSipInvested = 0;
+
+          for (let m = 1; m <= 12; m++) {
+            // Lumpsum invested at Month 0 compounds monthly
+            lumpBalance = lumpBalance * (1 + rMonthly);
+            // Monthly SIP invested at start of month compounds monthly
+            sipBalance = (sipBalance + currentMonthlySip) * (1 + rMonthly);
+
+            annualSipInvested += currentMonthlySip;
+            totalSipDeposited += currentMonthlySip;
+            cumulativeInvested += currentMonthlySip;
+          }
+
+          const nominalCorpus = lumpBalance + sipBalance;
+          const inflationDivisor = Math.pow(1 + iAnnual, yr);
+          const realCorpus = nominalCorpus / inflationDivisor;
+
+          rows.push({
+            year: yr,
+            monthlySip: currentMonthlySip,
+            annualSipInvested: annualSipInvested,
+            cumulativeInvested: cumulativeInvested,
+            nominalCorpus: nominalCorpus,
+            realCorpus: realCorpus
+          });
+
+          // Escalate SIP every 12 months (for year > 1)
+          if (state.stepUpMode === 'percent') {
+            currentMonthlySip = currentMonthlySip * (1 + stepPct);
+          } else {
+            currentMonthlySip = currentMonthlySip + stepFix;
+          }
+        }
+
+        const lastRow = rows[rows.length - 1];
+        const nominalTotal = lastRow.nominalCorpus;
+        const realTotal = lastRow.realCorpus;
+        const totalGains = Math.max(0, nominalTotal - cumulativeInvested);
+        const realGains = realTotal - cumulativeInvested;
+        const inflationErosion = Math.max(0, nominalTotal - realTotal);
+        const wealthMultiple = cumulativeInvested > 0 ? nominalTotal / cumulativeInvested : 0;
+        const realMultiple = cumulativeInvested > 0 ? realTotal / cumulativeInvested : 0;
+        const realCagr = (((1 + rAnnual) / (1 + iAnnual)) - 1) * 100;
+
+        scheduleRows = rows;
+
+        const summary = {
+          P0,
+          sip0,
+          totalSipDeposited,
+          cumulativeInvested,
+          nominalTotal,
+          realTotal,
+          totalGains,
+          realGains,
+          inflationErosion,
+          wealthMultiple,
+          realMultiple,
+          realCagr,
+          finalMonthlySip: lastRow.monthlySip,
+          rows
+        };
+        lastProjectionSummary = summary;
+        return summary;
+      }
+
+      // Render KPI Cards & Badges
+      function updateUI() {
+        const res = computeProjection();
+
+        // Sidebar badges
+        document.getElementById('lumpSumCompactBadge').textContent = `${formatCompactINR(res.P0)} Base`;
+        document.getElementById('sipCompactSub').textContent = `${formatINR(res.sip0)} / month`;
+
+        // Hero subheadline
+        document.getElementById('heroSubHeadline').textContent =
+          `After ${state.years} ${state.years === 1 ? 'year' : 'years'} at ${Number(state.returnRate).toFixed(1)}% CAGR (${Number(state.inflationRate).toFixed(1)}% Inflation)`;
+
+        // Primary Hero Cards
+        document.getElementById('heroRealValue').textContent = formatINR(res.realTotal);
+        document.getElementById('heroRealCompact').textContent = `${formatCompactINR(res.realTotal)} in today's purchasing power`;
+        document.getElementById('heroInflationErosion').textContent = `-${formatCompactINR(res.inflationErosion)}`;
+
+        document.getElementById('heroNominalValue').textContent = formatINR(res.nominalTotal);
+        document.getElementById('heroNominalCompact').textContent = `${formatCompactINR(res.nominalTotal)} at maturity`;
+        document.getElementById('heroFinalSip').textContent = `${formatINR(res.finalMonthlySip)}/mo`;
+
+        // Secondary 4-KPI Strip
+        document.getElementById('kpiTotalInvested').textContent = formatCompactINR(res.cumulativeInvested);
+        document.getElementById('kpiInvestedSplit').textContent = `Lump: ${formatCompactINR(res.P0)} | SIP: ${formatCompactINR(res.totalSipDeposited)}`;
+
+        document.getElementById('kpiWealthGain').textContent = formatCompactINR(res.totalGains);
+        document.getElementById('kpiRealGain').textContent = `Real Gain: ${formatCompactINR(res.realGains)}`;
+
+        document.getElementById('kpiMultiple').textContent = `${res.wealthMultiple.toFixed(2)}x`;
+        document.getElementById('kpiRealMultiple').textContent = `Real: ${res.realMultiple.toFixed(2)}x`;
+
+        document.getElementById('kpiRealCagr').textContent = `${res.realCagr.toFixed(2)}%`;
+
+        // Composition Donut & Stacked Bar
+        const totalForPct = res.nominalTotal > 0 ? res.nominalTotal : 1;
+        const lumpPct = (res.P0 / totalForPct) * 100;
+        const sipPct = (res.totalSipDeposited / totalForPct) * 100;
+        const gainPct = Math.max(0, 100 - lumpPct - sipPct);
+
+        document.getElementById('donutCenterLabel').textContent = formatCompactINR(res.nominalTotal);
+        document.getElementById('barLumpSeg').style.width = `${lumpPct.toFixed(1)}%`;
+        document.getElementById('barSipSeg').style.width = `${sipPct.toFixed(1)}%`;
+        document.getElementById('barGainSeg').style.width = `${gainPct.toFixed(1)}%`;
+
+        document.getElementById('legendLumpVal').textContent = formatCompactINR(res.P0);
+        document.getElementById('legendLumpPct').textContent = `(${lumpPct.toFixed(1)}%)`;
+        document.getElementById('legendSipVal').textContent = formatCompactINR(res.totalSipDeposited);
+        document.getElementById('legendSipPct').textContent = `(${sipPct.toFixed(1)}%)`;
+        document.getElementById('legendGainVal').textContent = formatCompactINR(res.totalGains);
+        document.getElementById('legendGainPct').textContent = `(${gainPct.toFixed(1)}%)`;
+
+        // Update Lumpsum Quick Chips active highlight
+        document.querySelectorAll('.lump-chip').forEach(btn => {
+          const chipVal = Number(btn.dataset.lump);
+          if (chipVal === res.P0) {
+            btn.className = 'lump-chip py-1 rounded-lg text-[11px] font-bold border border-emerald-500 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 transition';
+          } else {
+            btn.className = 'lump-chip py-1 rounded-lg text-[11px] font-semibold border border-slate-200 dark:border-slate-700 hover:border-emerald-500 text-slate-600 dark:text-slate-300 transition';
+          }
+        });
+
+        renderLedgerTable(res.rows);
+        renderCharts(res);
+        syncURLState();
+      }
+
+      // Render Ledger Table
+      function renderLedgerTable(rows) {
+        const tbody = document.getElementById('ledgerTableBody');
+        if (!tbody) return;
+
+        const filtered = state.milestonesOnly
+          ? rows.filter(r => r.year % 5 === 0 || r.year === 1 || r.year === rows.length)
+          : rows;
+
+        const html = filtered.map(r => {
+          const isMilestone = r.year % 5 === 0 || r.year === rows.length;
+          const rowClass = isMilestone
+            ? 'bg-emerald-500/[0.04] dark:bg-emerald-500/[0.06] font-semibold'
+            : 'hover:bg-slate-50 dark:hover:bg-terminal-850/60';
+
+          return `
+            <tr class="${rowClass} transition-colors">
+              <td class="py-2.5 px-3.5 font-bold text-slate-900 dark:text-white">
+                <div class="flex items-center gap-1.5">
+                  <span>Yr ${r.year}</span>
+                  ${isMilestone ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>' : ''}
+                </div>
+              </td>
+              <td class="py-2.5 px-3.5 text-right">${formatINR(r.monthlySip)}</td>
+              <td class="py-2.5 px-3.5 text-right text-slate-500 dark:text-slate-400">${formatINR(r.annualSipInvested)}</td>
+              <td class="py-2.5 px-3.5 text-right">${formatINR(r.cumulativeInvested)}</td>
+              <td class="py-2.5 px-3.5 text-right font-bold text-emerald-600 dark:text-emerald-400">${formatINR(r.nominalCorpus)}</td>
+              <td class="py-2.5 px-3.5 text-right font-bold text-amber-600 dark:text-amber-400">${formatINR(r.realCorpus)}</td>
+            </tr>
+          `;
+        }).join('');
+
+        tbody.innerHTML = html;
+      }
+
+      // Render Chart.js Visuals with Resilient Guard
+      function renderCharts(res) {
+        const growthFallback = document.getElementById('growthChartFallback');
+        if (typeof window.Chart === 'undefined') {
+          if (growthFallback) growthFallback.classList.remove('hidden');
+          return;
+        }
+        if (growthFallback) growthFallback.classList.add('hidden');
+
+        const isDark = document.documentElement.classList.contains('dark');
+        const gridColor = isDark ? 'rgba(148, 163, 184, 0.1)' : 'rgba(15, 23, 42, 0.06)';
+        const tickColor = isDark ? '#94a3b8' : '#64748b';
+
+        // 1. Growth Area / Bar Chart
+        const growthCanvas = document.getElementById('growthChart');
+        if (growthCanvas) {
+          const labels = res.rows.map(r => `Yr ${r.year}`);
+          const nominalSeries = res.rows.map(r => Math.round(r.nominalCorpus));
+          const realSeries = res.rows.map(r => Math.round(r.realCorpus));
+          const investedSeries = res.rows.map(r => Math.round(r.cumulativeInvested));
+          const isBar = state.chartType === 'bar';
+
+          const datasets = [
+            {
+              label: 'Nominal Maturity Corpus',
+              data: nominalSeries,
+              borderColor: '#10b981',
+              backgroundColor: isBar ? 'rgba(16, 185, 129, 0.85)' : 'rgba(16, 185, 129, 0.14)',
+              borderWidth: isBar ? 0 : 2.5,
+              borderRadius: isBar ? 4 : 0,
+              fill: !isBar,
+              tension: 0.32,
+              pointRadius: res.rows.length > 22 ? 0 : 2.5,
+              pointHoverRadius: 5,
+              order: state.heroFocus === 'nominal' ? 1 : 2
+            },
+            {
+              label: 'Inflation-Adjusted (Today\'s ₹)',
+              data: realSeries,
+              borderColor: '#f59e0b',
+              backgroundColor: isBar ? 'rgba(245, 158, 11, 0.85)' : 'rgba(245, 158, 11, 0.12)',
+              borderWidth: isBar ? 0 : 2.5,
+              borderDash: isBar ? [] : [5, 4],
+              borderRadius: isBar ? 4 : 0,
+              fill: !isBar,
+              tension: 0.32,
+              pointRadius: res.rows.length > 22 ? 0 : 2.5,
+              pointHoverRadius: 5,
+              order: state.heroFocus === 'real' ? 1 : 2
+            },
+            {
+              label: 'Total Principal Invested',
+              data: investedSeries,
+              borderColor: isDark ? '#64748b' : '#94a3b8',
+              backgroundColor: isBar ? 'rgba(148, 163, 184, 0.7)' : 'rgba(148, 163, 184, 0.08)',
+              borderWidth: isBar ? 0 : 2,
+              borderRadius: isBar ? 4 : 0,
+              fill: false,
+              tension: 0.32,
+              pointRadius: 0,
+              pointHoverRadius: 4,
+              order: 3
+            }
+          ];
+
+          if (growthChart) {
+            growthChart.destroy();
+          }
+
+          growthChart = new Chart(growthCanvas.getContext('2d'), {
+            type: isBar ? 'bar' : 'line',
+            data: { labels, datasets },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              interaction: { mode: 'index', intersect: false },
+              plugins: {
+                legend: {
+                  position: 'top',
+                  align: 'start',
+                  labels: {
+                    color: tickColor,
+                    usePointStyle: true,
+                    pointStyle: 'circle',
+                    boxWidth: 8,
+                    boxHeight: 8,
+                    font: { family: 'Inter, sans-serif', size: 11, weight: '600' }
+                  }
+                },
+                tooltip: {
+                  backgroundColor: isDark ? '#1e293b' : '#0f172a',
+                  titleColor: '#f8fafc',
+                  bodyColor: '#e2e8f0',
+                  borderColor: isDark ? '#334155' : '#1e293b',
+                  borderWidth: 1,
+                  padding: 10,
+                  cornerRadius: 10,
+                  usePointStyle: true,
+                  callbacks: {
+                    label: function (ctx) {
+                      const val = Number(ctx.raw) || 0;
+                      return ` ${ctx.dataset.label}: ${formatINR(val)} (${formatCompactINR(val)})`;
+                    }
+                  }
+                }
+              },
+              scales: {
+                x: {
+                  grid: { display: false },
+                  ticks: {
+                    color: tickColor,
+                    maxRotation: 0,
+                    autoSkip: true,
+                    maxTicksLimit: 10,
+                    font: { family: 'JetBrains Mono, monospace', size: 10 }
+                  }
+                },
+                y: {
+                  grid: { color: gridColor },
+                  border: { display: false },
+                  ticks: {
+                    color: tickColor,
+                    font: { family: 'JetBrains Mono, monospace', size: 10 },
+                    callback: function (value) {
+                      return formatCompactINR(value);
+                    }
+                  }
+                }
+              }
+            }
+          });
+        }
+
+        // 2. 3-Way Composition Donut
+        const donutCanvas = document.getElementById('compositionDonut');
+        if (donutCanvas) {
+          if (donutChart) {
+            donutChart.destroy();
+          }
+
+          donutChart = new Chart(donutCanvas.getContext('2d'), {
+            type: 'doughnut',
+            data: {
+              labels: ['Initial Lumpsum', 'SIP Deposits', 'Compounded Gains'],
+              datasets: [{
+                data: [
+                  Math.round(res.P0),
+                  Math.round(res.totalSipDeposited),
+                  Math.round(res.totalGains)
+                ],
+                backgroundColor: [
+                  '#6366f1',
+                  isDark ? '#64748b' : '#94a3b8',
+                  '#10b981'
+                ],
+                borderWidth: 2,
+                borderColor: isDark ? '#0f1623' : '#ffffff',
+                hoverOffset: 5
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              cutout: '72%',
+              plugins: {
+                legend: { display: false },
+                tooltip: {
+                  backgroundColor: isDark ? '#1e293b' : '#0f172a',
+                  padding: 9,
+                  cornerRadius: 8,
+                  callbacks: {
+                    label: function (ctx) {
+                      const val = Number(ctx.raw) || 0;
+                      return ` ${ctx.label}: ${formatCompactINR(val)}`;
+                    }
+                  }
+                }
+              }
+            }
+          });
+        }
+      }
+
+      // Bind Input + Slider Pairs Synchronously
+      function bindPair(inputId, sliderId, key, min, max, isFloat = false) {
+        const inputEl = document.getElementById(inputId);
+        const sliderEl = document.getElementById(sliderId);
+        if (!inputEl || !sliderEl) return;
+
+        sliderEl.addEventListener('input', () => {
+          const val = isFloat ? parseFloat(sliderEl.value) : parseInt(sliderEl.value, 10);
+          state[key] = val;
+          inputEl.value = val;
+          updateUI();
+        });
+
+        inputEl.addEventListener('input', () => {
+          const raw = isFloat ? parseFloat(inputEl.value) : parseInt(inputEl.value, 10);
+          if (Number.isNaN(raw)) return;
+          const clamped = clamp(raw, min, max);
+          state[key] = clamped;
+          sliderEl.value = clamped;
+          updateUI();
+        });
+
+        inputEl.addEventListener('blur', () => {
+          const raw = isFloat ? parseFloat(inputEl.value) : parseInt(inputEl.value, 10);
+          const valid = Number.isNaN(raw) ? min : clamp(raw, min, max);
+          state[key] = valid;
+          inputEl.value = valid;
+          sliderEl.value = valid;
+          updateUI();
+        });
+      }
+
+      function syncControlsFromState() {
+        document.getElementById('lumpSumInput').value = state.lumpSum;
+        document.getElementById('lumpSumSlider').value = state.lumpSum;
+        document.getElementById('sipInput').value = state.monthlySIP;
+        document.getElementById('sipSlider').value = state.monthlySIP;
+        document.getElementById('stepPercentInput').value = state.stepUpPercent;
+        document.getElementById('stepPercentSlider').value = state.stepUpPercent;
+        document.getElementById('stepFixedInput').value = state.stepUpFixed;
+        document.getElementById('stepFixedSlider').value = state.stepUpFixed;
+        document.getElementById('returnInput').value = state.returnRate;
+        document.getElementById('returnSlider').value = state.returnRate;
+        document.getElementById('yearsInput').value = state.years;
+        document.getElementById('yearsSlider').value = state.years;
+        document.getElementById('inflationInput').value = state.inflationRate;
+        document.getElementById('inflationSlider').value = state.inflationRate;
+        setStepUpMode(state.stepUpMode, false);
+      }
+
+      function setStepUpMode(mode, shouldRecalc = true) {
+        state.stepUpMode = mode;
+        const pctBtn = document.getElementById('stepModePercent');
+        const fixBtn = document.getElementById('stepModeFixed');
+        const pctPanel = document.getElementById('stepPercentPanel');
+        const fixPanel = document.getElementById('stepFixedPanel');
+
+        if (mode === 'percent') {
+          pctBtn.className = 'px-2.5 py-1 rounded-md bg-white dark:bg-terminal-900 text-emerald-600 dark:text-emerald-400 shadow-xs transition';
+          fixBtn.className = 'px-2.5 py-1 rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition';
+          pctPanel.classList.remove('hidden');
+          fixPanel.classList.add('hidden');
+        } else {
+          fixBtn.className = 'px-2.5 py-1 rounded-md bg-white dark:bg-terminal-900 text-emerald-600 dark:text-emerald-400 shadow-xs transition';
+          pctBtn.className = 'px-2.5 py-1 rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition';
+          fixPanel.classList.remove('hidden');
+          pctPanel.classList.add('hidden');
+        }
+        if (shouldRecalc) updateUI();
+      }
+
+      function setHeroFocus(focus) {
+        state.heroFocus = focus;
+        const realBtn = document.getElementById('focusRealBtn');
+        const nomBtn = document.getElementById('focusNominalBtn');
+        const realCard = document.getElementById('realHeroCard');
+        const nomCard = document.getElementById('nominalHeroCard');
+
+        if (focus === 'real') {
+          realBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-white shadow-xs transition-all';
+          nomBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all';
+          realCard.className = 'relative overflow-hidden rounded-2xl p-5 border-2 border-amber-500/80 bg-gradient-to-br from-amber-500/10 via-amber-500/5 to-transparent transition-all';
+          nomCard.className = 'relative overflow-hidden rounded-2xl p-5 border border-slate-200 dark:border-slate-700/80 bg-slate-50/70 dark:bg-terminal-850/70 transition-all';
+        } else {
+          nomBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white shadow-xs transition-all';
+          realBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all';
+          nomCard.className = 'relative overflow-hidden rounded-2xl p-5 border-2 border-emerald-500/80 bg-gradient-to-br from-emerald-500/10 via-emerald-500/5 to-transparent transition-all';
+          realCard.className = 'relative overflow-hidden rounded-2xl p-5 border border-slate-200 dark:border-slate-700/80 bg-slate-50/70 dark:bg-terminal-850/70 transition-all';
+        }
+        updateUI();
+      }
+
+      function applyTheme(dark) {
+        const html = document.documentElement;
+        const sun = document.getElementById('sunIcon');
+        const moon = document.getElementById('moonIcon');
+        if (dark) {
+          html.classList.add('dark');
+          sun.classList.remove('hidden');
+          moon.classList.add('hidden');
+        } else {
+          html.classList.remove('dark');
+          moon.classList.remove('hidden');
+          sun.classList.add('hidden');
+        }
+        updateUI();
+      }
+
+      function exportToCSV() {
+        if (!scheduleRows.length) return;
+        const headers = [
+          'Year',
+          'Monthly SIP (₹)',
+          'Annual SIP Invested (₹)',
+          'Cumulative Invested (₹)',
+          'Nominal Corpus (₹)',
+          'Inflation-Adjusted Corpus (₹)'
+        ];
+        const lines = [headers.join(',')];
+
+        scheduleRows.forEach(r => {
+          lines.push([
+            r.year,
+            Math.round(r.monthlySip),
+            Math.round(r.annualSipInvested),
+            Math.round(r.cumulativeInvested),
+            Math.round(r.nominalCorpus),
+            Math.round(r.realCorpus)
+          ].join(','));
+        });
+
+        // Prepend UTF-8 BOM (\uFEFF) so Excel renders ₹ symbol properly
+        const csvContent = '\uFEFF' + lines.join('\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `WealthStep_SIP_Projection_${state.years}Yrs.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('CSV ledger downloaded');
+      }
+
+      function init() {
+        // Bind sliders and numeric inputs
+        bindPair('lumpSumInput', 'lumpSumSlider', 'lumpSum', 0, 5000000, false);
+        bindPair('sipInput', 'sipSlider', 'monthlySIP', 500, 500000, false);
+        bindPair('stepPercentInput', 'stepPercentSlider', 'stepUpPercent', 0, 50, false);
+        bindPair('stepFixedInput', 'stepFixedSlider', 'stepUpFixed', 0, 50000, false);
+        bindPair('returnInput', 'returnSlider', 'returnRate', 1, 30, true);
+        bindPair('yearsInput', 'yearsSlider', 'years', 1, 40, false);
+        bindPair('inflationInput', 'inflationSlider', 'inflationRate', 0, 15, true);
+
+        // Quick Lumpsum chips
+        document.querySelectorAll('.lump-chip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const val = Number(btn.dataset.lump);
+            state.lumpSum = val;
+            document.getElementById('lumpSumInput').value = val;
+            document.getElementById('lumpSumSlider').value = val;
+            updateUI();
+          });
+        });
+
+        // Step-up mode toggles
+        document.getElementById('stepModePercent').addEventListener('click', () => setStepUpMode('percent', true));
+        document.getElementById('stepModeFixed').addEventListener('click', () => setStepUpMode('fixed', true));
+
+        // Strategy Presets
+        const PRESETS = {
+          starter: { lumpSum: 0, monthlySIP: 10000, stepUpMode: 'percent', stepUpPercent: 10, returnRate: 12, years: 15, inflationRate: 6, label: 'Starter Preset Applied' },
+          wealth: { lumpSum: 500000, monthlySIP: 25000, stepUpMode: 'percent', stepUpPercent: 10, returnRate: 12, years: 20, inflationRate: 6, label: 'Wealth Builder Preset Applied' },
+          aggressive: { lumpSum: 1500000, monthlySIP: 50000, stepUpMode: 'percent', stepUpPercent: 15, returnRate: 14, years: 20, inflationRate: 6, label: 'Aggressive Growth Preset Applied' },
+          booster50: { lumpSum: 5000000, monthlySIP: 30000, stepUpMode: 'percent', stepUpPercent: 10, returnRate: 12, years: 15, inflationRate: 6, label: '50L Portfolio Booster Applied' }
+        };
+
+        document.querySelectorAll('.preset-pill').forEach(pill => {
+          pill.addEventListener('click', () => {
+            const key = pill.dataset.preset;
+            const cfg = PRESETS[key];
+            if (!cfg) return;
+
+            document.querySelectorAll('.preset-pill').forEach(p => {
+              p.className = 'preset-pill px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/70 hover:border-emerald-500 hover:text-emerald-600 dark:hover:text-emerald-400 transition-all';
+            });
+            pill.className = 'preset-pill px-3 py-1.5 rounded-xl text-xs font-semibold border border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 transition-all';
+
+            Object.assign(state, {
+              lumpSum: cfg.lumpSum,
+              monthlySIP: cfg.monthlySIP,
+              stepUpMode: cfg.stepUpMode,
+              stepUpPercent: cfg.stepUpPercent,
+              returnRate: cfg.returnRate,
+              years: cfg.years,
+              inflationRate: cfg.inflationRate
+            });
+            syncControlsFromState();
+            updateUI();
+            showToast(cfg.label);
+          });
+        });
+
+        // Hero focus toggles
+        document.getElementById('focusRealBtn').addEventListener('click', () => setHeroFocus('real'));
+        document.getElementById('focusNominalBtn').addEventListener('click', () => setHeroFocus('nominal'));
+
+        // Chart view toggles
+        const chartLineBtn = document.getElementById('chartLineBtn');
+        const chartBarBtn = document.getElementById('chartBarBtn');
+        chartLineBtn.addEventListener('click', () => {
+          state.chartType = 'line';
+          chartLineBtn.className = 'px-2.5 py-1 rounded-md bg-white dark:bg-terminal-900 text-emerald-600 dark:text-emerald-400 shadow-xs transition';
+          chartBarBtn.className = 'px-2.5 py-1 rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition';
+          updateUI();
+        });
+        chartBarBtn.addEventListener('click', () => {
+          state.chartType = 'bar';
+          chartBarBtn.className = 'px-2.5 py-1 rounded-md bg-white dark:bg-terminal-900 text-emerald-600 dark:text-emerald-400 shadow-xs transition';
+          chartLineBtn.className = 'px-2.5 py-1 rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition';
+          updateUI();
+        });
+
+        // Milestones table filter toggle
+        const milestonesBtn = document.getElementById('toggleMilestonesBtn');
+        milestonesBtn.addEventListener('click', () => {
+          state.milestonesOnly = !state.milestonesOnly;
+          if (state.milestonesOnly) {
+            milestonesBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold border border-emerald-500 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 transition-colors';
+            milestonesBtn.textContent = 'Showing Milestones';
+          } else {
+            milestonesBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors';
+            milestonesBtn.textContent = '5-Yr Milestones Only';
+          }
+          renderLedgerTable(scheduleRows);
+        });
+
+        // CSV Export
+        document.getElementById('exportCsvBtn').addEventListener('click', exportToCSV);
+
+        // Share Link button, Summary Copy Scenario button & Popover interactions
+        const sharePopover = document.getElementById('sharePopover');
+        document.getElementById('shareLinkBtn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          handleShareAction(true);
+        });
+        document.getElementById('copyScenarioSummaryBtn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          handleShareAction(false);
+        });
+        document.getElementById('copyPopoverUrlBtn').addEventListener('click', () => {
+          const url = buildShareableURL();
+          copyTextToClipboard(url);
+          showToast('Shareable scenario link copied to clipboard!');
+        });
+        document.getElementById('closeSharePopover').addEventListener('click', () => {
+          sharePopover.classList.add('hidden');
+        });
+        document.getElementById('popoverResetBtn').addEventListener('click', () => {
+          sharePopover.classList.add('hidden');
+          document.getElementById('resetBtn').click();
+        });
+        document.addEventListener('click', (e) => {
+          const wrapper = document.getElementById('sharePopoverWrapper');
+          if (sharePopover && !sharePopover.classList.contains('hidden') && wrapper && !wrapper.contains(e.target)) {
+            sharePopover.classList.add('hidden');
+          }
+        });
+
+        // Reset button
+        document.getElementById('resetBtn').addEventListener('click', () => {
+          const currentChart = state.chartType;
+          state = { ...DEFAULT_STATE, chartType: currentChart };
+          syncControlsFromState();
+          setHeroFocus(state.heroFocus);
+          showToast('Reset to Wealth Builder defaults');
+        });
+
+        // Hydrate state from URL query parameters if present
+        const hasUrlParams = hydrateStateFromURL();
+        const urlParams = new URLSearchParams(window.location.search);
+        const urlTheme = urlParams.get('theme');
+
+        // Theme toggle (respects ?theme=dark|light first, then system preference)
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const initialDark = urlTheme === 'dark' ? true : (urlTheme === 'light' ? false : prefersDark);
+
+        syncControlsFromState();
+        applyTheme(initialDark);
+        setHeroFocus(state.heroFocus);
+
+        document.getElementById('themeToggle').addEventListener('click', () => {
+          applyTheme(!document.documentElement.classList.contains('dark'));
+        });
+
+        if (hasUrlParams) {
+          showToast('Loaded shared scenario from link');
+        }
+
+        // Secondary window.load safeguard
+        window.addEventListener('load', updateUI);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
