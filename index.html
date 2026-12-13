@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FinCraft India — Step-Up SIP & Lumpsum Wealth Calculator (Inflation Adjusted)</title>
-  <meta name="description" content="Calculate your mutual fund corpus with initial lumpsum (up to ₹50 Lakhs), annual Step-Up SIP (% or ₹), and inflation-adjusted purchasing power. Free wealth planner for Indian investors." />
-  <meta property="og:title" content="FinCraft India — Step-Up SIP & Lumpsum Wealth Calculator" />
-  <meta property="og:description" content="Model initial lumpsum + annual Step-Up SIP compounding, Fisher's real CAGR, and inflation-adjusted corpus in today's rupees." />
+  <title>MY Wealth Calculator — Step-Up SIP & CTC In-Hand Salary Calculators (FY 2026-27)</title>
+  <meta name="description" content="MY Wealth Calculator: Model your mutual fund corpus with initial lumpsum (up to ₹50 Lakhs), annual Step-Up SIP, inflation adjustment, and FY 2026-27 Indian CTC to In-Hand Salary breakdown." />
+  <meta property="og:title" content="MY Wealth Calculator — Step-Up SIP & CTC In-Hand Salary Suite" />
+  <meta property="og:description" content="Model initial lumpsum + annual Step-Up SIP compounding alongside a complete FY 2026-27 CTC to Monthly In-Hand Salary & Tax calculator." />
   <meta property="og:type" content="website" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -35,12 +35,41 @@
       --accent: #6366f1;
       --accent-hover: #818cf8;
       --emerald: #10b981;
+      --brand-primary: #10b981;
+      --brand-secondary: #06b6d4;
+    }
+    html[data-palette="emerald"] {
+      --bg-page: #070d0f;
+      --bg-card: #0e171a;
+      --bg-subtle: #152328;
+      --border-color: #1f333a;
+      --brand-primary: #10b981;
+      --brand-secondary: #06b6d4;
+    }
+    html[data-palette="indigo"] {
+      --bg-page: #0b1120;
+      --bg-card: #111827;
+      --bg-subtle: #1e293b;
+      --border-color: #1f2937;
+      --brand-primary: #6366f1;
+      --brand-secondary: #38bdf8;
+    }
+    html[data-palette="gold"] {
+      --bg-page: #0c0b09;
+      --bg-card: #161410;
+      --bg-subtle: #221f18;
+      --border-color: #332e23;
+      --brand-primary: #f59e0b;
+      --brand-secondary: #10b981;
+    }
+    html {
+      scroll-behavior: smooth;
     }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-page);
       color: var(--text-main);
-      transition: background-color 0.2s ease, color 0.2s ease;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
     .tabular-nums {
       font-variant-numeric: tabular-nums;
@@ -48,554 +77,1313 @@
     .card {
       background-color: var(--bg-card);
       border: 1px solid var(--border-color);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
     .subtle-box {
       background-color: var(--bg-subtle);
       border: 1px solid var(--border-color);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
-    input[type="range"] {
-      -webkit-appearance: none;
+    .brand-accent-text {
+      color: var(--brand-primary);
+    }
+    .brand-accent-border {
+      border-color: var(--brand-primary) !important;
+    }
+    .brand-primary-bg {
+      background-color: var(--brand-primary);
+    }
+
+    /* WCAG-Compliant Accessible Input Field Wrapper */
+    .wcag-input-group {
+      display: inline-flex;
+      align-items: center;
+      background-color: #091114;
+      border: 1.5px solid #2a434c;
+      border-radius: 0.625rem;
+      min-height: 40px;
+      padding: 0 0.625rem;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+    .wcag-input-group:hover {
+      border-color: #466c7a;
+    }
+    .wcag-input-group:focus-within {
+      border-color: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.28);
+      background-color: #0b161a;
+    }
+    .wcag-input-group.is-clamped {
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+    }
+    .wcag-number-input {
+      background: transparent;
+      border: none;
+      color: #f8fafc;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      line-height: 1.25rem;
+      text-align: right;
       width: 100%;
-      height: 6px;
-      border-radius: 999px;
-      background: #cbd5e1;
       outline: none;
+      -moz-appearance: textfield;
     }
-    html.dark input[type="range"] {
-      background: #334155;
+    .wcag-number-input::-webkit-outer-spin-button,
+    .wcag-number-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
     }
-    input[type="range"]::-webkit-slider-thumb {
+    .wcag-affix {
+      color: #94a3b8;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    /* Accessible Focus Rings for Buttons, Chips & Checkboxes */
+    button:focus-visible,
+    a:focus-visible,
+    summary:focus-visible,
+    input[type="checkbox"]:focus-visible {
+      outline: 2px solid #10b981;
+      outline-offset: 2px;
+    }
+
+    /* WCAG-Compliant Range Slider with Progress Fill & 44px Hit Area */
+    input[type="range"].wcag-slider {
       -webkit-appearance: none;
       appearance: none;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: #4f46e5;
+      width: 100%;
+      height: 28px;
+      background: transparent;
       cursor: pointer;
-      border: 2px solid #ffffff;
-      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.4);
+      margin: 2px 0;
     }
-    input[type="range"]::-moz-range-thumb {
-      width: 18px;
-      height: 18px;
+    input[type="range"].wcag-slider:focus-visible {
+      outline: none;
+    }
+    input[type="range"].wcag-slider::-webkit-slider-runnable-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: linear-gradient(
+        to right,
+        #10b981 0%,
+        #10b981 var(--slider-pct, 0%),
+        #233840 var(--slider-pct, 0%),
+        #233840 100%
+      );
+      border: 1px solid #2e4953;
+    }
+    input[type="range"].wcag-slider::-moz-range-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: #233840;
+      border: 1px solid #2e4953;
+    }
+    input[type="range"].wcag-slider::-moz-range-progress {
+      height: 7px;
+      border-radius: 999px;
+      background: #10b981;
+    }
+    input[type="range"].wcag-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      margin-top: -8.5px;
       border-radius: 50%;
-      background: #4f46e5;
+      background: #10b981;
       cursor: pointer;
-      border: 2px solid #ffffff;
-      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.4);
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    input[type="range"].wcag-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.08);
+    }
+    input[type="range"].wcag-slider:focus-visible::-webkit-slider-thumb {
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.4), 0 2px 8px rgba(0, 0, 0, 0.55);
+    }
+    input[type="range"].wcag-slider::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #10b981;
+      cursor: pointer;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    input[type="range"].wcag-slider:focus-visible::-moz-range-thumb {
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.4), 0 2px 8px rgba(0, 0, 0, 0.55);
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased">
 
-  <!-- Top Navigation Header -->
-  <header class="sticky top-0 z-40 border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-extrabold text-lg shadow-sm">
-          ₹
+  <!-- ======================================================================= -->
+  <!-- 1ST-LEVEL PRIMARY NAVIGATION HEADER (Minimal Underline Tabs)              -->
+  <!-- ======================================================================= -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Custom Brand SVG Logo + MY Wealth Calculator Wordmark -->
+      <button type="button" onclick="navigatePrimary('sip')" class="flex items-center gap-3 text-left focus:outline-none shrink-0 group">
+        <svg class="w-9 h-9 shrink-0 transition-transform duration-200 group-hover:scale-105" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="myWealthGrad" x1="4" y1="36" x2="36" y2="4" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="var(--brand-primary)" />
+              <stop offset="100%" stop-color="var(--brand-secondary)" />
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="36" height="36" rx="10" fill="url(#myWealthGrad)" fill-opacity="0.16" stroke="url(#myWealthGrad)" stroke-width="1.75" />
+          <!-- Ascending Step-Up Compounding Bars forming an 'M' + Growth Peak -->
+          <path d="M10 27V19L15.5 23.5L21 16L25.5 19.5L30 12" stroke="url(#myWealthGrad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M25.5 12H30V16.5" stroke="url(#myWealthGrad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="10" cy="27" r="2" fill="var(--brand-primary)" />
+        </svg>
+        <div class="leading-tight">
+          <span class="font-extrabold text-base sm:text-lg tracking-tight text-white">MY <span class="brand-accent-text">Wealth</span> Calculator</span>
         </div>
-        <div>
-          <span class="font-bold text-base sm:text-lg tracking-tight">FinCraft<span class="text-indigo-600 dark:text-indigo-400">India</span></span>
-          <span class="hidden md:inline-block ml-2 text-xs px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-medium">Step-Up SIP & Lumpsum Engine</span>
-        </div>
-      </div>
+      </button>
 
-      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
-        <a href="#calculator" class="hover:text-indigo-600 dark:hover:text-indigo-400">Calculator</a>
-        <a href="#how-it-works" class="hover:text-indigo-600 dark:hover:text-indigo-400">How Math Works</a>
-        <a href="#examples" class="hover:text-indigo-600 dark:hover:text-indigo-400">Worked Scenarios</a>
-        <a href="#faq" class="hover:text-indigo-600 dark:hover:text-indigo-400">FAQ</a>
-        <button onclick="openModal('aboutModal')" class="hover:text-indigo-600 dark:hover:text-indigo-400">About</button>
+      <!-- 1st-Level Clean Underline Tabs (No Icons) -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-7 h-full">
+        <button id="navSipBtn" type="button" onclick="navigatePrimary('sip')" class="h-full inline-flex items-center border-b-2 brand-accent-border brand-accent-text text-sm font-semibold transition">
+          Step-Up SIP Calculator
+        </button>
+        <button id="navCtcBtn" type="button" onclick="navigatePrimary('ctc')" class="h-full inline-flex items-center border-b-2 border-transparent text-slate-400 hover:text-white text-sm font-medium transition">
+          CTC to In-Hand Salary
+        </button>
+        <button id="navAboutBtn" type="button" onclick="navigatePrimary('about')" class="h-full inline-flex items-center border-b-2 border-transparent text-slate-400 hover:text-white text-sm font-medium transition">
+          About Us
+        </button>
       </nav>
 
-      <div class="flex items-center gap-2">
-        <!-- Share Link Button & Popover -->
+      <!-- Right Utility Actions: Share Link -->
+      <div class="flex items-center gap-2.5">
         <div class="relative">
-          <button id="shareBtn" onclick="toggleSharePopover()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
-            <span>Share Link</span>
+          <button id="shareBtn" type="button" onclick="toggleSharePopover()" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-700 hover:border-slate-500 text-slate-200 transition">
+            Share Link
           </button>
 
           <div id="sharePopover" class="hidden absolute right-0 mt-2 w-80 card rounded-xl shadow-xl p-4 z-50">
             <div class="flex items-center justify-between mb-2">
               <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Shareable Scenario URL</span>
-              <button onclick="toggleSharePopover(false)" class="text-slate-400 hover:text-slate-600 text-sm">✕</button>
+              <button type="button" onclick="toggleSharePopover(false)" class="text-slate-400 hover:text-slate-200 text-sm">✕</button>
             </div>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mb-2">Anyone opening this link sees your exact lumpsum, SIP, step-up, and inflation values.</p>
+            <p class="text-xs text-slate-400 mb-2">Anyone opening this link sees your active calculator and exact input values.</p>
             <div class="flex gap-1.5 mb-3">
               <input id="shareUrlInput" type="text" readonly class="w-full text-xs px-2.5 py-1.5 rounded-lg subtle-box font-mono truncate" />
-              <button onclick="copyShareUrl()" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shrink-0">Copy</button>
+              <button type="button" onclick="copyShareUrl()" class="px-3 py-1.5 rounded-lg brand-primary-bg text-slate-950 text-xs font-bold shrink-0">Copy</button>
             </div>
-            <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
-              <a id="whatsappShareLink" href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-800">
+              <a id="whatsappShareLink" href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:underline">
                 <span>Share via WhatsApp</span>
               </a>
-              <button onclick="resetDefaults()" class="text-xs font-medium text-slate-500 hover:text-rose-600">Reset Defaults</button>
+              <button type="button" onclick="resetActiveDefaults()" class="text-xs font-medium text-slate-400 hover:text-rose-400">Reset Defaults</button>
             </div>
           </div>
         </div>
-
-        <!-- Theme Toggle -->
-        <button id="themeToggle" onclick="toggleTheme()" aria-label="Toggle Dark Mode" class="p-2 rounded-lg subtle-box text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition">
-          <span id="themeIcon">🌙</span>
-        </button>
       </div>
+    </div>
+
+    <!-- Mobile 1st-Level Clean Underline Tabs -->
+    <div class="md:hidden border-t border-slate-800 px-4 flex items-center gap-5 overflow-x-auto bg-slate-950">
+      <button id="mobNavSipBtn" type="button" onclick="navigatePrimary('sip')" class="py-2.5 border-b-2 brand-accent-border brand-accent-text text-xs font-semibold shrink-0 transition">
+        Step-Up SIP
+      </button>
+      <button id="mobNavCtcBtn" type="button" onclick="navigatePrimary('ctc')" class="py-2.5 border-b-2 border-transparent text-slate-400 text-xs font-medium shrink-0 transition">
+        CTC In-Hand
+      </button>
+      <button id="mobNavAboutBtn" type="button" onclick="navigatePrimary('about')" class="py-2.5 border-b-2 border-transparent text-slate-400 text-xs font-medium shrink-0 transition">
+        About Us
+      </button>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main id="calculator" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+  <!-- ======================================================================= -->
+  <!-- 2ND-LEVEL MINIMAL SECTION NAVIGATION BAR                                -->
+  <!-- ======================================================================= -->
+  <div id="calculatorSubNavBar" class="border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-10 flex items-center justify-between gap-4 overflow-x-auto">
+      <div class="flex items-center gap-5 text-xs font-medium text-slate-500 dark:text-slate-400 shrink-0">
+        <button type="button" onclick="scrollToActiveSection('top')" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Calculator</button>
+        <button type="button" onclick="scrollToActiveSection('math')" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">How Math Works</button>
+        <button type="button" onclick="scrollToActiveSection('scenarios')" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Worked Scenarios</button>
+        <button type="button" onclick="scrollToActiveSection('faq')" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">FAQ</button>
+      </div>
+      <span id="activeToolSubTag" class="hidden sm:inline text-[11px] text-slate-400 shrink-0">
+        Inflation-Adjusted Compounding
+      </span>
+    </div>
+  </div>
 
-    <!-- Page Title & Strategy Presets -->
-    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
-      <div>
-        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Step-Up SIP & Lumpsum Wealth Calculator</h1>
-        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Model initial capital + annual SIP escalation alongside real inflation-adjusted purchasing power.</p>
+  <!-- ======================================================================= -->
+  <!-- MAIN CONTENT CONTAINER                                                  -->
+  <!-- ======================================================================= -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ===================================================================== -->
+    <!-- PRIMARY VIEW 1: CALCULATORS                                           -->
+    <!-- ===================================================================== -->
+    <div id="calculatorsPrimaryView">
+
+      <!-- ------------------------------------------------------------------- -->
+      <!-- CALCULATOR A: STEP-UP SIP & LUMPSUM WEALTH CALCULATOR + CUSTOM DOCS -->
+      <!-- ------------------------------------------------------------------- -->
+      <div id="sipCalculatorView">
+        <!-- Page Title & Strategy Presets -->
+        <div id="sipTopAnchor" class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6 scroll-mt-28">
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Step-Up SIP & Lumpsum Calculator</h1>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Model initial capital up to ₹50L + annual SIP step-ups with inflation-adjusted purchasing power.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-xs text-slate-400 mr-1">Presets:</span>
+            <button type="button" onclick="applyPreset('starter')" class="px-2.5 py-1 rounded-md text-xs font-medium subtle-box hover:border-indigo-500 transition">Starter</button>
+            <button type="button" onclick="applyPreset('builder')" class="px-2.5 py-1 rounded-md text-xs font-medium subtle-box hover:border-indigo-500 transition">Wealth Builder</button>
+            <button type="button" onclick="applyPreset('aggressive')" class="px-2.5 py-1 rounded-md text-xs font-medium subtle-box hover:border-indigo-500 transition">Aggressive</button>
+            <button type="button" onclick="applyPreset('booster50')" class="px-2.5 py-1 rounded-md text-xs font-medium subtle-box hover:border-indigo-500 transition">50L Booster</button>
+          </div>
+        </div>
+
+        <!-- 12-Column Asymmetric Terminal Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- Left Rail: Controls (5 Cols) -->
+          <section aria-label="Step-Up SIP Calculator Inputs" class="lg:col-span-5 card rounded-2xl p-5 sm:p-6 shadow-sm space-y-6 lg:sticky lg:top-20">
+
+            <!-- 1. Initial Lumpsum (0 - 50 Lakhs) -->
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-1.5">
+                <div>
+                  <label for="lumpsumInput" class="block text-sm font-semibold text-slate-100">Initial Lumpsum Amount</label>
+                  <span id="lumpsumRangeHint" class="text-[11px] text-slate-400">Range: ₹0 – ₹50,00,000</span>
+                </div>
+                <div id="lumpsumGroup" class="wcag-input-group w-44">
+                  <span class="wcag-affix mr-1.5" aria-hidden="true">₹</span>
+                  <input id="lumpsumInput" type="number" inputmode="numeric" min="0" max="5000000" step="25000" value="500000" aria-describedby="lumpsumRangeHint lumpsumWords" class="wcag-number-input tabular-nums" />
+                </div>
+              </div>
+              <input id="lumpsumSlider" type="range" min="0" max="5000000" step="25000" value="500000" aria-label="Initial Lumpsum Amount Slider" class="wcag-slider" />
+              <div class="flex justify-between text-xs text-slate-400 mt-0.5 tabular-nums">
+                <span>₹0</span>
+                <span id="lumpsumWords" aria-live="polite" class="font-semibold text-emerald-400">₹5.00 Lakh</span>
+                <span>₹50 Lakh</span>
+              </div>
+              <!-- Quick Lumpsum Chips (WCAG 40px touch height) -->
+              <div role="group" aria-label="Quick Initial Lumpsum Presets" class="grid grid-cols-5 gap-2 mt-3">
+                <button type="button" data-lump-chip="0" onclick="setLumpsum(0)" class="min-h-[38px] rounded-lg text-xs font-semibold subtle-box text-slate-200 hover:border-emerald-500 transition">₹0</button>
+                <button type="button" data-lump-chip="500000" onclick="setLumpsum(500000)" class="min-h-[38px] rounded-lg text-xs font-semibold subtle-box text-slate-200 hover:border-emerald-500 transition">₹5L</button>
+                <button type="button" data-lump-chip="1500000" onclick="setLumpsum(1500000)" class="min-h-[38px] rounded-lg text-xs font-semibold subtle-box text-slate-200 hover:border-emerald-500 transition">₹15L</button>
+                <button type="button" data-lump-chip="2500000" onclick="setLumpsum(2500000)" class="min-h-[38px] rounded-lg text-xs font-semibold subtle-box text-slate-200 hover:border-emerald-500 transition">₹25L</button>
+                <button type="button" data-lump-chip="5000000" onclick="setLumpsum(5000000)" class="min-h-[38px] rounded-lg text-xs font-semibold subtle-box text-slate-200 hover:border-emerald-500 transition">₹50L</button>
+              </div>
+            </div>
+
+            <hr class="border-slate-800" />
+
+            <!-- 2. Monthly SIP Amount -->
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-1.5">
+                <div>
+                  <label for="sipInput" class="block text-sm font-semibold text-slate-100">Monthly SIP Investment</label>
+                  <span id="sipRangeHint" class="text-[11px] text-slate-400">Range: ₹500 – ₹5,00,000/mo</span>
+                </div>
+                <div id="sipGroup" class="wcag-input-group w-44">
+                  <span class="wcag-affix mr-1.5" aria-hidden="true">₹</span>
+                  <input id="sipInput" type="number" inputmode="numeric" min="500" max="500000" step="500" value="15000" aria-describedby="sipRangeHint sipWords" class="wcag-number-input tabular-nums" />
+                  <span class="wcag-affix ml-1" aria-hidden="true">/mo</span>
+                </div>
+              </div>
+              <input id="sipSlider" type="range" min="500" max="200000" step="500" value="15000" aria-label="Monthly SIP Investment Slider" class="wcag-slider" />
+              <div class="flex justify-between text-xs text-slate-400 mt-0.5 tabular-nums">
+                <span>₹500</span>
+                <span id="sipWords" aria-live="polite" class="font-semibold text-emerald-400">₹15,000 / mo</span>
+                <span>₹2 Lakh</span>
+              </div>
+            </div>
+
+            <!-- 3. Annual Step-Up (% or ₹) -->
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-1.5">
+                <div class="flex flex-col gap-1">
+                  <div class="flex items-center gap-2">
+                    <label for="stepInput" class="text-sm font-semibold text-slate-100">Annual SIP Step-Up</label>
+                    <div role="group" aria-label="Step-Up Unit Mode" class="inline-flex rounded-lg p-0.5 subtle-box text-xs font-bold">
+                      <button id="stepModePct" type="button" aria-pressed="true" onclick="setStepMode('pct')" class="min-w-[32px] min-h-[28px] px-2 rounded-md bg-emerald-500 text-slate-950 transition">%</button>
+                      <button id="stepModeAmt" type="button" aria-pressed="false" onclick="setStepMode('amt')" class="min-w-[32px] min-h-[28px] px-2 rounded-md text-slate-300 hover:text-white transition">₹</button>
+                    </div>
+                  </div>
+                  <span id="stepHelpLabel" class="text-[11px] text-slate-400">Increases SIP every 12 months</span>
+                </div>
+                <div id="stepGroup" class="wcag-input-group w-40">
+                  <span id="stepPrefix" class="wcag-affix mr-1 hidden" aria-hidden="true">₹</span>
+                  <input id="stepInput" type="number" inputmode="numeric" min="0" max="50" step="1" value="10" aria-describedby="stepHelpLabel" class="wcag-number-input tabular-nums" />
+                  <span id="stepSuffix" class="wcag-affix ml-1" aria-hidden="true">%</span>
+                </div>
+              </div>
+              <input id="stepSlider" type="range" min="0" max="30" step="1" value="10" aria-label="Annual SIP Step-Up Slider" class="wcag-slider" />
+              <div class="flex justify-between text-xs text-slate-400 mt-0.5 tabular-nums">
+                <span id="stepMinLabel">0%</span>
+                <span id="stepCurrentBadge" class="font-semibold text-emerald-400">+10% every year</span>
+                <span id="stepMaxLabel">30%</span>
+              </div>
+            </div>
+
+            <hr class="border-slate-800" />
+
+            <!-- 4. Expected Return & Inflation Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-3.5 rounded-xl subtle-box space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <label for="rateInput" class="text-xs font-semibold text-slate-200">Expected Return</label>
+                  <div id="rateGroup" class="wcag-input-group w-24 !min-h-[36px]">
+                    <input id="rateInput" type="number" inputmode="decimal" min="1" max="30" step="0.5" value="12" class="wcag-number-input text-sm tabular-nums" />
+                    <span class="wcag-affix ml-1" aria-hidden="true">%</span>
+                  </div>
+                </div>
+                <input id="rateSlider" type="range" min="4" max="24" step="0.5" value="12" aria-label="Expected Return Percentage Slider" class="wcag-slider" />
+                <div class="flex justify-between text-[11px] text-slate-400 tabular-nums">
+                  <span>4%</span>
+                  <span>p.a. CAGR</span>
+                  <span>24%</span>
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-xl subtle-box space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <label for="infInput" class="text-xs font-semibold text-slate-200">Inflation Rate</label>
+                  <div id="infGroup" class="wcag-input-group w-24 !min-h-[36px]">
+                    <input id="infInput" type="number" inputmode="decimal" min="0" max="15" step="0.5" value="6" class="wcag-number-input text-sm tabular-nums" />
+                    <span class="wcag-affix ml-1" aria-hidden="true">%</span>
+                  </div>
+                </div>
+                <input id="infSlider" type="range" min="0" max="12" step="0.5" value="6" aria-label="Expected Inflation Percentage Slider" class="wcag-slider" />
+                <div class="flex justify-between text-[11px] text-slate-400 tabular-nums">
+                  <span>0%</span>
+                  <span>p.a. CPI</span>
+                  <span>12%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5. Investment Horizon -->
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-1.5">
+                <div>
+                  <label for="yearsInput" class="block text-sm font-semibold text-slate-100">Investment Horizon</label>
+                  <span id="realCagrBadge" aria-live="polite" class="text-xs font-semibold text-emerald-400">Real Return (Fisher): 5.66% p.a.</span>
+                </div>
+                <div id="yearsGroup" class="wcag-input-group w-32">
+                  <input id="yearsInput" type="number" inputmode="numeric" min="1" max="40" step="1" value="15" aria-describedby="realCagrBadge" class="wcag-number-input tabular-nums" />
+                  <span class="wcag-affix ml-1.5" aria-hidden="true">Yrs</span>
+                </div>
+              </div>
+              <input id="yearsSlider" type="range" min="1" max="40" step="1" value="15" aria-label="Investment Horizon Years Slider" class="wcag-slider" />
+              <div class="flex justify-between text-xs text-slate-400 mt-0.5 tabular-nums">
+                <span>1 Yr</span>
+                <span>20 Yrs</span>
+                <span>40 Yrs</span>
+              </div>
+            </div>
+
+          </section>
+
+          <!-- Right Canvas: Analytics, Charts & Ledger (7 Cols) -->
+          <section class="lg:col-span-7 space-y-6">
+
+            <!-- Hero Valuation Banner -->
+            <div class="card rounded-2xl p-5 sm:p-6 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Projected Maturity Valuation</span>
+                <div class="inline-flex rounded-lg p-1 subtle-box text-xs font-semibold">
+                  <button id="focusRealBtn" type="button" onclick="setHeroFocus('real')" class="px-2.5 py-1 rounded-md bg-indigo-600 text-white transition">Today's Purchasing Power</button>
+                  <button id="focusNominalBtn" type="button" onclick="setHeroFocus('nominal')" class="px-2.5 py-1 rounded-md text-slate-600 dark:text-slate-300 transition">Nominal Corpus</button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end pb-5 border-b border-slate-200 dark:border-slate-800">
+                <div>
+                  <div id="heroPrimaryLabel" class="text-xs font-medium text-emerald-600 dark:text-emerald-400 mb-1">Inflation-Adjusted Value (Today's ₹)</div>
+                  <div id="heroPrimaryValue" class="text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums text-slate-900 dark:text-white">₹0</div>
+                  <div id="heroPrimaryWords" class="text-xs text-slate-500 mt-1">Zero</div>
+                </div>
+                <div class="sm:text-right">
+                  <div id="heroSecondaryLabel" class="text-xs font-medium text-slate-500 mb-1">Nominal Future Corpus</div>
+                  <div id="heroSecondaryValue" class="text-xl sm:text-2xl font-bold tabular-nums text-indigo-600 dark:text-indigo-400">₹0</div>
+                  <div id="heroSecondaryWords" class="text-xs text-slate-500 mt-1">Zero</div>
+                </div>
+              </div>
+
+              <!-- 4 Key KPI Tiles -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
+                <div class="p-3 rounded-xl subtle-box">
+                  <div class="text-[11px] font-medium text-slate-500">Initial Lumpsum</div>
+                  <div id="kpiLumpsum" class="text-sm sm:text-base font-bold tabular-nums mt-0.5">₹0</div>
+                </div>
+                <div class="p-3 rounded-xl subtle-box">
+                  <div class="text-[11px] font-medium text-slate-500">Total SIP Deposits</div>
+                  <div id="kpiSipInvested" class="text-sm sm:text-base font-bold tabular-nums mt-0.5">₹0</div>
+                </div>
+                <div class="p-3 rounded-xl subtle-box">
+                  <div class="text-[11px] font-medium text-slate-500">Wealth Gained</div>
+                  <div id="kpiGains" class="text-sm sm:text-base font-bold tabular-nums text-emerald-600 dark:text-emerald-400 mt-0.5">₹0</div>
+                </div>
+                <div class="p-3 rounded-xl subtle-box">
+                  <div class="text-[11px] font-medium text-slate-500">Wealth Multiple</div>
+                  <div id="kpiMultiple" class="text-sm sm:text-base font-bold tabular-nums text-indigo-600 dark:text-indigo-400 mt-0.5">0.00x</div>
+                </div>
+              </div>
+
+              <!-- Contextual Action / Lead-Capture Bar -->
+              <div class="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="text-xs text-slate-600 dark:text-slate-300">
+                  <span class="font-semibold">Next Step:</span> Save your <span id="ctaSipSummary" class="font-bold text-indigo-600 dark:text-indigo-400">₹15,000/mo</span> plan or compare direct mutual fund execution platforms.
+                </div>
+                <div class="flex flex-wrap gap-2 shrink-0">
+                  <button type="button" onclick="openModal('leadModal')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition">
+                    Get Free PDF Plan
+                  </button>
+                  <button type="button" onclick="openModal('platformModal')" class="px-3 py-1.5 rounded-lg subtle-box hover:border-indigo-500 text-xs font-semibold transition">
+                    Compare Platforms
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Growth Trajectory Chart -->
+            <div class="card rounded-2xl p-5 sm:p-6 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div>
+                  <h2 class="text-base font-bold">Wealth Compounding Trajectory</h2>
+                  <p class="text-xs text-slate-500">Total Invested vs. Nominal Maturity vs. Inflation-Adjusted Corpus</p>
+                </div>
+                <div class="inline-flex rounded-lg p-0.5 subtle-box text-xs font-semibold">
+                  <button id="chartLineBtn" type="button" onclick="setChartType('line')" class="px-2.5 py-1 rounded-md bg-indigo-600 text-white">Area</button>
+                  <button id="chartBarBtn" type="button" onclick="setChartType('bar')" class="px-2.5 py-1 rounded-md text-slate-600 dark:text-slate-300">Bar</button>
+                </div>
+              </div>
+              <div class="h-72 w-full">
+                <canvas id="growthChart"></canvas>
+              </div>
+            </div>
+
+            <!-- 3-Way Composition Donut + Stacked Bar -->
+            <div class="card rounded-2xl p-5 sm:p-6 shadow-sm">
+              <h2 class="text-base font-bold mb-1">Corpus Composition Breakdown</h2>
+              <p class="text-xs text-slate-500 mb-4">Contribution of Initial Lumpsum, Step-Up SIP Deposits, and Compounded Capital Gains</p>
+
+              <div class="w-full h-3 rounded-full overflow-hidden flex bg-slate-200 dark:bg-slate-800 mb-5">
+                <div id="barLumpsum" class="bg-indigo-600 transition-all duration-300" style="width: 20%"></div>
+                <div id="barSip" class="bg-slate-500 transition-all duration-300" style="width: 30%"></div>
+                <div id="barGains" class="bg-emerald-500 transition-all duration-300" style="width: 50%"></div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+                <div class="sm:col-span-5 h-44 flex items-center justify-center">
+                  <canvas id="donutChart"></canvas>
+                </div>
+                <div class="sm:col-span-7 space-y-2.5">
+                  <div class="flex items-center justify-between p-2.5 rounded-xl subtle-box">
+                    <div class="flex items-center gap-2">
+                      <span class="w-3 h-3 rounded-full bg-indigo-600"></span>
+                      <span class="text-xs font-semibold">Initial Lumpsum</span>
+                    </div>
+                    <div class="text-right tabular-nums">
+                      <div id="compLumpsumVal" class="text-xs font-bold">₹0</div>
+                      <div id="compLumpsumPct" class="text-[11px] text-slate-500">0%</div>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between p-2.5 rounded-xl subtle-box">
+                    <div class="flex items-center gap-2">
+                      <span class="w-3 h-3 rounded-full bg-slate-500"></span>
+                      <span class="text-xs font-semibold">Step-Up SIP Deposits</span>
+                    </div>
+                    <div class="text-right tabular-nums">
+                      <div id="compSipVal" class="text-xs font-bold">₹0</div>
+                      <div id="compSipPct" class="text-[11px] text-slate-500">0%</div>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between p-2.5 rounded-xl subtle-box">
+                    <div class="flex items-center gap-2">
+                      <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                      <span class="text-xs font-semibold">Compounded Gains</span>
+                    </div>
+                    <div class="text-right tabular-nums">
+                      <div id="compGainsVal" class="text-xs font-bold text-emerald-600 dark:text-emerald-400">₹0</div>
+                      <div id="compGainsPct" class="text-[11px] text-slate-500">0%</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Year-by-Year Amortization Ledger -->
+            <div class="card rounded-2xl p-5 sm:p-6 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <div>
+                  <h2 class="text-base font-bold">Year-by-Year Wealth Schedule</h2>
+                  <p class="text-xs text-slate-500">Annual SIP escalation, cumulative deposits, and nominal vs. inflation-adjusted corpus</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button id="filterMilestoneBtn" type="button" onclick="toggleMilestoneFilter()" class="px-3 py-1.5 rounded-lg subtle-box text-xs font-semibold hover:border-indigo-500 transition">
+                    Show 5-Yr Milestones
+                  </button>
+                  <button type="button" onclick="exportCSV()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-slate-700 hover:bg-slate-800 text-white text-xs font-semibold transition">
+                    <span>⬇ Export CSV</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="overflow-x-auto max-h-96 border border-slate-200 dark:border-slate-800 rounded-xl">
+                <table class="w-full text-left border-collapse text-xs tabular-nums">
+                  <thead class="sticky top-0 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold uppercase tracking-wider">
+                    <tr>
+                      <th class="py-2.5 px-3">Year</th>
+                      <th class="py-2.5 px-3 text-right">Monthly SIP</th>
+                      <th class="py-2.5 px-3 text-right">Total Invested</th>
+                      <th class="py-2.5 px-3 text-right">Nominal Corpus</th>
+                      <th class="py-2.5 px-3 text-right text-emerald-600 dark:text-emerald-400">Inflation-Adjusted</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ledgerBody" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+                </table>
+              </div>
+            </div>
+
+          </section>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- CUSTOM CONTENT FOR STEP-UP SIP CALCULATOR                         -->
+        <!-- ================================================================= -->
+        <div class="mt-14 pt-10 border-t border-slate-200 dark:border-slate-800 max-w-5xl mx-auto space-y-12">
+
+          <!-- 1. How Step-Up SIP Math Works -->
+          <section id="sipMathSection" class="scroll-mt-28 space-y-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Step-Up SIP & Lumpsum Methodology</span>
+              <h2 class="text-2xl font-extrabold mt-1">How Step-Up SIP & Initial Lumpsum Math Works</h2>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+                Standard SIP calculators assume you start with zero capital and invest the exact same monthly amount for decades even as your income grows. Combining an <strong>initial lump sum</strong> with an <strong>annual Step-Up SIP</strong> reflects how Indian salaried professionals and business owners actually build wealth—deploying existing savings upfront while stepping up monthly SIPs alongside annual salary increments.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="card rounded-xl p-5">
+                <h3 class="font-bold text-sm mb-2">1. Front-Loaded Lumpsum Boost</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Your initial lump sum (from ₹0 up to ₹50 Lakhs) compounds from Month 1 at the effective monthly rate <code class="px-1 py-0.5 rounded subtle-box">r = (1 + R)^(1/12) - 1</code>. Even a ₹5 Lakh head start can add over ₹27 Lakhs to a 15-year equity portfolio at 12% CAGR.
+                </p>
+              </div>
+              <div class="card rounded-xl p-5">
+                <h3 class="font-bold text-sm mb-2">2. Annual SIP Step-Up Escalation</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  After every 12 monthly installments, your SIP automatically increases by your chosen percentage (<code class="px-1 py-0.5 rounded subtle-box">SIP × (1 + g)</code>) or fixed rupee top-up (<code class="px-1 py-0.5 rounded subtle-box">SIP + Δ</code>). A 10% annual step-up nearly doubles maturity wealth compared to a flat SIP.
+                </p>
+              </div>
+              <div class="card rounded-xl p-5">
+                <h3 class="font-bold text-sm mb-2">3. Inflation Deflation & Real CAGR</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Future rupees buy less than today's rupees. We deflate every year's nominal corpus using <code class="px-1 py-0.5 rounded subtle-box">V_real = V_nom / (1 + i)^t</code> and compute Fisher's exact real return <code class="px-1 py-0.5 rounded subtle-box">((1 + R)/(1 + i)) - 1</code>.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. Worked Step-Up SIP Scenarios -->
+          <section id="sipScenariosSection" class="scroll-mt-28">
+            <h2 class="text-xl font-extrabold mb-1">Worked Step-Up SIP & Lumpsum Scenarios</h2>
+            <p class="text-xs text-slate-500 mb-5">Click any investor profile below to load its exact parameters into the Step-Up SIP Calculator above.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="card rounded-xl p-5 flex flex-col justify-between">
+                <div>
+                  <div class="text-xs font-bold text-indigo-600 dark:text-indigo-400">Scenario A • Early Career</div>
+                  <h3 class="font-bold text-base mt-1">₹1L Lumpsum + ₹10k Step-Up</h3>
+                  <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+                    Starts with ₹1,00,000 savings and ₹10,000/month SIP stepped up by 10% every year for 20 years at 12% return and 6% inflation.
+                  </p>
+                </div>
+                <button type="button" onclick="loadScenario(100000, 10000, 'pct', 10, 12, 6, 20)" class="mt-4 w-full py-2 rounded-lg subtle-box hover:border-indigo-500 text-xs font-semibold transition">
+                  Load Scenario A →
+                </button>
+              </div>
+
+              <div class="card rounded-xl p-5 flex flex-col justify-between">
+                <div>
+                  <div class="text-xs font-bold text-emerald-600 dark:text-emerald-400">Scenario B • Mid-Career</div>
+                  <h3 class="font-bold text-base mt-1">₹15L Lumpsum + ₹25k Step-Up</h3>
+                  <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+                    Deploys ₹15,00,000 existing corpus alongside ₹25,000/month SIP with a 10% annual step-up over 15 years at 12% return.
+                  </p>
+                </div>
+                <button type="button" onclick="loadScenario(1500000, 25000, 'pct', 10, 12, 6, 15)" class="mt-4 w-full py-2 rounded-lg subtle-box hover:border-indigo-500 text-xs font-semibold transition">
+                  Load Scenario B →
+                </button>
+              </div>
+
+              <div class="card rounded-xl p-5 flex flex-col justify-between">
+                <div>
+                  <div class="text-xs font-bold text-amber-600 dark:text-amber-400">Scenario C • High-Net-Worth</div>
+                  <h3 class="font-bold text-base mt-1">₹50L Lumpsum + ₹50k Step-Up</h3>
+                  <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+                    Combines the maximum ₹50,00,000 initial allocation with ₹50,000/month SIP stepped up by ₹5,000/yr for 15 years at 12.5% return.
+                  </p>
+                </div>
+                <button type="button" onclick="loadScenario(5000000, 50000, 'amt', 5000, 12.5, 6, 15)" class="mt-4 w-full py-2 rounded-lg subtle-box hover:border-indigo-500 text-xs font-semibold transition">
+                  Load Scenario C →
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. Step-Up SIP FAQ Accordion -->
+          <section id="sipFaqSection" class="scroll-mt-28 pb-6">
+            <h2 class="text-xl font-extrabold mb-4">Step-Up SIP & Lumpsum — Frequently Asked Questions</h2>
+            <div class="space-y-2.5">
+              <details class="card rounded-xl p-4 group" open>
+                <summary class="font-semibold text-sm cursor-pointer list-none flex justify-between items-center">
+                  <span>What is the difference between Nominal Corpus and Inflation-Adjusted Value?</span>
+                  <span class="text-slate-400 group-open:rotate-180 transition">▼</span>
+                </summary>
+                <p class="text-xs text-slate-600 dark:text-slate-400 mt-2.5 leading-relaxed">
+                  <strong>Nominal Corpus</strong> is the actual rupee balance shown in your mutual fund statement at maturity. <strong>Inflation-Adjusted Value</strong> discounts that future amount by your expected inflation rate (typically 6% in India) to show what that money can actually purchase in today's prices.
+                </p>
+              </details>
+
+              <details class="card rounded-xl p-4 group">
+                <summary class="font-semibold text-sm cursor-pointer list-none flex justify-between items-center">
+                  <span>Should I choose Percentage (%) or Fixed Rupee (₹) Step-Up?</span>
+                  <span class="text-slate-400 group-open:rotate-180 transition">▼</span>
+                </summary>
+                <p class="text-xs text-slate-600 dark:text-slate-400 mt-2.5 leading-relaxed">
+                  A <strong>Percentage (%) step-up</strong> (e.g., 10% annually) compounds your contribution size exponentially and aligns well with percentage salary hikes. A <strong>Fixed Rupee (₹) step-up</strong> (e.g., +₹2,000 every year) keeps your future cash-flow commitments linear and predictable.
+                </p>
+              </details>
+
+              <details class="card rounded-xl p-4 group">
+                <summary class="font-semibold text-sm cursor-pointer list-none flex justify-between items-center">
+                  <span>How is Fisher's Real Rate of Return calculated?</span>
+                  <span class="text-slate-400 group-open:rotate-180 transition">▼</span>
+                </summary>
+                <p class="text-xs text-slate-600 dark:text-slate-400 mt-2.5 leading-relaxed">
+                  Instead of simply subtracting inflation from returns, we use the exact Fisher equation: <code>Real Return = ((1 + Nominal Return) / (1 + Inflation)) - 1</code>. For example, a 12% nominal return with 6% inflation yields an exact real return of <strong>5.66% p.a.</strong>
+                </p>
+              </details>
+
+              <details class="card rounded-xl p-4 group">
+                <summary class="font-semibold text-sm cursor-pointer list-none flex justify-between items-center">
+                  <span>Are mutual fund returns guaranteed or tax-free?</span>
+                  <span class="text-slate-400 group-open:rotate-180 transition">▼</span>
+                </summary>
+                <p class="text-xs text-slate-600 dark:text-slate-400 mt-2.5 leading-relaxed">
+                  No. Mutual fund returns are market-linked and fluctuate over time. Additionally, capital gains on equity and debt mutual funds are subject to prevailing Indian Income Tax rules (STCG/LTCG) upon redemption. Always factor post-tax returns into long-term goals.
+                </p>
+              </details>
+            </div>
+          </section>
+
+        </div>
+      </div> <!-- End #sipCalculatorView -->
+
+      <!-- ------------------------------------------------------------------- -->
+      <!-- CALCULATOR B: INDIAN CTC TO IN-HAND SALARY CALCULATOR + CUSTOM DOCS -->
+      <!-- ------------------------------------------------------------------- -->
+      <div id="ctcCalculatorView" class="hidden">
+        <div id="ctcTopAnchor" class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6 scroll-mt-28">
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">CTC to In-Hand Salary Calculator</h1>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">FY 2026-27 take-home salary breakdown with EPF, Employer NPS u/s 80CCD(2), and New vs. Old Tax Regimes.</p>
+          </div>
+
+          <!-- Tax Regime Switcher -->
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex rounded-lg p-1 subtle-box text-xs font-medium">
+              <button id="regimeNewBtn" type="button" onclick="setCtcRegime('new')" class="px-3 py-1 rounded-md bg-indigo-600 text-white font-semibold transition">
+                New Regime
+              </button>
+              <button id="regimeOldBtn" type="button" onclick="setCtcRegime('old')" class="px-3 py-1 rounded-md text-slate-600 dark:text-slate-300 transition">
+                Old Regime
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- Left 5-Col Control Rail -->
+          <section aria-label="CTC to In-Hand Salary Calculator Inputs" class="lg:col-span-5 card rounded-2xl p-5 sm:p-6 shadow-sm space-y-5 lg:sticky lg:top-20">
+
+            <!-- 1. Annual CTC -->
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-1.5">
+                <div>
+                  <label for="ctcInput" class="block text-sm font-semibold text-slate-100">Annual Cost to Company (CTC)</label>
+                  <span id="ctcRangeHint" class="text-[11px] text-slate-400">Range: ₹3 Lakh – ₹1.50 Cr</span>
+                </div>
+                <div id="ctcGroup" class="wcag-input-group w-44">
+                  <span class="wcag-affix mr-1.5" aria-hidden="true">₹</span>
+                  <input id="ctcInput" type="number" inputmode="numeric" min="300000" max="15000000" step="25000" value="1800000" aria-describedby="ctcRangeHint ctcWords" class="wcag-number-input tabular-nums" />
+                </div>
+              </div>
+              <input id="ctcSlider" type="range" min="300000" max="10000000" step="25000" value="1800000" aria-label="Annual Cost to Company Slider" class="wcag-slider" />
+              <div class="flex justify-between text-xs text-slate-400 mt-0.5 tabular-nums">
+                <span>₹3 Lakh</span>
+                <span id="ctcWords" aria-live="polite" class="font-semibold text-emerald-400">₹18.00 Lakh</span>
+                <span>₹1 Cr+</span>
+              </div>
+              <!-- Quick CTC Chips -->
+              <div role="group" aria-label="Quick Annual CTC Presets" class="grid grid-cols-6 gap-1.5 mt-3">
+                <button type="button" data-ctc-chip="800000" onclick="setCtcAmount(800000)" class="min-h-[38px] rounded-lg text-xs font-semibold subtle-box text-slate-200 hover:border-emerald-500 transition">₹8L</button>
+                <button type="button" data-ctc-chip="1200000" onclick="setCtcAmount(1200000)" class="min-h-[38px] rounded-lg text-xs font-semibold subtle-box text-slate-200 hover:border-emerald-500 transition">₹12L</button>
+                <button type="button" data-ctc-chip="1800000" onclick="setCtcAmount(1800000)" class="min-h-[38px] rounded-lg text-xs font-semibold subtle-box text-slate-200 hover:border-emerald-500 transition">₹18L</button>
+                <button type="button" data-ctc-chip="2500000" onclick="setCtcAmount(2500000)" class="min-h-[38px] rounded-lg text-xs font-semibold subtle-box text-slate-200 hover:border-emerald-500 transition">₹25L</button>
+                <button type="button" data-ctc-chip="4000000" onclick="setCtcAmount(4000000)" class="min-h-[38px] rounded-lg text-xs font-semibold subtle-box text-slate-200 hover:border-emerald-500 transition">₹40L</button>
+                <button type="button" data-ctc-chip="6000000" onclick="setCtcAmount(6000000)" class="min-h-[38px] rounded-lg text-xs font-semibold subtle-box text-slate-200 hover:border-emerald-500 transition">₹60L</button>
+              </div>
+            </div>
+
+            <hr class="border-slate-800" />
+
+            <!-- 2. Basic Salary % & Variable Pay -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-3.5 rounded-xl subtle-box space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <label for="basicPctInput" class="text-xs font-semibold text-slate-200">Basic Salary</label>
+                  <div id="basicPctGroup" class="wcag-input-group w-24 !min-h-[36px]">
+                    <input id="basicPctInput" type="number" inputmode="numeric" min="30" max="60" step="1" value="40" aria-describedby="basicAnnualLabel" class="wcag-number-input text-sm tabular-nums" />
+                    <span class="wcag-affix ml-1" aria-hidden="true">%</span>
+                  </div>
+                </div>
+                <input id="basicPctSlider" type="range" min="30" max="60" step="1" value="40" aria-label="Basic Salary Percentage Slider" class="wcag-slider" />
+                <div id="basicAnnualLabel" aria-live="polite" class="text-xs text-slate-300 font-medium tabular-nums">Basic: ₹7,20,000/yr</div>
+              </div>
+
+              <div class="p-3.5 rounded-xl subtle-box space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5">
+                    <label for="varInput" class="text-xs font-semibold text-slate-200">Variable</label>
+                    <div role="group" aria-label="Variable Bonus Unit Mode" class="inline-flex rounded-md p-0.5 bg-slate-950 border border-slate-700 text-[11px] font-bold">
+                      <button id="varModePct" type="button" aria-pressed="true" onclick="setCtcVarMode('pct')" class="min-w-[26px] min-h-[24px] bg-emerald-500 text-slate-950 rounded transition">%</button>
+                      <button id="varModeAmt" type="button" aria-pressed="false" onclick="setCtcVarMode('amt')" class="min-w-[26px] min-h-[24px] text-slate-300 hover:text-white rounded transition">₹</button>
+                    </div>
+                  </div>
+                  <div id="varGroup" class="wcag-input-group w-28 !min-h-[36px]">
+                    <span id="varPrefix" class="wcag-affix mr-1 hidden" aria-hidden="true">₹</span>
+                    <input id="varInput" type="number" inputmode="numeric" min="0" max="5000000" step="1" value="10" aria-describedby="varAnnualLabel" class="wcag-number-input text-sm tabular-nums" />
+                    <span id="varSuffix" class="wcag-affix ml-1" aria-hidden="true">%</span>
+                  </div>
+                </div>
+                <input id="varSlider" type="range" min="0" max="40" step="1" value="10" aria-label="Variable Bonus Slider" class="wcag-slider" />
+                <div class="flex items-center justify-between gap-2">
+                  <span id="varAnnualLabel" aria-live="polite" class="text-xs text-slate-300 font-medium tabular-nums">₹1,80,000/yr</span>
+                  <label class="inline-flex items-center gap-1.5 text-xs text-slate-300 cursor-pointer min-h-[28px]">
+                    <input id="varAnnualPayout" type="checkbox" checked onchange="calculateCtcAndRender()" class="w-4 h-4 rounded accent-emerald-500" />
+                    <span>Annual</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <hr class="border-slate-800" />
+
+            <!-- 3. EPF Settings -->
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span id="epfRuleLabel" class="text-xs font-semibold text-slate-200">EPF Contribution Rule</span>
+                <div role="group" aria-labelledby="epfRuleLabel" class="inline-flex rounded-lg p-1 subtle-box text-xs font-semibold">
+                  <button id="pfRule12Btn" type="button" aria-pressed="true" onclick="setCtcPfRule('12pct')" class="min-h-[32px] px-3 rounded-md bg-emerald-500 text-slate-950 transition">12% of Basic</button>
+                  <button id="pfRuleCapBtn" type="button" aria-pressed="false" onclick="setCtcPfRule('capped')" class="min-h-[32px] px-3 rounded-md text-slate-300 hover:text-white transition">₹1,800/mo Cap</button>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <label class="inline-flex items-center gap-2 text-slate-300 cursor-pointer min-h-[32px]">
+                  <input id="employerPfInCtc" type="checkbox" checked onchange="calculateCtcAndRender()" class="w-4 h-4 rounded accent-emerald-500" />
+                  <span>Employer PF (12%) is part of CTC</span>
+                </label>
+                <span id="pfAmountPreview" aria-live="polite" class="font-semibold tabular-nums text-emerald-400">₹7,200/mo each</span>
+              </div>
+            </div>
+
+            <hr class="border-slate-800" />
+
+            <!-- 4. Employer NPS u/s 80CCD(2) -->
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                  <label for="npsInput" class="text-xs font-semibold text-slate-200">Employer NPS u/s 80CCD(2)</label>
+                  <div role="group" aria-label="Employer NPS Frequency" class="inline-flex rounded-md p-0.5 subtle-box text-[11px] font-bold">
+                    <button id="npsFreqYr" type="button" aria-pressed="true" onclick="setCtcNpsFreq('yr')" class="min-w-[30px] min-h-[26px] bg-emerald-500 text-slate-950 rounded transition">Yr</button>
+                    <button id="npsFreqMo" type="button" aria-pressed="false" onclick="setCtcNpsFreq('mo')" class="min-w-[30px] min-h-[26px] text-slate-300 hover:text-white rounded transition">Mo</button>
+                  </div>
+                </div>
+                <div id="npsGroup" class="wcag-input-group w-36 !min-h-[38px]">
+                  <span class="wcag-affix mr-1" aria-hidden="true">₹</span>
+                  <input id="npsInput" type="number" inputmode="numeric" min="0" max="2500000" step="1000" value="0" class="wcag-number-input text-sm tabular-nums" />
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs text-slate-400">Quick % of Basic:</span>
+                <div role="group" aria-label="Employer NPS Percentage Presets" class="flex gap-1.5">
+                  <button type="button" onclick="setNpsPresetPct(0)" class="min-h-[32px] px-2.5 rounded-md text-xs font-semibold subtle-box text-slate-200 hover:border-emerald-500 transition">0%</button>
+                  <button type="button" onclick="setNpsPresetPct(10)" class="min-h-[32px] px-2.5 rounded-md text-xs font-semibold subtle-box text-slate-200 hover:border-emerald-500 transition">10% (Old)</button>
+                  <button type="button" onclick="setNpsPresetPct(14)" class="min-h-[32px] px-2.5 rounded-md text-xs font-semibold subtle-box text-slate-200 hover:border-emerald-500 transition">14% (New)</button>
+                </div>
+              </div>
+
+              <!-- Section 17(2)(vii) ₹7.5L Perquisite Cap Alert -->
+              <div id="npsCapWarning" role="alert" class="hidden p-3 rounded-lg bg-amber-950/70 border border-amber-600/70 text-xs text-amber-200 leading-snug">
+                ⚠️ <strong>Perquisite Alert u/s 17(2)(vii):</strong> Employer PF + Employer NPS (<span id="combinedRetiralVal">₹0</span>/yr) exceeds the <strong>₹7,50,000</strong> tax-free cap. Excess is taxed as perquisite.
+              </div>
+            </div>
+
+            <!-- 5. Professional Tax -->
+            <div class="flex items-center justify-between gap-3 pt-1">
+              <div>
+                <label for="ptInput" class="block text-xs font-semibold text-slate-200">Professional Tax (Monthly)</label>
+                <span class="text-[11px] text-slate-400">Standard state PT: ₹0 – ₹200/mo</span>
+              </div>
+              <div id="ptGroup" class="wcag-input-group w-32 !min-h-[38px]">
+                <span class="wcag-affix mr-1" aria-hidden="true">₹</span>
+                <input id="ptInput" type="number" inputmode="numeric" min="0" max="500" step="50" value="200" class="wcag-number-input text-sm tabular-nums" />
+              </div>
+            </div>
+
+            <!-- 6. Old Regime Deductions Panel -->
+            <div id="oldRegimeDeductionsPanel" class="hidden pt-4 border-t border-slate-800 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Old Regime Exemptions & Deductions</span>
+                <span id="totalOldDedBadge" aria-live="polite" class="text-xs font-bold text-emerald-400">Total: ₹2,00,000</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div>
+                  <label for="dedHraInput" class="block text-xs font-medium text-slate-300 mb-1.5">HRA Exemption (Annual)</label>
+                  <div class="wcag-input-group w-full !min-h-[38px]">
+                    <span class="wcag-affix mr-1" aria-hidden="true">₹</span>
+                    <input id="dedHraInput" type="number" inputmode="numeric" min="0" max="2000000" step="5000" value="0" class="wcag-number-input text-sm tabular-nums" />
+                  </div>
+                </div>
+                <div>
+                  <label for="ded80cInput" class="block text-xs font-medium text-slate-300 mb-1.5">Sec 80C (Max ₹1.5L)</label>
+                  <div class="wcag-input-group w-full !min-h-[38px]">
+                    <span class="wcag-affix mr-1" aria-hidden="true">₹</span>
+                    <input id="ded80cInput" type="number" inputmode="numeric" min="0" max="150000" step="5000" value="150000" class="wcag-number-input text-sm tabular-nums" />
+                  </div>
+                </div>
+                <div>
+                  <label for="ded80dInput" class="block text-xs font-medium text-slate-300 mb-1.5">Sec 80D Health Ins.</label>
+                  <div class="wcag-input-group w-full !min-h-[38px]">
+                    <span class="wcag-affix mr-1" aria-hidden="true">₹</span>
+                    <input id="ded80dInput" type="number" inputmode="numeric" min="0" max="100000" step="2500" value="25000" class="wcag-number-input text-sm tabular-nums" />
+                  </div>
+                </div>
+                <div>
+                  <label for="ded80ccd1bInput" class="block text-xs font-medium text-slate-300 mb-1.5">80CCD(1B) Self NPS</label>
+                  <div class="wcag-input-group w-full !min-h-[38px]">
+                    <span class="wcag-affix mr-1" aria-hidden="true">₹</span>
+                    <input id="ded80ccd1bInput" type="number" inputmode="numeric" min="0" max="50000" step="5000" value="0" class="wcag-number-input text-sm tabular-nums" />
+                  </div>
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="ded24bInput" class="block text-xs font-medium text-slate-300 mb-1.5">Sec 24(b) Home Loan Interest (Max ₹2,00,000)</label>
+                  <div class="wcag-input-group w-full !min-h-[38px]">
+                    <span class="wcag-affix mr-1" aria-hidden="true">₹</span>
+                    <input id="ded24bInput" type="number" inputmode="numeric" min="0" max="200000" step="10000" value="0" class="wcag-number-input text-sm tabular-nums" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </section>
+
+          <!-- Right 7-Col Analytics Canvas -->
+          <section class="lg:col-span-7 space-y-6">
+
+            <!-- Hero Net In-Hand Salary Banner -->
+            <div class="card rounded-2xl p-5 sm:p-6 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Estimated Net Take-Home Pay</span>
+                <span id="regimeSavingsBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                  New Regime saves ₹0/yr vs Old
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end pb-5 border-b border-slate-200 dark:border-slate-800">
+                <div>
+                  <div class="text-xs font-medium text-emerald-600 dark:text-emerald-400 mb-1">Monthly Net In-Hand Salary</div>
+                  <div id="ctcMonthlyInHand" class="text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums text-slate-900 dark:text-white">₹0</div>
+                  <div id="ctcMonthlySubnote" class="text-xs text-slate-500 mt-1">Fixed monthly cash credit after PF, PT & TDS</div>
+                </div>
+                <div class="sm:text-right">
+                  <div class="text-xs font-medium text-slate-500 mb-1">Annual Net Take-Home (incl. Bonus)</div>
+                  <div id="ctcAnnualInHand" class="text-xl sm:text-2xl font-bold tabular-nums text-indigo-600 dark:text-indigo-400">₹0</div>
+                  <div id="ctcTakeHomePct" class="text-xs text-slate-500 mt-1">0% of Annual CTC</div>
+                </div>
+              </div>
+
+              <!-- 4 KPI Tiles -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
+                <div class="p-3 rounded-xl subtle-box">
+                  <div class="text-[11px] font-medium text-slate-500">Net Taxable Income</div>
+                  <div id="ctcKpiTaxable" class="text-sm sm:text-base font-bold tabular-nums mt-0.5">₹0</div>
+                </div>
+                <div class="p-3 rounded-xl subtle-box">
+                  <div class="text-[11px] font-medium text-slate-500">Total Income Tax</div>
+                  <div id="ctcKpiTax" class="text-sm sm:text-base font-bold tabular-nums text-rose-600 dark:text-rose-400 mt-0.5">₹0</div>
+                </div>
+                <div class="p-3 rounded-xl subtle-box">
+                  <div class="text-[11px] font-medium text-slate-500">PF + NPS Saved/Yr</div>
+                  <div id="ctcKpiRetirals" class="text-sm sm:text-base font-bold tabular-nums text-indigo-600 dark:text-indigo-400 mt-0.5">₹0</div>
+                </div>
+                <div class="p-3 rounded-xl subtle-box">
+                  <div class="text-[11px] font-medium text-slate-500">Effective Tax Rate</div>
+                  <div id="ctcKpiEffTaxRate" class="text-sm sm:text-base font-bold tabular-nums mt-0.5">0.0%</div>
+                </div>
+              </div>
+
+              <!-- Bridge CTA to Step-Up SIP Calculator -->
+              <div class="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="text-xs text-slate-600 dark:text-slate-300">
+                  <span class="font-semibold">Wealth Bridge:</span> Invest 20% of your monthly take-home (<span id="bridgeSipAmountLabel" class="font-bold text-indigo-600 dark:text-indigo-400">₹20,000/mo</span>) in a 10% Step-Up SIP.
+                </div>
+                <button type="button" onclick="bridgeToSipCalculator()" class="px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm shrink-0 transition">
+                  Invest 20% in Step-Up SIP →
+                </button>
+              </div>
+            </div>
+
+            <!-- Interactive CTC Restructuring & Tax-Optimization Advisor -->
+            <div class="card rounded-2xl p-5 sm:p-6 shadow-sm border-emerald-900/60">
+              <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <h2 class="text-base font-bold text-white">CTC Restructuring Advisor (FY 2026-27)</h2>
+                  </div>
+                  <p class="text-xs text-slate-400 mt-0.5">Personalized levers to reduce income tax and optimize take-home pay</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span id="optPotentialSavingsBadge" aria-live="polite" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-950 text-emerald-300 border border-emerald-700/70 tabular-nums">
+                    Save up to ₹0/yr
+                  </span>
+                  <button id="applyOptimalCtcBtn" type="button" onclick="applyOptimalCtcStructure()" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold shadow-sm transition">
+                    Apply Optimal Structure
+                  </button>
+                </div>
+              </div>
+
+              <!-- Dynamic Restructuring Recommendations List -->
+              <div id="ctcRestructureSuggestions" class="space-y-2.5"></div>
+            </div>
+
+            <!-- CTC Breakdown Chart & Composition -->
+            <div class="card rounded-2xl p-5 sm:p-6 shadow-sm">
+              <h2 class="text-base font-bold mb-1">Annual CTC Allocation Breakdown</h2>
+              <p class="text-xs text-slate-500 mb-4">Where every rupee of your Cost to Company goes</p>
+
+              <div class="w-full h-3 rounded-full overflow-hidden flex bg-slate-200 dark:bg-slate-800 mb-5">
+                <div id="ctcBarInHand" class="bg-emerald-500 transition-all duration-300" style="width: 75%"></div>
+                <div id="ctcBarRetirals" class="bg-indigo-600 transition-all duration-300" style="width: 12%"></div>
+                <div id="ctcBarTax" class="bg-rose-500 transition-all duration-300" style="width: 13%"></div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+                <div class="sm:col-span-5 h-44 flex items-center justify-center">
+                  <canvas id="ctcDonutChart"></canvas>
+                </div>
+                <div class="sm:col-span-7 space-y-2.5">
+                  <div class="flex items-center justify-between p-2.5 rounded-xl subtle-box">
+                    <div class="flex items-center gap-2">
+                      <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                      <span class="text-xs font-semibold">Annual Net Take-Home</span>
+                    </div>
+                    <div class="text-right tabular-nums">
+                      <div id="ctcLegendInHand" class="text-xs font-bold text-emerald-600 dark:text-emerald-400">₹0</div>
+                      <div id="ctcLegendInHandPct" class="text-[11px] text-slate-500">0%</div>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between p-2.5 rounded-xl subtle-box">
+                    <div class="flex items-center gap-2">
+                      <span class="w-3 h-3 rounded-full bg-indigo-600"></span>
+                      <span class="text-xs font-semibold">EPF + Employer NPS Wealth</span>
+                    </div>
+                    <div class="text-right tabular-nums">
+                      <div id="ctcLegendRetirals" class="text-xs font-bold">₹0</div>
+                      <div id="ctcLegendRetiralsPct" class="text-[11px] text-slate-500">0%</div>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between p-2.5 rounded-xl subtle-box">
+                    <div class="flex items-center gap-2">
+                      <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                      <span class="text-xs font-semibold">Income Tax + Prof. Tax</span>
+                    </div>
+                    <div class="text-right tabular-nums">
+                      <div id="ctcLegendTax" class="text-xs font-bold text-rose-600 dark:text-rose-400">₹0</div>
+                      <div id="ctcLegendTaxPct" class="text-[11px] text-slate-500">0%</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Monthly & Annual Payslip Structure Table -->
+            <div class="card rounded-2xl p-5 sm:p-6 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <div>
+                  <h2 class="text-base font-bold">Salary Structure & Tax Breakdown</h2>
+                  <p class="text-xs text-slate-500">Detailed monthly and annualized component ledger</p>
+                </div>
+                <button type="button" onclick="exportCtcCSV()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-slate-700 hover:bg-slate-800 text-white text-xs font-semibold transition">
+                  <span>⬇ Export Payslip CSV</span>
+                </button>
+              </div>
+
+              <div class="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-xl">
+                <table class="w-full text-left border-collapse text-xs tabular-nums">
+                  <thead class="bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold uppercase tracking-wider">
+                    <tr>
+                      <th class="py-2.5 px-3">Salary Component</th>
+                      <th class="py-2.5 px-3 text-right">Monthly (₹)</th>
+                      <th class="py-2.5 px-3 text-right">Annual (₹)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ctcPayslipBody" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+                </table>
+              </div>
+            </div>
+
+          </section>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- CUSTOM CONTENT FOR CTC TO IN-HAND SALARY CALCULATOR               -->
+        <!-- ================================================================= -->
+        <div class="mt-14 pt-10 border-t border-slate-200 dark:border-slate-800 max-w-5xl mx-auto space-y-12">
+
+          <!-- 1. How CTC & FY 2026-27 Income Tax Math Works -->
+          <section id="ctcMathSection" class="scroll-mt-28 space-y-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Indian Payroll & Tax Methodology (FY 2026-27)</span>
+              <h2 class="text-2xl font-extrabold mt-1">How CTC to In-Hand Salary & FY 2026-27 Tax Math Works</h2>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+                <strong>Cost to Company (CTC)</strong> represents your employer's total annual expenditure on your role—not your bank credit. To compute exact monthly take-home pay, we separate non-cash retiral contributions (Employer EPF and Employer NPS), subtract employee statutory deductions (Employee EPF and Professional Tax), and apply FY 2026-27 Income Tax slabs with Section 87A rebate and marginal relief.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="card rounded-xl p-5">
+                <h3 class="font-bold text-sm mb-2">1. CTC vs. Gross Cash Salary</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  First, Employer EPF (12% of Basic or ₹21,600/yr) and Employer NPS u/s 80CCD(2) are deducted from CTC to arrive at <strong>Gross Cash Salary</strong>. Any annual variable bonus is separated so your monthly cash figure reflects actual fixed bank credit.
+                </p>
+              </div>
+              <div class="card rounded-xl p-5">
+                <h3 class="font-bold text-sm mb-2">2. FY 2026-27 New Regime Slabs</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Salaried taxpayers receive a <strong>₹75,000 Standard Deduction</strong> plus up to <strong>14% of Basic</strong> under Sec 80CCD(2). Under Section 87A, net taxable income up to <strong>₹12,00,000</strong> incurs <strong>₹0 tax</strong> (effectively tax-free up to ₹12.75L gross salary), with marginal relief just above ₹12L.
+                </p>
+              </div>
+              <div class="card rounded-xl p-5">
+                <h3 class="font-bold text-sm mb-2">3. Surcharge & ₹7.5L Perquisite Cap</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Under Section 17(2)(vii), combined Employer EPF + Employer NPS above <strong>₹7,50,000/yr</strong> is added back as taxable perquisite. For taxable incomes above ₹50L, ₹1Cr, and ₹2Cr, surcharges of 10%, 15%, and 25% apply with statutory marginal relief plus 4% cess.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. Worked CTC Salary Scenarios -->
+          <section id="ctcScenariosSection" class="scroll-mt-28">
+            <h2 class="text-xl font-extrabold mb-1">Worked Indian Salary Package Scenarios</h2>
+            <p class="text-xs text-slate-500 mb-5">Click any compensation package below to load its exact structure into the CTC Calculator above.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="card rounded-xl p-5 flex flex-col justify-between">
+                <div>
+                  <div class="text-xs font-bold text-emerald-600 dark:text-emerald-400">Package A • Tax-Free Sweet Spot</div>
+                  <h3 class="font-bold text-base mt-1">₹13.2 LPA CTC (Zero Income Tax)</h3>
+                  <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+                    40% Basic, capped ₹1,800/mo PF, and 0% variable. After ₹75,000 Standard Deduction, taxable income stays under ₹12L for ₹0 tax under New Regime.
+                  </p>
+                </div>
+                <button type="button" onclick="loadCtcScenario(1320000, 40, 'pct', 0, true, 'capped', true, 0, 200, 'new')" class="mt-4 w-full py-2 rounded-lg subtle-box hover:border-indigo-500 text-xs font-semibold transition">
+                  Load Package A →
+                </button>
+              </div>
+
+              <div class="card rounded-xl p-5 flex flex-col justify-between">
+                <div>
+                  <div class="text-xs font-bold text-indigo-600 dark:text-indigo-400">Package B • Mid-Senior Tech</div>
+                  <h3 class="font-bold text-base mt-1">₹24 LPA CTC + 14% Employer NPS</h3>
+                  <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+                    40% Basic (₹9.6L), 10% annual bonus, 12% EPF, and maximum 14% Employer NPS u/s 80CCD(2) (₹1,34,400/yr) cutting tax under the New Regime.
+                  </p>
+                </div>
+                <button type="button" onclick="loadCtcScenario(2400000, 40, 'pct', 10, true, '12pct', true, 134400, 200, 'new')" class="mt-4 w-full py-2 rounded-lg subtle-box hover:border-indigo-500 text-xs font-semibold transition">
+                  Load Package B →
+                </button>
+              </div>
+
+              <div class="card rounded-xl p-5 flex flex-col justify-between">
+                <div>
+                  <div class="text-xs font-bold text-amber-600 dark:text-amber-400">Package C • Leadership / Principal</div>
+                  <h3 class="font-bold text-base mt-1">₹60 LPA CTC + 15% Variable</h3>
+                  <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+                    45% Basic (₹27L), 15% annual bonus, 12% EPF, and 14% Employer NPS (₹3.78L/yr)—demonstrating surcharge, marginal relief, and ₹7.5L cap math.
+                  </p>
+                </div>
+                <button type="button" onclick="loadCtcScenario(6000000, 45, 'pct', 15, true, '12pct', true, 378000, 200, 'new')" class="mt-4 w-full py-2 rounded-lg subtle-box hover:border-indigo-500 text-xs font-semibold transition">
+                  Load Package C →
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. CTC & Income Tax FAQ Accordion -->
+          <section id="ctcFaqSection" class="scroll-mt-28 pb-6">
+            <h2 class="text-xl font-extrabold mb-4">CTC & In-Hand Salary — Frequently Asked Questions</h2>
+            <div class="space-y-2.5">
+              <details class="card rounded-xl p-4 group" open>
+                <summary class="font-semibold text-sm cursor-pointer list-none flex justify-between items-center">
+                  <span>Why is my monthly in-hand salary lower than CTC divided by 12?</span>
+                  <span class="text-slate-400 group-open:rotate-180 transition">▼</span>
+                </summary>
+                <p class="text-xs text-slate-600 dark:text-slate-400 mt-2.5 leading-relaxed">
+                  CTC includes indirect benefits like <strong>Employer EPF</strong> and <strong>Employer NPS</strong> that go directly into your retirement accounts rather than your bank account. Additionally, annual performance bonuses are typically paid once a year, and monthly deductions for <strong>Employee EPF</strong>, <strong>Professional Tax</strong>, and <strong>Income Tax TDS</strong> reduce monthly cash credit.
+                </p>
+              </details>
+
+              <details class="card rounded-xl p-4 group">
+                <summary class="font-semibold text-sm cursor-pointer list-none flex justify-between items-center">
+                  <span>When is the Old Tax Regime better than the New Tax Regime in FY 2026-27?</span>
+                  <span class="text-slate-400 group-open:rotate-180 transition">▼</span>
+                </summary>
+                <p class="text-xs text-slate-600 dark:text-slate-400 mt-2.5 leading-relaxed">
+                  Because the FY 2026-27 New Tax Regime offers zero tax up to ₹12.75L gross salary and wider slabs up to ₹24L, the <strong>New Regime wins for over 90% of salaried employees</strong>. The Old Regime only saves more tax if you claim very high combined exemptions (typically ₹4.5L–₹6L+ across HRA, Sec 80C, 80D, and ₹2L Home Loan interest).
+                </p>
+              </details>
+
+              <details class="card rounded-xl p-4 group">
+                <summary class="font-semibold text-sm cursor-pointer list-none flex justify-between items-center">
+                  <span>How does Employer NPS u/s 80CCD(2) save tax even in the New Regime?</span>
+                  <span class="text-slate-400 group-open:rotate-180 transition">▼</span>
+                </summary>
+                <p class="text-xs text-slate-600 dark:text-slate-400 mt-2.5 leading-relaxed">
+                  Employer contribution to your Tier-I NPS account is one of the few deductions allowed under <strong>both</strong> regimes—up to <strong>14% of Basic Salary</strong> in the New Regime (10% in Old Regime), subject to the overall ₹7,50,000 combined annual cap with Employer EPF and superannuation.
+                </p>
+              </details>
+
+              <details class="card rounded-xl p-4 group">
+                <summary class="font-semibold text-sm cursor-pointer list-none flex justify-between items-center">
+                  <span>Should I opt for 12% of Basic EPF or the ₹1,800/month statutory cap?</span>
+                  <span class="text-slate-400 group-open:rotate-180 transition">▼</span>
+                </summary>
+                <p class="text-xs text-slate-600 dark:text-slate-400 mt-2.5 leading-relaxed">
+                  Choosing the <strong>₹1,800/month cap</strong> increases your immediate monthly take-home cash, which you can invest into flexible equity mutual funds via Step-Up SIP. Choosing <strong>12% of Basic</strong> forces higher disciplined savings into tax-free EPF debt returns (subject to the ₹2.5L/yr employee contribution interest threshold).
+                </p>
+              </details>
+            </div>
+          </section>
+
+        </div>
+      </div> <!-- End #ctcCalculatorView -->
+
+    </div> <!-- End #calculatorsPrimaryView -->
+
+    <!-- ===================================================================== -->
+    <!-- PRIMARY VIEW 2: ABOUT US                                              -->
+    <!-- ===================================================================== -->
+    <div id="aboutUsPrimaryView" class="hidden max-w-4xl mx-auto space-y-8 py-4">
+      <div class="card rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
+        <span class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full subtle-box brand-accent-text">About MY Wealth Calculator</span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Transparent Wealth & Tax Modeling Built for Indian Investors</h1>
+        <p class="text-sm text-slate-400 leading-relaxed">
+          MY Wealth Calculator was created to solve a common blind spot in online personal finance tools: most calculators oversimplify real-world financial decisions. Standard SIP tools ignore existing lump sum savings, static monthly budgets, and the eroding impact of inflation—while basic salary calculators gloss over Employer NPS u/s 80CCD(2), Section 87A marginal relief, and the ₹7.5 Lakh retiral perquisite cap.
+        </p>
+        <p class="text-sm text-slate-400 leading-relaxed">
+          Our unified platform bridges your <strong>monthly take-home cash flow</strong> directly with your <strong>long-term wealth compounding</strong>, helping you turn every salary appraisal into a structured Step-Up SIP plan.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4">
+          <div class="p-4 rounded-xl subtle-box">
+            <div class="text-lg font-extrabold text-indigo-600 dark:text-indigo-400 mb-1">100% Client-Side</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+              Every calculation runs locally inside your browser. Your salary, lumpsum, and SIP numbers are never stored on external databases.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl subtle-box">
+            <div class="text-lg font-extrabold text-emerald-600 dark:text-emerald-400 mb-1">Institutional Math</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+              Uses exact effective monthly compounding rates, Fisher's real return formula, and FY 2026-27 statutory income tax slabs with marginal relief.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl subtle-box">
+            <div class="text-lg font-extrabold text-amber-600 dark:text-amber-400 mb-1">Instant Sharing</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+              Encodes your active scenario directly into shareable URL parameters and downloadable UTF-8 CSV schedules for Excel or Google Sheets.
+            </p>
+          </div>
+        </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2">
-        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 mr-1">Presets:</span>
-        <button onclick="applyPreset('starter')" class="px-3 py-1.5 rounded-lg text-xs font-semibold subtle-box hover:border-indigo-500 transition">🌱 Starter</button>
-        <button onclick="applyPreset('builder')" class="px-3 py-1.5 rounded-lg text-xs font-semibold subtle-box hover:border-indigo-500 transition">🚀 Wealth Builder</button>
-        <button onclick="applyPreset('aggressive')" class="px-3 py-1.5 rounded-lg text-xs font-semibold subtle-box hover:border-indigo-500 transition">🔥 Aggressive</button>
-        <button onclick="applyPreset('booster50')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 transition">💎 50L Booster</button>
+      <!-- Quick Launch Cards to Calculators -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-bold text-indigo-600 dark:text-indigo-400">Tool 01 • Wealth Forecasting</div>
+            <h2 class="text-lg font-bold mt-1">Step-Up SIP & Lumpsum Calculator</h2>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+              Model initial lump sum investments up to ₹50 Lakhs alongside annual % or ₹ SIP step-ups and inflation-adjusted purchasing power.
+            </p>
+          </div>
+          <button type="button" onclick="navigatePrimary('sip')" class="mt-5 w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+            Open Step-Up SIP Calculator →
+          </button>
+        </div>
+
+        <div class="card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-bold text-emerald-600 dark:text-emerald-400">Tool 02 • Salary & Tax Planning</div>
+            <h2 class="text-lg font-bold mt-1">CTC to In-Hand Salary (FY 2026-27)</h2>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+              Compare New vs. Old Tax Regimes, optimize Employer NPS u/s 80CCD(2), and transfer 20% of your take-home pay directly into a Step-Up SIP.
+            </p>
+          </div>
+          <button type="button" onclick="navigatePrimary('ctc')" class="mt-5 w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+            Open CTC In-Hand Calculator →
+          </button>
+        </div>
       </div>
     </div>
-
-    <!-- 12-Column Asymmetric Terminal Layout -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
-      <!-- Left Rail: Controls (5 Cols) -->
-      <section class="lg:col-span-5 card rounded-2xl p-5 sm:p-6 shadow-sm space-y-6 lg:sticky lg:top-20">
-
-        <!-- 1. Initial Lumpsum (0 - 50 Lakhs) -->
-        <div>
-          <div class="flex items-center justify-between gap-2 mb-2">
-            <label for="lumpsumInput" class="text-sm font-semibold">Initial Lumpsum Amount</label>
-            <div class="relative w-40">
-              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm font-semibold">₹</span>
-              <input id="lumpsumInput" type="number" min="0" max="5000000" step="25000" value="500000" class="w-full pl-7 pr-2.5 py-1.5 rounded-lg subtle-box text-right font-bold text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-            </div>
-          </div>
-          <input id="lumpsumSlider" type="range" min="0" max="5000000" step="25000" value="500000" />
-          <div class="flex justify-between text-[11px] text-slate-400 mt-1 tabular-nums">
-            <span>₹0</span>
-            <span id="lumpsumWords" class="font-medium text-indigo-600 dark:text-indigo-400">₹5.00 Lakh</span>
-            <span>₹50 Lakh</span>
-          </div>
-          <!-- Quick Lumpsum Chips -->
-          <div class="grid grid-cols-5 gap-1.5 mt-2.5">
-            <button type="button" onclick="setLumpsum(0)" class="py-1 rounded text-xs font-medium subtle-box hover:border-indigo-500">₹0</button>
-            <button type="button" onclick="setLumpsum(500000)" class="py-1 rounded text-xs font-medium subtle-box hover:border-indigo-500">₹5L</button>
-            <button type="button" onclick="setLumpsum(1500000)" class="py-1 rounded text-xs font-medium subtle-box hover:border-indigo-500">₹15L</button>
-            <button type="button" onclick="setLumpsum(2500000)" class="py-1 rounded text-xs font-medium subtle-box hover:border-indigo-500">₹25L</button>
-            <button type="button" onclick="setLumpsum(5000000)" class="py-1 rounded text-xs font-medium subtle-box hover:border-indigo-500">₹50L</button>
-          </div>
-        </div>
-
-        <hr class="border-slate-200 dark:border-slate-800" />
-
-        <!-- 2. Monthly SIP Amount -->
-        <div>
-          <div class="flex items-center justify-between gap-2 mb-2">
-            <label for="sipInput" class="text-sm font-semibold">Monthly SIP Investment</label>
-            <div class="relative w-40">
-              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm font-semibold">₹</span>
-              <input id="sipInput" type="number" min="500" max="500000" step="500" value="15000" class="w-full pl-7 pr-2.5 py-1.5 rounded-lg subtle-box text-right font-bold text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-            </div>
-          </div>
-          <input id="sipSlider" type="range" min="500" max="200000" step="500" value="15000" />
-          <div class="flex justify-between text-[11px] text-slate-400 mt-1 tabular-nums">
-            <span>₹500</span>
-            <span id="sipWords" class="font-medium text-indigo-600 dark:text-indigo-400">₹15,000 / mo</span>
-            <span>₹2 Lakh</span>
-          </div>
-        </div>
-
-        <!-- 3. Annual Step-Up (% or ₹) -->
-        <div>
-          <div class="flex items-center justify-between gap-2 mb-2">
-            <div class="flex items-center gap-2">
-              <label for="stepInput" class="text-sm font-semibold">Annual SIP Step-Up</label>
-              <div class="inline-flex rounded-lg p-0.5 subtle-box text-xs font-semibold">
-                <button id="stepModePct" type="button" onclick="setStepMode('pct')" class="px-2 py-0.5 rounded-md bg-indigo-600 text-white">%</button>
-                <button id="stepModeAmt" type="button" onclick="setStepMode('amt')" class="px-2 py-0.5 rounded-md text-slate-600 dark:text-slate-300">₹</button>
-              </div>
-            </div>
-            <div class="relative w-36">
-              <input id="stepInput" type="number" min="0" max="50" step="1" value="10" class="w-full px-3 py-1.5 rounded-lg subtle-box text-right font-bold text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-            </div>
-          </div>
-          <input id="stepSlider" type="range" min="0" max="30" step="1" value="10" />
-          <div class="flex justify-between text-[11px] text-slate-400 mt-1 tabular-nums">
-            <span id="stepMinLabel">0%</span>
-            <span id="stepHelpLabel" class="font-medium text-slate-500 dark:text-slate-400">Increases SIP every 12 months</span>
-            <span id="stepMaxLabel">30%</span>
-          </div>
-        </div>
-
-        <hr class="border-slate-200 dark:border-slate-800" />
-
-        <!-- 4. Expected Return & Inflation Grid -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <div class="flex items-center justify-between mb-1.5">
-              <label for="rateInput" class="text-xs font-semibold">Expected Return (p.a.)</label>
-              <div class="relative w-20">
-                <input id="rateInput" type="number" min="1" max="30" step="0.5" value="12" class="w-full pr-6 pl-2 py-1 rounded-lg subtle-box text-right font-bold text-xs tabular-nums" />
-                <span class="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 text-xs">%</span>
-              </div>
-            </div>
-            <input id="rateSlider" type="range" min="4" max="24" step="0.5" value="12" />
-          </div>
-
-          <div>
-            <div class="flex items-center justify-between mb-1.5">
-              <label for="infInput" class="text-xs font-semibold">Expected Inflation</label>
-              <div class="relative w-20">
-                <input id="infInput" type="number" min="0" max="15" step="0.5" value="6" class="w-full pr-6 pl-2 py-1 rounded-lg subtle-box text-right font-bold text-xs tabular-nums" />
-                <span class="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 text-xs">%</span>
-              </div>
-            </div>
-            <input id="infSlider" type="range" min="0" max="12" step="0.5" value="6" />
-          </div>
-        </div>
-
-        <!-- 5. Investment Horizon -->
-        <div>
-          <div class="flex items-center justify-between mb-2">
-            <label for="yearsInput" class="text-sm font-semibold">Investment Horizon</label>
-            <div class="relative w-28">
-              <input id="yearsInput" type="number" min="1" max="40" step="1" value="15" class="w-full pr-10 pl-2.5 py-1.5 rounded-lg subtle-box text-right font-bold text-sm tabular-nums" />
-              <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs font-medium">Yrs</span>
-            </div>
-          </div>
-          <input id="yearsSlider" type="range" min="1" max="40" step="1" value="15" />
-          <div class="flex justify-between text-[11px] text-slate-400 mt-1 tabular-nums">
-            <span>1 Yr</span>
-            <span id="realCagrBadge" class="font-semibold text-emerald-600 dark:text-emerald-400">Real Return (Fisher): 5.66% p.a.</span>
-            <span>40 Yrs</span>
-          </div>
-        </div>
-
-      </section>
-
-      <!-- Right Canvas: Analytics, Charts & Ledger (7 Cols) -->
-      <section class="lg:col-span-7 space-y-6">
-
-        <!-- Hero Valuation Banner -->
-        <div class="card rounded-2xl p-5 sm:p-6 shadow-sm">
-          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Projected Maturity Valuation</span>
-            <div class="inline-flex rounded-lg p-1 subtle-box text-xs font-semibold">
-              <button id="focusRealBtn" type="button" onclick="setHeroFocus('real')" class="px-2.5 py-1 rounded-md bg-indigo-600 text-white transition">Today's Purchasing Power</button>
-              <button id="focusNominalBtn" type="button" onclick="setHeroFocus('nominal')" class="px-2.5 py-1 rounded-md text-slate-600 dark:text-slate-300 transition">Nominal Corpus</button>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end pb-5 border-b border-slate-200 dark:border-slate-800">
-            <div>
-              <div id="heroPrimaryLabel" class="text-xs font-medium text-emerald-600 dark:text-emerald-400 mb-1">Inflation-Adjusted Value (Today's ₹)</div>
-              <div id="heroPrimaryValue" class="text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums text-slate-900 dark:text-white">₹0</div>
-              <div id="heroPrimaryWords" class="text-xs text-slate-500 mt-1">Zero</div>
-            </div>
-            <div class="sm:text-right">
-              <div id="heroSecondaryLabel" class="text-xs font-medium text-slate-500 mb-1">Nominal Future Corpus</div>
-              <div id="heroSecondaryValue" class="text-xl sm:text-2xl font-bold tabular-nums text-indigo-600 dark:text-indigo-400">₹0</div>
-              <div id="heroSecondaryWords" class="text-xs text-slate-500 mt-1">Zero</div>
-            </div>
-          </div>
-
-          <!-- 4 Key KPI Tiles -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
-            <div class="p-3 rounded-xl subtle-box">
-              <div class="text-[11px] font-medium text-slate-500">Initial Lumpsum</div>
-              <div id="kpiLumpsum" class="text-sm sm:text-base font-bold tabular-nums mt-0.5">₹0</div>
-            </div>
-            <div class="p-3 rounded-xl subtle-box">
-              <div class="text-[11px] font-medium text-slate-500">Total SIP Deposits</div>
-              <div id="kpiSipInvested" class="text-sm sm:text-base font-bold tabular-nums mt-0.5">₹0</div>
-            </div>
-            <div class="p-3 rounded-xl subtle-box">
-              <div class="text-[11px] font-medium text-slate-500">Wealth Gained</div>
-              <div id="kpiGains" class="text-sm sm:text-base font-bold tabular-nums text-emerald-600 dark:text-emerald-400 mt-0.5">₹0</div>
-            </div>
-            <div class="p-3 rounded-xl subtle-box">
-              <div class="text-[11px] font-medium text-slate-500">Wealth Multiple</div>
-              <div id="kpiMultiple" class="text-sm sm:text-base font-bold tabular-nums text-indigo-600 dark:text-indigo-400 mt-0.5">0.00x</div>
-            </div>
-          </div>
-
-          <!-- Contextual Action / Lead-Capture Bar -->
-          <div class="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="text-xs text-slate-600 dark:text-slate-300">
-              <span class="font-semibold">Next Step:</span> Save your <span id="ctaSipSummary" class="font-bold text-indigo-600 dark:text-indigo-400">₹15,000/mo</span> plan or compare direct mutual fund execution platforms.
-            </div>
-            <div class="flex flex-wrap gap-2 shrink-0">
-              <button onclick="openModal('leadModal')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition">
-                Get Free PDF Plan
-              </button>
-              <button onclick="openModal('platformModal')" class="px-3 py-1.5 rounded-lg subtle-box hover:border-indigo-500 text-xs font-semibold transition">
-                Compare Platforms
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Growth Trajectory Chart -->
-        <div class="card rounded-2xl p-5 sm:p-6 shadow-sm">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <div>
-              <h2 class="text-base font-bold">Wealth Compounding Trajectory</h2>
-              <p class="text-xs text-slate-500">Total Invested vs. Nominal Maturity vs. Inflation-Adjusted Corpus</p>
-            </div>
-            <div class="inline-flex rounded-lg p-0.5 subtle-box text-xs font-semibold">
-              <button id="chartLineBtn" type="button" onclick="setChartType('line')" class="px-2.5 py-1 rounded-md bg-indigo-600 text-white">Area</button>
-              <button id="chartBarBtn" type="button" onclick="setChartType('bar')" class="px-2.5 py-1 rounded-md text-slate-600 dark:text-slate-300">Bar</button>
-            </div>
-          </div>
-          <div class="h-72 w-full">
-            <canvas id="growthChart"></canvas>
-          </div>
-        </div>
-
-        <!-- 3-Way Composition Donut + Stacked Bar -->
-        <div class="card rounded-2xl p-5 sm:p-6 shadow-sm">
-          <h2 class="text-base font-bold mb-1">Corpus Composition Breakdown</h2>
-          <p class="text-xs text-slate-500 mb-4">Contribution of Initial Lumpsum, Step-Up SIP Deposits, and Compounded Capital Gains</p>
-
-          <!-- Stacked Percentage Bar -->
-          <div class="w-full h-3 rounded-full overflow-hidden flex bg-slate-200 dark:bg-slate-800 mb-5">
-            <div id="barLumpsum" class="bg-indigo-600 transition-all duration-300" style="width: 20%"></div>
-            <div id="barSip" class="bg-slate-500 transition-all duration-300" style="width: 30%"></div>
-            <div id="barGains" class="bg-emerald-500 transition-all duration-300" style="width: 50%"></div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
-            <div class="sm:col-span-5 h-44 flex items-center justify-center">
-              <canvas id="donutChart"></canvas>
-            </div>
-            <div class="sm:col-span-7 space-y-2.5">
-              <div class="flex items-center justify-between p-2.5 rounded-xl subtle-box">
-                <div class="flex items-center gap-2">
-                  <span class="w-3 h-3 rounded-full bg-indigo-600"></span>
-                  <span class="text-xs font-semibold">Initial Lumpsum</span>
-                </div>
-                <div class="text-right tabular-nums">
-                  <div id="compLumpsumVal" class="text-xs font-bold">₹0</div>
-                  <div id="compLumpsumPct" class="text-[11px] text-slate-500">0%</div>
-                </div>
-              </div>
-              <div class="flex items-center justify-between p-2.5 rounded-xl subtle-box">
-                <div class="flex items-center gap-2">
-                  <span class="w-3 h-3 rounded-full bg-slate-500"></span>
-                  <span class="text-xs font-semibold">Step-Up SIP Deposits</span>
-                </div>
-                <div class="text-right tabular-nums">
-                  <div id="compSipVal" class="text-xs font-bold">₹0</div>
-                  <div id="compSipPct" class="text-[11px] text-slate-500">0%</div>
-                </div>
-              </div>
-              <div class="flex items-center justify-between p-2.5 rounded-xl subtle-box">
-                <div class="flex items-center gap-2">
-                  <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
-                  <span class="text-xs font-semibold">Compounded Gains</span>
-                </div>
-                <div class="text-right tabular-nums">
-                  <div id="compGainsVal" class="text-xs font-bold text-emerald-600 dark:text-emerald-400">₹0</div>
-                  <div id="compGainsPct" class="text-[11px] text-slate-500">0%</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Year-by-Year Amortization Ledger -->
-        <div class="card rounded-2xl p-5 sm:p-6 shadow-sm">
-          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-            <div>
-              <h2 class="text-base font-bold">Year-by-Year Wealth Schedule</h2>
-              <p class="text-xs text-slate-500">Annual SIP escalation, cumulative deposits, and nominal vs. inflation-adjusted corpus</p>
-            </div>
-            <div class="flex items-center gap-2">
-              <button id="filterMilestoneBtn" type="button" onclick="toggleMilestoneFilter()" class="px-3 py-1.5 rounded-lg subtle-box text-xs font-semibold hover:border-indigo-500 transition">
-                Show 5-Yr Milestones
-              </button>
-              <button type="button" onclick="exportCSV()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-slate-700 hover:bg-slate-800 text-white text-xs font-semibold transition">
-                <span>⬇ Export CSV</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="overflow-x-auto max-h-96 border border-slate-200 dark:border-slate-800 rounded-xl">
-            <table class="w-full text-left border-collapse text-xs tabular-nums">
-              <thead class="sticky top-0 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold uppercase tracking-wider">
-                <tr>
-                  <th class="py-2.5 px-3">Year</th>
-                  <th class="py-2.5 px-3 text-right">Monthly SIP</th>
-                  <th class="py-2.5 px-3 text-right">Total Invested</th>
-                  <th class="py-2.5 px-3 text-right">Nominal Corpus</th>
-                  <th class="py-2.5 px-3 text-right text-emerald-600 dark:text-emerald-400">Inflation-Adjusted</th>
-                </tr>
-              </thead>
-              <tbody id="ledgerBody" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
-            </table>
-          </div>
-        </div>
-
-      </section>
-    </div>
-
-    <!-- Editorial & SEO Educational Guide (AdSense & Organic Search Ready) -->
-    <section id="how-it-works" class="mt-14 pt-10 border-t border-slate-200 dark:border-slate-800">
-      <div class="max-w-4xl mx-auto space-y-8">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Wealth Planning Guide</span>
-          <h2 class="text-2xl font-extrabold mt-1">How Step-Up SIP + Initial Lumpsum Compounding Works</h2>
-          <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
-            Most standard SIP calculators assume two unrealistic conditions: that you start from zero capital and that your monthly investment remains static for 15 to 20 years even as your salary grows. Combining an <strong>initial lump sum</strong> with an <strong>annual Step-Up SIP</strong> mirrors how professionals actually build wealth in India—deploying existing savings or annual bonuses upfront while increasing monthly SIP contributions alongside annual appraisals.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="card rounded-xl p-5">
-            <h3 class="font-bold text-sm mb-2">1. Front-Loaded Lumpsum Boost</h3>
-            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-              Your initial lump sum (from ₹0 up to ₹50 Lakhs) compounds from Month 1 at the monthly periodic rate <code>r = (1 + R)^(1/12) - 1</code>. Even a ₹5 Lakh head start can add over ₹27 Lakhs to a 15-year equity portfolio at 12% CAGR.
-            </p>
-          </div>
-          <div class="card rounded-xl p-5">
-            <h3 class="font-bold text-sm mb-2">2. Annual SIP Escalation</h3>
-            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-              Every 12 months, your monthly SIP steps up by your chosen percentage (e.g., 10% p.a.) or fixed rupee increment (e.g., +₹2,000/yr). A 10% annual step-up typically doubles your final corpus compared to a flat SIP.
-            </p>
-          </div>
-          <div class="card rounded-xl p-5">
-            <h3 class="font-bold text-sm mb-2">3. Real Purchasing Power</h3>
-            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-              A ₹2 Crore corpus 20 years from now will not buy what ₹2 Crore buys today. We deflate every year's maturity value using <code>V_real = V_nominal / (1 + i)^t</code> and display Fisher's inflation-adjusted CAGR.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Worked Scenarios (Click to Load) -->
-    <section id="examples" class="mt-12">
-      <div class="max-w-4xl mx-auto">
-        <h2 class="text-xl font-extrabold mb-1">Worked Indian Wealth Scenarios</h2>
-        <p class="text-xs text-slate-500 mb-5">Click any benchmark below to load its exact parameters into the calculator above.</p>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="card rounded-xl p-5 flex flex-col justify-between">
-            <div>
-              <div class="text-xs font-bold text-indigo-600 dark:text-indigo-400">Scenario A • Early Career</div>
-              <h3 class="font-bold text-base mt-1">₹1L Lumpsum + ₹10k Step-Up</h3>
-              <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
-                Starts with ₹1,00,000 savings and ₹10,000/month SIP stepped up by 10% every year for 20 years at 12% return and 6% inflation.
-              </p>
-            </div>
-            <button onclick="loadScenario(100000, 10000, 'pct', 10, 12, 6, 20)" class="mt-4 w-full py-2 rounded-lg subtle-box hover:border-indigo-500 text-xs font-semibold transition">
-              Load Scenario A →
-            </button>
-          </div>
-
-          <div class="card rounded-xl p-5 flex flex-col justify-between">
-            <div>
-              <div class="text-xs font-bold text-emerald-600 dark:text-emerald-400">Scenario B • Mid-Career</div>
-              <h3 class="font-bold text-base mt-1">₹15L Lumpsum + ₹25k Step-Up</h3>
-              <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
-                Deploys ₹15,00,000 existing corpus alongside ₹25,000/month SIP with a 10% annual step-up over 15 years at 12% return.
-              </p>
-            </div>
-            <button onclick="loadScenario(1500000, 25000, 'pct', 10, 12, 6, 15)" class="mt-4 w-full py-2 rounded-lg subtle-box hover:border-indigo-500 text-xs font-semibold transition">
-              Load Scenario B →
-            </button>
-          </div>
-
-          <div class="card rounded-xl p-5 flex flex-col justify-between">
-            <div>
-              <div class="text-xs font-bold text-amber-600 dark:text-amber-400">Scenario C • High-Net-Worth</div>
-              <h3 class="font-bold text-base mt-1">₹50L Lumpsum + ₹50k Step-Up</h3>
-              <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
-                Combines the maximum ₹50,00,000 initial allocation with ₹50,000/month SIP stepped up by ₹5,000/yr for 15 years at 12.5% return.
-              </p>
-            </div>
-            <button onclick="loadScenario(5000000, 50000, 'amt', 5000, 12.5, 6, 15)" class="mt-4 w-full py-2 rounded-lg subtle-box hover:border-indigo-500 text-xs font-semibold transition">
-              Load Scenario C →
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ Accordion -->
-    <section id="faq" class="mt-12 mb-10">
-      <div class="max-w-4xl mx-auto">
-        <h2 class="text-xl font-extrabold mb-4">Frequently Asked Questions</h2>
-        <div class="space-y-2.5">
-          <details class="card rounded-xl p-4 group" open>
-            <summary class="font-semibold text-sm cursor-pointer list-none flex justify-between items-center">
-              <span>What is the difference between Nominal Corpus and Inflation-Adjusted Value?</span>
-              <span class="text-slate-400 group-open:rotate-180 transition">▼</span>
-            </summary>
-            <p class="text-xs text-slate-600 dark:text-slate-400 mt-2.5 leading-relaxed">
-              <strong>Nominal Corpus</strong> is the actual rupee balance shown in your mutual fund statement at maturity. <strong>Inflation-Adjusted Value</strong> discounts that future amount by your expected inflation rate (typically 6% in India) to show what that money can actually purchase in today's prices.
-            </p>
-          </details>
-
-          <details class="card rounded-xl p-4 group">
-            <summary class="font-semibold text-sm cursor-pointer list-none flex justify-between items-center">
-              <span>Should I choose Percentage (%) or Fixed Rupee (₹) Step-Up?</span>
-              <span class="text-slate-400 group-open:rotate-180 transition">▼</span>
-            </summary>
-            <p class="text-xs text-slate-600 dark:text-slate-400 mt-2.5 leading-relaxed">
-              A <strong>Percentage (%) step-up</strong> (e.g., 10% annually) compounds your contribution size exponentially and aligns well with percentage salary hikes. A <strong>Fixed Rupee (₹) step-up</strong> (e.g., +₹2,000 every year) keeps your future cash-flow commitments linear and predictable.
-            </p>
-          </details>
-
-          <details class="card rounded-xl p-4 group">
-            <summary class="font-semibold text-sm cursor-pointer list-none flex justify-between items-center">
-              <span>How is Fisher's Real Rate of Return calculated?</span>
-              <span class="text-slate-400 group-open:rotate-180 transition">▼</span>
-            </summary>
-            <p class="text-xs text-slate-600 dark:text-slate-400 mt-2.5 leading-relaxed">
-              Instead of simply subtracting inflation from returns, we use the exact Fisher equation: <code>Real Return = ((1 + Nominal Return) / (1 + Inflation)) - 1</code>. For example, a 12% nominal return with 6% inflation yields an exact real return of <strong>5.66% p.a.</strong>
-            </p>
-          </details>
-
-          <details class="card rounded-xl p-4 group">
-            <summary class="font-semibold text-sm cursor-pointer list-none flex justify-between items-center">
-              <span>Are mutual fund returns guaranteed or tax-free?</span>
-              <span class="text-slate-400 group-open:rotate-180 transition">▼</span>
-            </summary>
-            <p class="text-xs text-slate-600 dark:text-slate-400 mt-2.5 leading-relaxed">
-              No. Mutual fund returns are market-linked and fluctuate over time. Additionally, capital gains on equity and debt mutual funds are subject to prevailing Indian Income Tax rules (STCG/LTCG) upon redemption. Always factor post-tax returns into retirement goals.
-            </p>
-          </details>
-        </div>
-      </div>
-    </section>
 
   </main>
 
   <!-- Compliance & Trust Footer -->
-  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-8 text-xs text-slate-500 dark:text-slate-400">
+  <footer class="border-t border-slate-800 bg-slate-950/70 py-8 text-xs text-slate-400">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div class="font-semibold text-slate-700 dark:text-slate-200">
-          FinCraft India — Personal Finance & Wealth Forecasting Tools
+        <div class="font-semibold text-slate-200">
+          MY Wealth Calculator — Personal Finance & Wealth Forecasting Tools
         </div>
         <div class="flex flex-wrap gap-5 font-medium">
-          <button onclick="openModal('aboutModal')" class="hover:text-indigo-600 dark:hover:text-indigo-400">About Us</button>
-          <button onclick="openModal('privacyModal')" class="hover:text-indigo-600 dark:hover:text-indigo-400">Privacy Policy</button>
-          <button onclick="openModal('contactModal')" class="hover:text-indigo-600 dark:hover:text-indigo-400">Contact</button>
-          <button onclick="openModal('disclaimerModal')" class="hover:text-indigo-600 dark:hover:text-indigo-400">SEBI Disclaimer</button>
+          <button type="button" onclick="navigatePrimary('sip')" class="hover:text-white">Step-Up SIP Calculator</button>
+          <button type="button" onclick="navigatePrimary('ctc')" class="hover:text-white">CTC In-Hand Calculator</button>
+          <button type="button" onclick="navigatePrimary('about')" class="hover:text-white">About Us</button>
+          <button type="button" onclick="openModal('privacyModal')" class="hover:text-white">Privacy Policy</button>
+          <button type="button" onclick="openModal('contactModal')" class="hover:text-white">Contact</button>
+          <button type="button" onclick="openModal('disclaimerModal')" class="hover:text-white">SEBI & Tax Disclaimer</button>
         </div>
       </div>
-      <p class="leading-relaxed text-[11px] text-slate-400">
-        <strong>Educational Disclaimer:</strong> FinCraft India provides mathematical wealth projection tools strictly for educational and informational purposes. We are not a SEBI-registered Investment Adviser (RIA) or Research Analyst. Calculations assume steady monthly compounding and do not account for exit loads, expense ratios, or capital gains taxes. Mutual fund investments are subject to market risks; read all scheme-related documents carefully before investing.
+      <p class="leading-relaxed text-[11px] text-slate-500">
+        <strong>Educational Disclaimer:</strong> MY Wealth Calculator provides mathematical wealth projection and salary estimation tools strictly for educational and informational purposes. We are not a SEBI-registered Investment Adviser (RIA), Research Analyst, or Chartered Accountant firm. Mutual fund investments are subject to market risks; read all scheme-related documents carefully before investing.
       </p>
     </div>
   </footer>
@@ -608,7 +1396,7 @@
     <div class="card rounded-2xl max-w-md w-full p-6 shadow-2xl">
       <div class="flex items-center justify-between mb-3">
         <h3 class="text-base font-bold">Save & Download Your Wealth Plan</h3>
-        <button onclick="closeModal('leadModal')" class="text-slate-400 hover:text-slate-600">✕</button>
+        <button type="button" onclick="closeModal('leadModal')" class="text-slate-400 hover:text-slate-600">✕</button>
       </div>
       <p class="text-xs text-slate-500 mb-4">Enter your details to export your customized Step-Up SIP & Lumpsum schedule or request a callback from an AMFI-registered distributor.</p>
       <form onsubmit="handleLeadSubmit(event)" class="space-y-3">
@@ -636,7 +1424,7 @@
     <div class="card rounded-2xl max-w-lg w-full p-6 shadow-2xl">
       <div class="flex items-center justify-between mb-3">
         <h3 class="text-base font-bold">Popular Direct Mutual Fund Platforms in India</h3>
-        <button onclick="closeModal('platformModal')" class="text-slate-400 hover:text-slate-600">✕</button>
+        <button type="button" onclick="closeModal('platformModal')" class="text-slate-400 hover:text-slate-600">✕</button>
       </div>
       <p class="text-xs text-slate-500 mb-4">Compare zero-commission Direct Plan execution apps that support automated annual SIP step-ups:</p>
       <div class="space-y-2.5 text-xs">
@@ -666,37 +1454,25 @@
     </div>
   </div>
 
-  <!-- MODAL 3: About Us -->
-  <div id="aboutModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="card rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-3 text-xs leading-relaxed">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base font-bold">About FinCraft India</h3>
-        <button onclick="closeModal('aboutModal')" class="text-slate-400 hover:text-slate-600">✕</button>
-      </div>
-      <p>FinCraft India builds transparent, client-side financial modeling tools designed specifically for Indian retail investors. Unlike generic calculators that hide the impact of inflation or ignore existing lump sum savings, our engine models real purchasing power alongside annual income growth.</p>
-      <p>All calculations run 100% locally in your browser—your financial inputs are never stored on external servers unless you explicitly submit a contact or plan request.</p>
-    </div>
-  </div>
-
-  <!-- MODAL 4: Privacy Policy (AdSense Compliant) -->
+  <!-- MODAL 3: Privacy Policy (AdSense Compliant) -->
   <div id="privacyModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="card rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-3 text-xs leading-relaxed max-h-[85vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-bold">Privacy Policy</h3>
-        <button onclick="closeModal('privacyModal')" class="text-slate-400 hover:text-slate-600">✕</button>
+        <button type="button" onclick="closeModal('privacyModal')" class="text-slate-400 hover:text-slate-600">✕</button>
       </div>
-      <p><strong>1. Calculator Data:</strong> All numeric values entered into the Step-Up SIP & Lumpsum Calculator are processed locally in your browser and encoded in the URL query string only to support the Share Link feature.</p>
+      <p><strong>1. Calculator Data:</strong> All numeric values entered into the Step-Up SIP & CTC Calculators are processed locally in your browser and encoded in the URL query string only to support the Share Link feature.</p>
       <p><strong>2. Cookies & Advertising:</strong> We may use third-party advertising partners (such as Google AdSense) and analytics tools that use cookies to serve relevant ads based on prior visits to this or other websites. Users may opt out of personalized advertising by visiting Google Ads Settings.</p>
       <p><strong>3. Contact Submissions:</strong> Information voluntarily submitted through our contact or plan-download forms is used solely to respond to your inquiry and is never sold to third parties.</p>
     </div>
   </div>
 
-  <!-- MODAL 5: Contact -->
+  <!-- MODAL 4: Contact -->
   <div id="contactModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="card rounded-2xl max-w-md w-full p-6 shadow-2xl">
       <div class="flex items-center justify-between mb-3">
         <h3 class="text-base font-bold">Contact Us</h3>
-        <button onclick="closeModal('contactModal')" class="text-slate-400 hover:text-slate-600">✕</button>
+        <button type="button" onclick="closeModal('contactModal')" class="text-slate-400 hover:text-slate-600">✕</button>
       </div>
       <form onsubmit="handleContactSubmit(event)" class="space-y-3 text-xs">
         <div>
@@ -716,20 +1492,24 @@
     </div>
   </div>
 
-  <!-- MODAL 6: SEBI Disclaimer -->
+  <!-- MODAL 5: SEBI & Tax Disclaimer -->
   <div id="disclaimerModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="card rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-3 text-xs leading-relaxed">
       <div class="flex items-center justify-between">
-        <h3 class="text-base font-bold">SEBI & Financial Disclaimer</h3>
-        <button onclick="closeModal('disclaimerModal')" class="text-slate-400 hover:text-slate-600">✕</button>
+        <h3 class="text-base font-bold">SEBI & Tax Disclaimer</h3>
+        <button type="button" onclick="closeModal('disclaimerModal')" class="text-slate-400 hover:text-slate-600">✕</button>
       </div>
-      <p>The calculators, worked scenarios, and articles on FinCraft India are strictly for educational and illustrative purposes. Nothing on this website constitutes investment, tax, or legal advice, nor a recommendation to buy or sell any specific mutual fund scheme or security.</p>
-      <p>Consult a SEBI-registered Investment Adviser (RIA) before making financial decisions. Mutual fund investments are subject to market risks.</p>
+      <p>The calculators, worked scenarios, and articles on MY Wealth Calculator are strictly for educational and illustrative purposes. Nothing on this website constitutes investment, tax, or legal advice, nor a recommendation to buy or sell any specific mutual fund scheme or security.</p>
+      <p>Consult a SEBI-registered Investment Adviser (RIA) or Chartered Accountant before making financial or tax filing decisions. Mutual fund investments are subject to market risks.</p>
     </div>
   </div>
 
   <script>
     // Global State
+    let primaryView = 'calculators'; // 'calculators' or 'about'
+    let activeTool = 'sip';          // 'sip' or 'ctc'
+    let activePalette = 'emerald';   // 'emerald' | 'indigo' | 'gold'
+
     let state = {
       lumpsum: 500000,
       sip: 15000,
@@ -741,12 +1521,35 @@
       focus: 'real',   // 'real' or 'nominal'
       chartType: 'line',
       milestonesOnly: false,
-      theme: 'light'
+      theme: 'dark'
+    };
+
+    let ctcState = {
+      ctc: 1800000,
+      basicPct: 40,
+      varMode: 'pct', // 'pct' or 'amt'
+      varVal: 10,
+      varAnnualPayout: true,
+      pfRule: '12pct', // '12pct' or 'capped'
+      employerPfInCtc: true,
+      npsFreq: 'yr',   // 'yr' or 'mo'
+      npsVal: 0,
+      ptMonthly: 200,
+      regime: 'new',   // 'new' or 'old'
+      dedHra: 0,
+      ded80c: 150000,
+      ded80d: 25000,
+      ded80ccd1b: 0,
+      ded24b: 0
     };
 
     let growthChartInstance = null;
     let donutChartInstance = null;
+    let ctcDonutChartInstance = null;
     let scheduleRows = [];
+    let ctcPayslipRows = [];
+    let lastCtcMonthlyInHand = 0;
+    let optimalCtcRecommendation = null;
 
     // Indian Currency Formatting
     function formatINR(num) {
@@ -764,6 +1567,7 @@
 
     function showToast(msg) {
       const t = document.getElementById('toast');
+      if (!t) return;
       t.textContent = msg;
       t.classList.remove('hidden');
       clearTimeout(window._toastTimer);
@@ -773,6 +1577,9 @@
     // URL State Hydration & Sync
     function hydrateFromURL() {
       const params = new URLSearchParams(window.location.search);
+      if (params.get('view') === 'about') primaryView = 'about';
+      if (params.get('tool') === 'ctc') activeTool = 'ctc';
+
       if (params.has('lumpsum')) state.lumpsum = Math.min(5000000, Math.max(0, Number(params.get('lumpsum')) || 0));
       if (params.has('sip')) state.sip = Math.min(500000, Math.max(500, Number(params.get('sip')) || 15000));
       if (params.get('stepMode') === 'amt') state.stepMode = 'amt';
@@ -781,20 +1588,48 @@
       if (params.has('inf')) state.inf = Math.min(15, Math.max(0, Number(params.get('inf')) || 6));
       if (params.has('years')) state.years = Math.min(40, Math.max(1, Number(params.get('years')) || 15));
       if (params.get('focus') === 'nominal') state.focus = 'nominal';
-      if (params.get('theme') === 'dark') state.theme = 'dark';
+      activePalette = 'emerald';
+      state.theme = 'dark';
+
+      // CTC Params
+      if (params.has('ctc')) ctcState.ctc = Math.min(15000000, Math.max(300000, Number(params.get('ctc')) || 1800000));
+      if (params.has('basicPct')) ctcState.basicPct = Math.min(60, Math.max(30, Number(params.get('basicPct')) || 40));
+      if (params.get('varMode') === 'amt') ctcState.varMode = 'amt';
+      if (params.has('varVal')) ctcState.varVal = Math.max(0, Number(params.get('varVal')) || 0);
+      if (params.get('varAnnual') === '0') ctcState.varAnnualPayout = false;
+      if (params.get('pfRule') === 'capped') ctcState.pfRule = 'capped';
+      if (params.get('empPfInCtc') === '0') ctcState.employerPfInCtc = false;
+      if (params.has('npsYr')) { ctcState.npsFreq = 'yr'; ctcState.npsVal = Math.max(0, Number(params.get('npsYr')) || 0); }
+      if (params.has('pt')) ctcState.ptMonthly = Math.max(0, Number(params.get('pt')) || 0);
+      if (params.get('regime') === 'old') ctcState.regime = 'old';
     }
 
     function syncURL() {
       const params = new URLSearchParams();
-      params.set('lumpsum', state.lumpsum);
-      params.set('sip', state.sip);
-      params.set('stepMode', state.stepMode);
-      params.set('stepVal', state.stepVal);
-      params.set('rate', state.rate);
-      params.set('inf', state.inf);
-      params.set('years', state.years);
-      params.set('focus', state.focus);
-      params.set('theme', state.theme);
+      params.set('view', primaryView);
+      params.set('tool', activeTool);
+
+      if (activeTool === 'sip') {
+        params.set('lumpsum', state.lumpsum);
+        params.set('sip', state.sip);
+        params.set('stepMode', state.stepMode);
+        params.set('stepVal', state.stepVal);
+        params.set('rate', state.rate);
+        params.set('inf', state.inf);
+        params.set('years', state.years);
+        params.set('focus', state.focus);
+      } else {
+        params.set('ctc', ctcState.ctc);
+        params.set('basicPct', ctcState.basicPct);
+        params.set('varMode', ctcState.varMode);
+        params.set('varVal', ctcState.varVal);
+        params.set('varAnnual', ctcState.varAnnualPayout ? '1' : '0');
+        params.set('pfRule', ctcState.pfRule);
+        params.set('empPfInCtc', ctcState.employerPfInCtc ? '1' : '0');
+        params.set('npsYr', Math.round(getAnnualEmployerNps()));
+        params.set('pt', ctcState.ptMonthly);
+        params.set('regime', ctcState.regime);
+      }
 
       const newQuery = '?' + params.toString();
       try {
@@ -807,67 +1642,204 @@
 
       const waLink = document.getElementById('whatsappShareLink');
       if (waLink) {
-        const text = `Check out my Step-Up SIP & Lumpsum Wealth Plan (${formatCompactINR(state.lumpsum)} lumpsum + ${formatINR(state.sip)}/mo SIP for ${state.years} yrs): ${fullUrl}`;
+        const text = activeTool === 'sip'
+          ? `Check out my MY Wealth Calculator Step-Up SIP Plan (${formatCompactINR(state.lumpsum)} lumpsum + ${formatINR(state.sip)}/mo SIP for ${state.years} yrs): ${fullUrl}`
+          : `Check out my MY Wealth Calculator CTC to In-Hand Salary Breakdown (${formatCompactINR(ctcState.ctc)} CTC): ${fullUrl}`;
         waLink.href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(text);
       }
     }
 
-    // Sync DOM Inputs with State
+    // Enforce Default Obsidian Emerald Palette
+    function setColorPalette() {
+      activePalette = 'emerald';
+      document.documentElement.setAttribute('data-palette', 'emerald');
+    }
+
+    // 1st-Level Direct Primary Navigation Switcher ('sip' | 'ctc' | 'about')
+    function navigatePrimary(target) {
+      const calcPrimary = document.getElementById('calculatorsPrimaryView');
+      const aboutPrimary = document.getElementById('aboutUsPrimaryView');
+      const subNav = document.getElementById('calculatorSubNavBar');
+      const subTag = document.getElementById('activeToolSubTag');
+
+      const navSipBtn = document.getElementById('navSipBtn');
+      const navCtcBtn = document.getElementById('navCtcBtn');
+      const navAboutBtn = document.getElementById('navAboutBtn');
+
+      const mobSipBtn = document.getElementById('mobNavSipBtn');
+      const mobCtcBtn = document.getElementById('mobNavCtcBtn');
+      const mobAboutBtn = document.getElementById('mobNavAboutBtn');
+
+      const desktopInactive = 'h-full inline-flex items-center border-b-2 border-transparent text-slate-400 hover:text-white text-sm font-medium transition';
+      const desktopActive = 'h-full inline-flex items-center border-b-2 brand-accent-border brand-accent-text text-sm font-semibold transition';
+
+      const mobInactive = 'py-2.5 border-b-2 border-transparent text-slate-400 text-xs font-medium shrink-0 transition';
+      const mobActive = 'py-2.5 border-b-2 brand-accent-border brand-accent-text text-xs font-semibold shrink-0 transition';
+
+      navSipBtn.className = target === 'sip' ? desktopActive : desktopInactive;
+      navCtcBtn.className = target === 'ctc' ? desktopActive : desktopInactive;
+      navAboutBtn.className = target === 'about' ? desktopActive : desktopInactive;
+
+      mobSipBtn.className = target === 'sip' ? mobActive : mobInactive;
+      mobCtcBtn.className = target === 'ctc' ? mobActive : mobInactive;
+      mobAboutBtn.className = target === 'about' ? mobActive : mobInactive;
+
+      if (target === 'about') {
+        primaryView = 'about';
+        calcPrimary.classList.add('hidden');
+        aboutPrimary.classList.remove('hidden');
+        subNav.classList.add('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        syncURL();
+        return;
+      }
+
+      primaryView = 'calculators';
+      activeTool = target;
+      calcPrimary.classList.remove('hidden');
+      aboutPrimary.classList.add('hidden');
+      subNav.classList.remove('hidden');
+
+      const sipView = document.getElementById('sipCalculatorView');
+      const ctcView = document.getElementById('ctcCalculatorView');
+
+      if (target === 'sip') {
+        sipView.classList.remove('hidden');
+        ctcView.classList.add('hidden');
+        if (subTag) subTag.textContent = 'Inflation-Adjusted Compounding';
+        calculateAndRender();
+      } else {
+        sipView.classList.add('hidden');
+        ctcView.classList.remove('hidden');
+        if (subTag) subTag.textContent = 'FY 2026-27 Income Tax Engine';
+        calculateCtcAndRender();
+      }
+    }
+
+    // 2nd-Level Section Jump Link Router
+    function scrollToActiveSection(sectionKey) {
+      const map = {
+        sip: {
+          top: 'sipTopAnchor',
+          math: 'sipMathSection',
+          scenarios: 'sipScenariosSection',
+          faq: 'sipFaqSection'
+        },
+        ctc: {
+          top: 'ctcTopAnchor',
+          math: 'ctcMathSection',
+          scenarios: 'ctcScenariosSection',
+          faq: 'ctcFaqSection'
+        }
+      };
+      const targetId = map[activeTool]?.[sectionKey];
+      const el = targetId ? document.getElementById(targetId) : null;
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // =========================================================================
+    // CALCULATOR A: STEP-UP SIP & LUMPSUM ENGINE
+    // =========================================================================
+    function updateSliderProgress(sliderEl) {
+      if (!sliderEl) return;
+      const min = Number(sliderEl.min) || 0;
+      const max = Number(sliderEl.max) || 100;
+      const val = Number(sliderEl.value) || 0;
+      const pct = max > min ? Math.min(100, Math.max(0, ((val - min) / (max - min)) * 100)) : 0;
+      sliderEl.style.setProperty('--slider-pct', pct.toFixed(2) + '%');
+    }
+
     function syncInputsFromState() {
-      document.getElementById('lumpsumInput').value = state.lumpsum;
-      document.getElementById('lumpsumSlider').value = state.lumpsum;
-      document.getElementById('sipInput').value = state.sip;
-      document.getElementById('sipSlider').value = Math.min(200000, state.sip);
+      const lumpInp = document.getElementById('lumpsumInput');
+      const lumpSld = document.getElementById('lumpsumSlider');
+      lumpInp.value = state.lumpsum;
+      lumpSld.value = state.lumpsum;
+      updateSliderProgress(lumpSld);
+
+      // Highlight active lumpsum quick chip
+      document.querySelectorAll('[data-lump-chip]').forEach(btn => {
+        const isMatch = Number(btn.getAttribute('data-lump-chip')) === state.lumpsum;
+        btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+        btn.className = isMatch
+          ? 'min-h-[38px] rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 border border-emerald-400 transition'
+          : 'min-h-[38px] rounded-lg text-xs font-semibold subtle-box text-slate-200 hover:border-emerald-500 transition';
+      });
+
+      const sipInp = document.getElementById('sipInput');
+      const sipSld = document.getElementById('sipSlider');
+      sipInp.value = state.sip;
+      sipSld.value = Math.min(200000, state.sip);
+      updateSliderProgress(sipSld);
 
       const stepSlider = document.getElementById('stepSlider');
       const stepInput = document.getElementById('stepInput');
+      const stepPctBtn = document.getElementById('stepModePct');
+      const stepAmtBtn = document.getElementById('stepModeAmt');
+      const stepPrefix = document.getElementById('stepPrefix');
+      const stepSuffix = document.getElementById('stepSuffix');
+
       if (state.stepMode === 'pct') {
-        document.getElementById('stepModePct').className = 'px-2 py-0.5 rounded-md bg-indigo-600 text-white';
-        document.getElementById('stepModeAmt').className = 'px-2 py-0.5 rounded-md text-slate-600 dark:text-slate-300';
+        stepPctBtn.className = 'min-w-[32px] min-h-[28px] px-2 rounded-md bg-emerald-500 text-slate-950 transition';
+        stepAmtBtn.className = 'min-w-[32px] min-h-[28px] px-2 rounded-md text-slate-300 hover:text-white transition';
+        stepPctBtn.setAttribute('aria-pressed', 'true');
+        stepAmtBtn.setAttribute('aria-pressed', 'false');
+        stepPrefix.classList.add('hidden');
+        stepSuffix.classList.remove('hidden');
         stepSlider.min = 0; stepSlider.max = 30; stepSlider.step = 1;
         stepInput.min = 0; stepInput.max = 50; stepInput.step = 1;
         document.getElementById('stepMinLabel').textContent = '0%';
         document.getElementById('stepMaxLabel').textContent = '30%';
+        document.getElementById('stepCurrentBadge').textContent = `+${state.stepVal}% every year`;
       } else {
-        document.getElementById('stepModeAmt').className = 'px-2 py-0.5 rounded-md bg-indigo-600 text-white';
-        document.getElementById('stepModePct').className = 'px-2 py-0.5 rounded-md text-slate-600 dark:text-slate-300';
+        stepAmtBtn.className = 'min-w-[32px] min-h-[28px] px-2 rounded-md bg-emerald-500 text-slate-950 transition';
+        stepPctBtn.className = 'min-w-[32px] min-h-[28px] px-2 rounded-md text-slate-300 hover:text-white transition';
+        stepAmtBtn.setAttribute('aria-pressed', 'true');
+        stepPctBtn.setAttribute('aria-pressed', 'false');
+        stepPrefix.classList.remove('hidden');
+        stepSuffix.classList.add('hidden');
         stepSlider.min = 0; stepSlider.max = 25000; stepSlider.step = 500;
         stepInput.min = 0; stepInput.max = 100000; stepInput.step = 500;
         document.getElementById('stepMinLabel').textContent = '₹0';
         document.getElementById('stepMaxLabel').textContent = '₹25,000';
+        document.getElementById('stepCurrentBadge').textContent = `+${formatINR(state.stepVal)}/mo every year`;
       }
       stepInput.value = state.stepVal;
       stepSlider.value = Math.min(Number(stepSlider.max), state.stepVal);
+      updateSliderProgress(stepSlider);
 
-      document.getElementById('rateInput').value = state.rate;
-      document.getElementById('rateSlider').value = state.rate;
-      document.getElementById('infInput').value = state.inf;
-      document.getElementById('infSlider').value = state.inf;
-      document.getElementById('yearsInput').value = state.years;
-      document.getElementById('yearsSlider').value = state.years;
+      const rateInp = document.getElementById('rateInput');
+      const rateSld = document.getElementById('rateSlider');
+      rateInp.value = state.rate;
+      rateSld.value = state.rate;
+      updateSliderProgress(rateSld);
 
-      // Hero Focus Buttons
+      const infInp = document.getElementById('infInput');
+      const infSld = document.getElementById('infSlider');
+      infInp.value = state.inf;
+      infSld.value = state.inf;
+      updateSliderProgress(infSld);
+
+      const yrsInp = document.getElementById('yearsInput');
+      const yrsSld = document.getElementById('yearsSlider');
+      yrsInp.value = state.years;
+      yrsSld.value = state.years;
+      updateSliderProgress(yrsSld);
+
       const realBtn = document.getElementById('focusRealBtn');
       const nomBtn = document.getElementById('focusNominalBtn');
       if (state.focus === 'real') {
-        realBtn.className = 'px-2.5 py-1 rounded-md bg-indigo-600 text-white transition';
-        nomBtn.className = 'px-2.5 py-1 rounded-md text-slate-600 dark:text-slate-300 transition';
+        realBtn.className = 'px-2.5 py-1 rounded-md bg-emerald-500 text-slate-950 font-bold transition';
+        nomBtn.className = 'px-2.5 py-1 rounded-md text-slate-300 hover:text-white transition';
       } else {
-        nomBtn.className = 'px-2.5 py-1 rounded-md bg-indigo-600 text-white transition';
-        realBtn.className = 'px-2.5 py-1 rounded-md text-slate-600 dark:text-slate-300 transition';
+        nomBtn.className = 'px-2.5 py-1 rounded-md bg-emerald-500 text-slate-950 font-bold transition';
+        realBtn.className = 'px-2.5 py-1 rounded-md text-slate-300 hover:text-white transition';
       }
 
-      // Theme
-      if (state.theme === 'dark') {
-        document.documentElement.classList.add('dark');
-        document.getElementById('themeIcon').textContent = '☀️';
-      } else {
-        document.documentElement.classList.remove('dark');
-        document.getElementById('themeIcon').textContent = '🌙';
-      }
+      document.documentElement.classList.add('dark');
     }
 
-    // Core Compounding Calculation Engine
     function calculateAndRender() {
       const P0 = state.lumpsum;
       let currentSip = state.sip;
@@ -897,7 +1869,6 @@
           realCorpus: realCorpus
         });
 
-        // Escalate SIP for next year
         if (state.stepMode === 'pct') {
           currentSip = currentSip * (1 + state.stepVal / 100);
         } else {
@@ -913,14 +1884,12 @@
       const multiple = totalInvestedFinal > 0 ? (nominalFinal / totalInvestedFinal) : 0;
       const realCagr = (((1 + annualRate) / (1 + infRate)) - 1) * 100;
 
-      // Helper Sub-labels
       document.getElementById('lumpsumWords').textContent = formatCompactINR(P0);
       document.getElementById('sipWords').textContent = formatINR(state.sip) + ' / mo';
       document.getElementById('realCagrBadge').textContent = `Real Return (Fisher): ${realCagr.toFixed(2)}% p.a.`;
       document.getElementById('ctaSipSummary').textContent = formatINR(state.sip) + '/mo';
       document.getElementById('leadScenarioSummary').value = `${formatCompactINR(P0)} Lumpsum + ${formatINR(state.sip)}/mo (${state.years} Yrs)`;
 
-      // Hero Valuation Display
       if (state.focus === 'real') {
         document.getElementById('heroPrimaryLabel').textContent = "Inflation-Adjusted Value (Today's ₹)";
         document.getElementById('heroPrimaryValue').textContent = formatINR(realFinal);
@@ -939,13 +1908,11 @@
         document.getElementById('heroSecondaryWords').textContent = formatCompactINR(realFinal) + ' real value';
       }
 
-      // 4 KPI Cards
       document.getElementById('kpiLumpsum').textContent = formatCompactINR(P0);
       document.getElementById('kpiSipInvested').textContent = formatCompactINR(totalSipInvested);
       document.getElementById('kpiGains').textContent = formatCompactINR(totalGains);
       document.getElementById('kpiMultiple').textContent = multiple.toFixed(2) + 'x';
 
-      // Composition Breakdown
       const denom = nominalFinal > 0 ? nominalFinal : 1;
       const pctLump = ((P0 / denom) * 100).toFixed(1);
       const pctSip = ((totalSipInvested / denom) * 100).toFixed(1);
@@ -967,7 +1934,6 @@
       syncURL();
     }
 
-    // Render Ledger Table
     function renderLedger() {
       const tbody = document.getElementById('ledgerBody');
       const rows = state.milestonesOnly
@@ -985,17 +1951,21 @@
       `).join('');
     }
 
-    // Render Chart.js Visuals
     function renderCharts(P0, totalSipInvested, totalGains) {
       if (typeof Chart === 'undefined') return;
-      const isDark = state.theme === 'dark';
-      const gridColor = isDark ? 'rgba(148, 163, 184, 0.12)' : 'rgba(15, 23, 42, 0.06)';
-      const tickColor = isDark ? '#94a3b8' : '#64748b';
+      const gridColor = 'rgba(148, 163, 184, 0.12)';
+      const tickColor = '#94a3b8';
 
       const labels = scheduleRows.map(r => 'Yr ' + r.year);
       const investedSeries = scheduleRows.map(r => Math.round(r.totalInvested));
       const nominalSeries = scheduleRows.map(r => Math.round(r.nominalCorpus));
       const realSeries = scheduleRows.map(r => Math.round(r.realCorpus));
+
+      const paletteColors = {
+        emerald: { primary: '#10b981', fill: 'rgba(16, 185, 129, 0.14)', secondary: '#06b6d4', secFill: 'rgba(6, 182, 212, 0.10)' },
+        indigo:  { primary: '#6366f1', fill: 'rgba(99, 102, 241, 0.14)', secondary: '#10b981', secFill: 'rgba(16, 185, 129, 0.10)' },
+        gold:    { primary: '#f59e0b', fill: 'rgba(245, 158, 11, 0.14)', secondary: '#10b981', secFill: 'rgba(16, 185, 129, 0.10)' }
+      }[activePalette] || { primary: '#10b981', fill: 'rgba(16, 185, 129, 0.14)', secondary: '#06b6d4', secFill: 'rgba(6, 182, 212, 0.10)' };
 
       const ctx1 = document.getElementById('growthChart').getContext('2d');
       if (growthChartInstance) growthChartInstance.destroy();
@@ -1008,17 +1978,17 @@
             {
               label: 'Nominal Maturity',
               data: nominalSeries,
-              borderColor: '#4f46e5',
-              backgroundColor: state.chartType === 'line' ? 'rgba(79, 70, 229, 0.12)' : '#4f46e5',
+              borderColor: paletteColors.primary,
+              backgroundColor: state.chartType === 'line' ? paletteColors.fill : paletteColors.primary,
               fill: state.chartType === 'line',
               tension: 0.3,
               borderWidth: 2.5
             },
             {
-              label: 'Inflation-Adjusted (Today\'s ₹)',
+              label: "Inflation-Adjusted (Today's ₹)",
               data: realSeries,
-              borderColor: '#10b981',
-              backgroundColor: state.chartType === 'line' ? 'rgba(16, 185, 129, 0.10)' : '#10b981',
+              borderColor: paletteColors.secondary,
+              backgroundColor: state.chartType === 'line' ? paletteColors.secFill : paletteColors.secondary,
               fill: state.chartType === 'line',
               tension: 0.3,
               borderWidth: 2.5
@@ -1040,22 +2010,11 @@
           interaction: { mode: 'index', intersect: false },
           plugins: {
             legend: { labels: { color: tickColor, font: { size: 11, weight: '600' } } },
-            tooltip: {
-              callbacks: {
-                label: ctx => `${ctx.dataset.label}: ${formatINR(ctx.parsed.y)}`
-              }
-            }
+            tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${formatINR(ctx.parsed.y)}` } }
           },
           scales: {
             x: { grid: { display: false }, ticks: { color: tickColor, font: { size: 11 } } },
-            y: {
-              grid: { color: gridColor },
-              ticks: {
-                color: tickColor,
-                font: { size: 11 },
-                callback: v => formatCompactINR(v)
-              }
-            }
+            y: { grid: { color: gridColor }, ticks: { color: tickColor, font: { size: 11 }, callback: v => formatCompactINR(v) } }
           }
         }
       });
@@ -1079,17 +2038,13 @@
           cutout: '68%',
           plugins: {
             legend: { display: false },
-            tooltip: {
-              callbacks: {
-                label: ctx => `${ctx.label}: ${formatINR(ctx.parsed)}`
-              }
-            }
+            tooltip: { callbacks: { label: ctx => `${ctx.label}: ${formatINR(ctx.parsed)}` } }
           }
         }
       });
     }
 
-    // Control Handlers
+    // SIP Control Handlers
     function setLumpsum(val) {
       state.lumpsum = val;
       syncInputsFromState();
@@ -1123,9 +2078,7 @@
 
     function toggleMilestoneFilter() {
       state.milestonesOnly = !state.milestonesOnly;
-      document.getElementById('filterMilestoneBtn').textContent = state.milestonesOnly
-        ? 'Show All Years'
-        : 'Show 5-Yr Milestones';
+      document.getElementById('filterMilestoneBtn').textContent = state.milestonesOnly ? 'Show All Years' : 'Show 5-Yr Milestones';
       renderLedger();
     }
 
@@ -1146,22 +2099,591 @@
       state.years = years;
       syncInputsFromState();
       calculateAndRender();
-      document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
-      showToast('Scenario loaded into calculator');
+      document.getElementById('sipTopAnchor').scrollIntoView({ behavior: 'smooth' });
+      showToast('Scenario loaded into Step-Up SIP Calculator');
     }
 
-    function resetDefaults() {
-      loadScenario(500000, 15000, 'pct', 10, 12, 6, 15);
+    // =========================================================================
+    // CALCULATOR B: INDIAN CTC TO IN-HAND SALARY ENGINE (FY 2026-27)
+    // =========================================================================
+    function getAnnualEmployerNps() {
+      return ctcState.npsFreq === 'mo' ? ctcState.npsVal * 12 : ctcState.npsVal;
+    }
+
+    function syncCtcInputsFromState() {
+      const ctcInp = document.getElementById('ctcInput');
+      const ctcSld = document.getElementById('ctcSlider');
+      ctcInp.value = ctcState.ctc;
+      ctcSld.value = Math.min(10000000, ctcState.ctc);
+      updateSliderProgress(ctcSld);
+
+      // Highlight active CTC quick chip
+      document.querySelectorAll('[data-ctc-chip]').forEach(btn => {
+        const isMatch = Number(btn.getAttribute('data-ctc-chip')) === ctcState.ctc;
+        btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+        btn.className = isMatch
+          ? 'min-h-[38px] rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 border border-emerald-400 transition'
+          : 'min-h-[38px] rounded-lg text-xs font-semibold subtle-box text-slate-200 hover:border-emerald-500 transition';
+      });
+
+      const basicInp = document.getElementById('basicPctInput');
+      const basicSld = document.getElementById('basicPctSlider');
+      basicInp.value = ctcState.basicPct;
+      basicSld.value = ctcState.basicPct;
+      updateSliderProgress(basicSld);
+
+      const varSlider = document.getElementById('varSlider');
+      const varInput = document.getElementById('varInput');
+      const varPctBtn = document.getElementById('varModePct');
+      const varAmtBtn = document.getElementById('varModeAmt');
+      const varPrefix = document.getElementById('varPrefix');
+      const varSuffix = document.getElementById('varSuffix');
+
+      if (ctcState.varMode === 'pct') {
+        varPctBtn.className = 'min-w-[26px] min-h-[24px] bg-emerald-500 text-slate-950 rounded transition';
+        varAmtBtn.className = 'min-w-[26px] min-h-[24px] text-slate-300 hover:text-white rounded transition';
+        varPctBtn.setAttribute('aria-pressed', 'true');
+        varAmtBtn.setAttribute('aria-pressed', 'false');
+        varPrefix.classList.add('hidden');
+        varSuffix.classList.remove('hidden');
+        varSlider.min = 0; varSlider.max = 40; varSlider.step = 1;
+        varInput.min = 0; varInput.max = 60; varInput.step = 1;
+      } else {
+        varAmtBtn.className = 'min-w-[26px] min-h-[24px] bg-emerald-500 text-slate-950 rounded transition';
+        varPctBtn.className = 'min-w-[26px] min-h-[24px] text-slate-300 hover:text-white rounded transition';
+        varAmtBtn.setAttribute('aria-pressed', 'true');
+        varPctBtn.setAttribute('aria-pressed', 'false');
+        varPrefix.classList.remove('hidden');
+        varSuffix.classList.add('hidden');
+        varSlider.min = 0; varSlider.max = 2000000; varSlider.step = 10000;
+        varInput.min = 0; varInput.max = 5000000; varInput.step = 10000;
+      }
+      varInput.value = ctcState.varVal;
+      varSlider.value = Math.min(Number(varSlider.max), ctcState.varVal);
+      updateSliderProgress(varSlider);
+      document.getElementById('varAnnualPayout').checked = ctcState.varAnnualPayout;
+
+      const pf12Btn = document.getElementById('pfRule12Btn');
+      const pfCapBtn = document.getElementById('pfRuleCapBtn');
+      pf12Btn.className = ctcState.pfRule === '12pct'
+        ? 'min-h-[32px] px-3 rounded-md bg-emerald-500 text-slate-950 transition'
+        : 'min-h-[32px] px-3 rounded-md text-slate-300 hover:text-white transition';
+      pfCapBtn.className = ctcState.pfRule === 'capped'
+        ? 'min-h-[32px] px-3 rounded-md bg-emerald-500 text-slate-950 transition'
+        : 'min-h-[32px] px-3 rounded-md text-slate-300 hover:text-white transition';
+      pf12Btn.setAttribute('aria-pressed', ctcState.pfRule === '12pct' ? 'true' : 'false');
+      pfCapBtn.setAttribute('aria-pressed', ctcState.pfRule === 'capped' ? 'true' : 'false');
+      document.getElementById('employerPfInCtc').checked = ctcState.employerPfInCtc;
+
+      const npsYrBtn = document.getElementById('npsFreqYr');
+      const npsMoBtn = document.getElementById('npsFreqMo');
+      npsYrBtn.className = ctcState.npsFreq === 'yr'
+        ? 'min-w-[30px] min-h-[26px] bg-emerald-500 text-slate-950 rounded transition'
+        : 'min-w-[30px] min-h-[26px] text-slate-300 hover:text-white rounded transition';
+      npsMoBtn.className = ctcState.npsFreq === 'mo'
+        ? 'min-w-[30px] min-h-[26px] bg-emerald-500 text-slate-950 rounded transition'
+        : 'min-w-[30px] min-h-[26px] text-slate-300 hover:text-white rounded transition';
+      npsYrBtn.setAttribute('aria-pressed', ctcState.npsFreq === 'yr' ? 'true' : 'false');
+      npsMoBtn.setAttribute('aria-pressed', ctcState.npsFreq === 'mo' ? 'true' : 'false');
+      document.getElementById('npsInput').value = ctcState.npsVal;
+      document.getElementById('ptInput').value = ctcState.ptMonthly;
+
+      const oldPanel = document.getElementById('oldRegimeDeductionsPanel');
+      const newRegBtn = document.getElementById('regimeNewBtn');
+      const oldRegBtn = document.getElementById('regimeOldBtn');
+      if (ctcState.regime === 'new') {
+        newRegBtn.className = 'px-3 py-1 rounded-md bg-emerald-500 text-slate-950 font-bold transition';
+        oldRegBtn.className = 'px-3 py-1 rounded-md text-slate-300 hover:text-white transition';
+        oldPanel.classList.add('hidden');
+      } else {
+        oldRegBtn.className = 'px-3 py-1 rounded-md bg-emerald-500 text-slate-950 font-bold transition';
+        newRegBtn.className = 'px-3 py-1 rounded-md text-slate-300 hover:text-white transition';
+        oldPanel.classList.remove('hidden');
+      }
+
+      document.getElementById('dedHraInput').value = ctcState.dedHra;
+      document.getElementById('ded80cInput').value = ctcState.ded80c;
+      document.getElementById('ded80dInput').value = ctcState.ded80d;
+      document.getElementById('ded80ccd1bInput').value = ctcState.ded80ccd1b;
+      document.getElementById('ded24bInput').value = ctcState.ded24b;
+    }
+
+    // FY 2026-27 Surcharge + Marginal Relief
+    function applySurchargeAndCess(slabTax, taxableIncome, regime) {
+      if (slabTax <= 0) return 0;
+      let surchargeRate = 0;
+      if (taxableIncome > 20000000) surchargeRate = 0.25;
+      else if (taxableIncome > 10000000) surchargeRate = 0.15;
+      else if (taxableIncome > 5000000) surchargeRate = 0.10;
+
+      let surcharge = slabTax * surchargeRate;
+      if (surchargeRate > 0) {
+        const threshold = taxableIncome > 20000000 ? 20000000 : (taxableIncome > 10000000 ? 10000000 : 5000000);
+        const taxAtThreshold = computeRawSlabTax(threshold, regime);
+        const prevRate = threshold === 20000000 ? 0.15 : (threshold === 10000000 ? 0.10 : 0);
+        const totalAtThreshold = taxAtThreshold * (1 + prevRate);
+        const maxAllowed = totalAtThreshold + (taxableIncome - threshold);
+        if (slabTax + surcharge > maxAllowed) {
+          surcharge = Math.max(0, maxAllowed - slabTax);
+        }
+      }
+      return (slabTax + surcharge) * 1.04;
+    }
+
+    function computeRawSlabTax(income, regime) {
+      if (regime === 'new') {
+        if (income <= 400000) return 0;
+        let tax = 0;
+        if (income > 400000) tax += Math.min(income - 400000, 400000) * 0.05;
+        if (income > 800000) tax += Math.min(income - 800000, 400000) * 0.10;
+        if (income > 1200000) tax += Math.min(income - 1200000, 400000) * 0.15;
+        if (income > 1600000) tax += Math.min(income - 1600000, 400000) * 0.20;
+        if (income > 2000000) tax += Math.min(income - 2000000, 400000) * 0.25;
+        if (income > 2400000) tax += (income - 2400000) * 0.30;
+        return tax;
+      } else {
+        if (income <= 250000) return 0;
+        let tax = 0;
+        if (income > 250000) tax += Math.min(income - 250000, 250000) * 0.05;
+        if (income > 500000) tax += Math.min(income - 500000, 500000) * 0.20;
+        if (income > 1000000) tax += (income - 1000000) * 0.30;
+        return tax;
+      }
+    }
+
+    function computeNewRegimeTaxFY26(taxableIncome) {
+      if (taxableIncome <= 1200000) return 0;
+      let slabTax = computeRawSlabTax(taxableIncome, 'new');
+      const excessOver12L = taxableIncome - 1200000;
+      if (slabTax > excessOver12L) {
+        slabTax = excessOver12L;
+      }
+      return applySurchargeAndCess(slabTax, taxableIncome, 'new');
+    }
+
+    function computeOldRegimeTaxFY26(taxableIncome) {
+      if (taxableIncome <= 500000) return 0;
+      const slabTax = computeRawSlabTax(taxableIncome, 'old');
+      return applySurchargeAndCess(slabTax, taxableIncome, 'old');
+    }
+
+    function calculateCtcAndRender() {
+      ctcState.varAnnualPayout = document.getElementById('varAnnualPayout').checked;
+      ctcState.employerPfInCtc = document.getElementById('employerPfInCtc').checked;
+
+      const ctc = ctcState.ctc;
+      const basicAnnual = ctc * (ctcState.basicPct / 100);
+      const variableAnnual = ctcState.varMode === 'pct'
+        ? ctc * (ctcState.varVal / 100)
+        : Math.min(ctc, ctcState.varVal);
+
+      const pfAnnualEach = ctcState.pfRule === '12pct'
+        ? basicAnnual * 0.12
+        : Math.min(basicAnnual * 0.12, 21600);
+
+      const employerPfAnnual = ctcState.employerPfInCtc ? pfAnnualEach : 0;
+      const employeePfAnnual = pfAnnualEach;
+      const employerNpsAnnual = getAnnualEmployerNps();
+      const ptAnnual = ctcState.ptMonthly * 12;
+
+      const combinedRetirals = employerPfAnnual + employerNpsAnnual;
+      const taxablePerquisiteExcess = Math.max(0, combinedRetirals - 750000);
+      const capWarn = document.getElementById('npsCapWarning');
+      if (taxablePerquisiteExcess > 0) {
+        capWarn.classList.remove('hidden');
+        document.getElementById('combinedRetiralVal').textContent = formatINR(combinedRetirals);
+      } else {
+        capWarn.classList.add('hidden');
+      }
+
+      const grossCashSalary = Math.max(0, ctc - employerPfAnnual - employerNpsAnnual);
+      const fixedGrossAnnual = Math.max(0, grossCashSalary - (ctcState.varAnnualPayout ? variableAnnual : 0));
+      const specialAllowanceAnnual = Math.max(0, grossCashSalary - basicAnnual - variableAnnual);
+
+      const eligibleNpsNew = Math.min(employerNpsAnnual, basicAnnual * 0.14);
+      const taxableNew = Math.max(0, grossCashSalary + taxablePerquisiteExcess - 75000 - eligibleNpsNew);
+      const taxNew = computeNewRegimeTaxFY26(taxableNew);
+
+      const eligibleNpsOld = Math.min(employerNpsAnnual, basicAnnual * 0.10);
+      const totalOldChapter6A = Math.min(150000, ctcState.ded80c) + ctcState.ded80d + Math.min(50000, ctcState.ded80ccd1b) + Math.min(200000, ctcState.ded24b);
+      const taxableOld = Math.max(0, grossCashSalary + taxablePerquisiteExcess - 50000 - ptAnnual - ctcState.dedHra - eligibleNpsOld - totalOldChapter6A);
+      const taxOld = computeOldRegimeTaxFY26(taxableOld);
+
+      document.getElementById('totalOldDedBadge').textContent = 'Total: ' + formatINR(ctcState.dedHra + totalOldChapter6A);
+
+      const activeTax = ctcState.regime === 'new' ? taxNew : taxOld;
+      const activeTaxable = ctcState.regime === 'new' ? taxableNew : taxableOld;
+
+      const diff = taxOld - taxNew;
+      const savingsBadge = document.getElementById('regimeSavingsBadge');
+      if (Math.abs(diff) < 100) {
+        savingsBadge.textContent = 'New & Old Regimes result in equal tax';
+      } else if (diff > 0) {
+        savingsBadge.textContent = `New Regime saves ${formatINR(diff)}/yr vs Old`;
+      } else {
+        savingsBadge.textContent = `Old Regime saves ${formatINR(Math.abs(diff))}/yr vs New`;
+      }
+
+      const annualNetInHand = Math.max(0, grossCashSalary - employeePfAnnual - ptAnnual - activeTax);
+      const fixedAnnualNet = Math.max(0, fixedGrossAnnual - employeePfAnnual - ptAnnual - activeTax);
+      const monthlyNetInHand = fixedAnnualNet / 12;
+      lastCtcMonthlyInHand = monthlyNetInHand;
+
+      document.getElementById('ctcWords').textContent = formatCompactINR(ctc);
+      document.getElementById('basicAnnualLabel').textContent = `Basic: ${formatINR(basicAnnual)}/yr`;
+      document.getElementById('varAnnualLabel').textContent = `${formatINR(variableAnnual)}/yr`;
+      document.getElementById('pfAmountPreview').textContent = `${formatINR(pfAnnualEach / 12)}/mo each`;
+
+      document.getElementById('ctcMonthlyInHand').textContent = formatINR(monthlyNetInHand);
+      document.getElementById('ctcMonthlySubnote').textContent = ctcState.varAnnualPayout && variableAnnual > 0
+        ? `Excludes ${formatINR(variableAnnual)} annual bonus paid at year-end`
+        : 'Fixed monthly cash credit after PF, PT & TDS';
+      document.getElementById('ctcAnnualInHand').textContent = formatINR(annualNetInHand);
+      document.getElementById('ctcTakeHomePct').textContent = `${((annualNetInHand / Math.max(1, ctc)) * 100).toFixed(1)}% of Annual CTC`;
+
+      const totalRetiralWealth = employerPfAnnual + employeePfAnnual + employerNpsAnnual;
+      document.getElementById('ctcKpiTaxable').textContent = formatCompactINR(activeTaxable);
+      document.getElementById('ctcKpiTax').textContent = formatCompactINR(activeTax);
+      document.getElementById('ctcKpiRetirals').textContent = formatCompactINR(totalRetiralWealth);
+      document.getElementById('ctcKpiEffTaxRate').textContent = `${((activeTax / Math.max(1, grossCashSalary)) * 100).toFixed(1)}%`;
+
+      const suggestedSip = Math.max(500, Math.round((monthlyNetInHand * 0.20) / 500) * 500);
+      document.getElementById('bridgeSipAmountLabel').textContent = `${formatINR(suggestedSip)}/mo`;
+
+      const totalTaxAndPt = activeTax + ptAnnual;
+      const denom = Math.max(1, annualNetInHand + totalRetiralWealth + totalTaxAndPt);
+      const pInHand = ((annualNetInHand / denom) * 100).toFixed(1);
+      const pRetiral = ((totalRetiralWealth / denom) * 100).toFixed(1);
+      const pTax = ((totalTaxAndPt / denom) * 100).toFixed(1);
+
+      document.getElementById('ctcBarInHand').style.width = pInHand + '%';
+      document.getElementById('ctcBarRetirals').style.width = pRetiral + '%';
+      document.getElementById('ctcBarTax').style.width = pTax + '%';
+
+      document.getElementById('ctcLegendInHand').textContent = formatINR(annualNetInHand);
+      document.getElementById('ctcLegendInHandPct').textContent = `${pInHand}% of total package`;
+      document.getElementById('ctcLegendRetirals').textContent = formatINR(totalRetiralWealth);
+      document.getElementById('ctcLegendRetiralsPct').textContent = `${pRetiral}% forced retirement savings`;
+      document.getElementById('ctcLegendTax').textContent = formatINR(totalTaxAndPt);
+      document.getElementById('ctcLegendTaxPct').textContent = `${pTax}% income & prof. tax`;
+
+      ctcPayslipRows = [
+        { label: 'Basic Salary', monthly: basicAnnual / 12, annual: basicAnnual, type: 'earn' },
+        { label: 'HRA & Special Allowances', monthly: specialAllowanceAnnual / 12, annual: specialAllowanceAnnual, type: 'earn' },
+        { label: ctcState.varAnnualPayout ? 'Performance Variable (Annual Payout)' : 'Performance Variable (Monthly)', monthly: ctcState.varAnnualPayout ? 0 : variableAnnual / 12, annual: variableAnnual, type: 'earn' },
+        { label: 'Gross Cash Salary', monthly: fixedGrossAnnual / 12, annual: grossCashSalary, type: 'sub' },
+        { label: 'Employer EPF Contribution (in CTC)', monthly: employerPfAnnual / 12, annual: employerPfAnnual, type: 'ret' },
+        { label: 'Employer NPS u/s 80CCD(2)', monthly: employerNpsAnnual / 12, annual: employerNpsAnnual, type: 'ret' },
+        { label: 'Employee EPF Deduction', monthly: -employeePfAnnual / 12, annual: -employeePfAnnual, type: 'ded' },
+        { label: 'Professional Tax', monthly: -ctcState.ptMonthly, annual: -ptAnnual, type: 'ded' },
+        { label: `Income Tax TDS (${ctcState.regime === 'new' ? 'New Regime' : 'Old Regime'})`, monthly: -activeTax / 12, annual: -activeTax, type: 'ded' },
+        { label: 'Net In-Hand Take-Home Salary', monthly: monthlyNetInHand, annual: annualNetInHand, type: 'net' }
+      ];
+
+      document.getElementById('ctcPayslipBody').innerHTML = ctcPayslipRows.map(r => {
+        if (r.type === 'sub') {
+          return `<tr class="bg-slate-50 dark:bg-slate-800/60 font-semibold"><td class="py-2.5 px-3">${r.label}</td><td class="py-2.5 px-3 text-right">${formatINR(r.monthly)}</td><td class="py-2.5 px-3 text-right">${formatINR(r.annual)}</td></tr>`;
+        }
+        if (r.type === 'net') {
+          return `<tr class="bg-emerald-50/80 dark:bg-emerald-950/50 font-extrabold text-emerald-700 dark:text-emerald-300"><td class="py-3 px-3">${r.label}</td><td class="py-3 px-3 text-right">${formatINR(r.monthly)}</td><td class="py-3 px-3 text-right">${formatINR(r.annual)}</td></tr>`;
+        }
+        const valClass = r.type === 'ded' ? 'text-rose-600 dark:text-rose-400' : (r.type === 'ret' ? 'text-indigo-600 dark:text-indigo-400' : '');
+        return `<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="py-2 px-3">${r.label}</td><td class="py-2 px-3 text-right ${valClass}">${formatINR(r.monthly)}</td><td class="py-2 px-3 text-right ${valClass}">${formatINR(r.annual)}</td></tr>`;
+      }).join('');
+
+      evaluateCtcRestructuring({
+        ctc,
+        basicAnnual,
+        variableAnnual,
+        employerPfAnnual,
+        employeePfAnnual,
+        employerNpsAnnual,
+        ptAnnual,
+        activeTax,
+        taxNew,
+        taxOld
+      });
+
+      renderCtcChart(annualNetInHand, totalRetiralWealth, totalTaxAndPt);
+      syncURL();
+    }
+
+    // Dynamic CTC Restructuring & Tax Optimization Engine (FY 2026-27)
+    function evaluateCtcRestructuring(ctx) {
+      const suggestionsEl = document.getElementById('ctcRestructureSuggestions');
+      const badgeEl = document.getElementById('optPotentialSavingsBadge');
+      const applyBtn = document.getElementById('applyOptimalCtcBtn');
+      if (!suggestionsEl || !badgeEl || !applyBtn) return;
+
+      const suggestions = [];
+      let optimalRegime = ctx.taxNew <= ctx.taxOld ? 'new' : 'old';
+      let optimalBasicPct = ctcState.basicPct;
+      let optimalPfRule = ctcState.pfRule;
+
+      // 1. Regime Switch Check
+      const regimeTaxDiff = Math.abs(ctx.taxOld - ctx.taxNew);
+      if (ctcState.regime === 'old' && ctx.taxNew < ctx.taxOld - 100) {
+        suggestions.push({
+          title: 'Switch to New Tax Regime (FY 2026-27)',
+          saving: ctx.taxOld - ctx.taxNew,
+          tag: 'Direct Tax Saving',
+          desc: `Your current Old Regime deductions do not beat the New Regime's ₹12L Section 87A rebate and wider slabs. Switching saves ${formatINR(ctx.taxOld - ctx.taxNew)}/yr immediately.`
+        });
+      } else if (ctcState.regime === 'new' && ctx.taxOld < ctx.taxNew - 100) {
+        suggestions.push({
+          title: 'Switch to Old Tax Regime',
+          saving: ctx.taxNew - ctx.taxOld,
+          tag: 'Direct Tax Saving',
+          desc: `Your high HRA, 80C, 80D, and Home Loan deductions save ${formatINR(ctx.taxNew - ctx.taxOld)}/yr under the Old Regime compared to the New Regime.`
+        });
+      }
+
+      // 2. Basic Salary % Optimization for Employer NPS Headroom (if CTC >= 13.5L and tax > 0)
+      if (optimalRegime === 'new' && ctx.activeTax > 0 && ctcState.basicPct < 50 && ctx.ctc >= 1350000) {
+        optimalBasicPct = 50;
+      }
+
+      // 3. Employer NPS u/s 80CCD(2) Optimization (up to 14% of Basic in New Regime, 10% in Old, capped by ₹7.5L combined retiral limit)
+      const optBasicAnnual = ctx.ctc * (optimalBasicPct / 100);
+      const optPfEach = optimalPfRule === '12pct' ? optBasicAnnual * 0.12 : Math.min(optBasicAnnual * 0.12, 21600);
+      const optEmployerPf = ctcState.employerPfInCtc ? optPfEach : 0;
+      const maxStatutoryNpsRate = optimalRegime === 'new' ? 0.14 : 0.10;
+      const maxRateNps = optBasicAnnual * maxStatutoryNpsRate;
+      const remaining75LCap = Math.max(0, 750000 - optEmployerPf);
+      const optimalNpsAnnual = Math.round(Math.min(maxRateNps, remaining75LCap));
+
+      // Compute exact tax under optimal structure
+      const optGrossCash = Math.max(0, ctx.ctc - optEmployerPf - optimalNpsAnnual);
+      const optPerqExcess = Math.max(0, (optEmployerPf + optimalNpsAnnual) - 750000);
+      let optimalTax = 0;
+      if (optimalRegime === 'new') {
+        const optTaxableNew = Math.max(0, optGrossCash + optPerqExcess - 75000 - Math.min(optimalNpsAnnual, optBasicAnnual * 0.14));
+        optimalTax = computeNewRegimeTaxFY26(optTaxableNew);
+      } else {
+        const totalOldChapter6A = Math.min(150000, ctcState.ded80c) + ctcState.ded80d + Math.min(50000, ctcState.ded80ccd1b) + Math.min(200000, ctcState.ded24b);
+        const optTaxableOld = Math.max(0, optGrossCash + optPerqExcess - 50000 - ctx.ptAnnual - ctcState.dedHra - Math.min(optimalNpsAnnual, optBasicAnnual * 0.10) - totalOldChapter6A);
+        optimalTax = computeOldRegimeTaxFY26(optTaxableOld);
+      }
+
+      const totalTaxSaved = Math.max(0, Math.round(ctx.activeTax - optimalTax));
+
+      if (optimalNpsAnnual > ctx.employerNpsAnnual + 1000 && totalTaxSaved > 100) {
+        const npsTaxGain = Math.max(0, totalTaxSaved - (ctcState.regime !== optimalRegime ? regimeTaxDiff : 0));
+        suggestions.push({
+          title: `Allocate ${formatINR(optimalNpsAnnual)}/yr to Employer NPS u/s 80CCD(2)`,
+          saving: npsTaxGain > 0 ? npsTaxGain : totalTaxSaved,
+          tag: optimalRegime === 'new' ? '14% of Basic Deduction' : '10% of Basic Deduction',
+          desc: `Carving out ${formatINR(Math.round(optimalNpsAnnual / 12))}/mo from Special Allowance into Tier-I Corporate NPS cuts taxable salary while staying inside the ₹7.5L tax-free retiral limit.`
+        });
+      }
+
+      // 4. EPF Cash-Flow Optimization Advice (12% of Basic vs ₹1,800/mo Statutory Cap)
+      if (ctcState.pfRule === '12pct' && ctx.basicAnnual > 180000) {
+        const extraMonthlyCash = Math.round(((ctx.basicAnnual * 0.12) - 21600) * 2 / 12);
+        suggestions.push({
+          title: 'Optional: Switch EPF to ₹1,800/mo Statutory Cap for Higher Cash Flow',
+          saving: 0,
+          cashBoost: extraMonthlyCash,
+          tag: 'Liquidity Lever',
+          desc: `Capping EPF at ₹1,800/mo unlocks +${formatINR(extraMonthlyCash)}/mo in immediate cash flow (note: Employer PF portion becomes taxable Special Allowance, so keep 12% EPF if you prefer tax-free debt compounding).`
+        });
+      }
+
+      // 5. Section 87A Near-Threshold Alert (₹12L – ₹13.75L CTC band)
+      if (optimalRegime === 'new' && ctx.activeTax > 0 && ctx.activeTax <= 35000) {
+        suggestions.push({
+          title: 'Zero-Tax Zone Opportunity (Section 87A ₹12L Limit)',
+          saving: Math.round(ctx.activeTax),
+          tag: 'Zero-Tax Threshold',
+          desc: `Your taxable income is just above ₹12,00,000. Routing a small portion of Special Allowance into Employer NPS u/s 80CCD(2) or tax-free reimbursements (telephone/books/conveyance) drops your income tax to ₹0.`
+        });
+      }
+
+      optimalCtcRecommendation = {
+        regime: optimalRegime,
+        basicPct: optimalBasicPct,
+        pfRule: optimalPfRule,
+        npsAnnual: optimalNpsAnnual
+      };
+
+      if (totalTaxSaved > 100) {
+        badgeEl.textContent = `Save ${formatINR(totalTaxSaved)}/yr in Tax`;
+        badgeEl.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-950 text-emerald-300 border border-emerald-600/80 tabular-nums';
+        applyBtn.classList.remove('hidden');
+      } else {
+        badgeEl.textContent = ctx.activeTax === 0 ? 'Already at ₹0 Tax' : 'Tax Structure Optimized';
+        badgeEl.className = 'px-2.5 py-1 rounded-full text-xs font-semibold subtle-box text-slate-300 tabular-nums';
+        applyBtn.classList.add('hidden');
+      }
+
+      if (suggestions.length === 0) {
+        suggestionsEl.innerHTML = `
+          <div class="p-3.5 rounded-xl subtle-box flex items-center justify-between gap-3">
+            <div class="text-xs text-slate-300 leading-relaxed">
+              <strong class="text-emerald-400">Well-Structured CTC:</strong> Your current salary structure is already tax-efficient under FY 2026-27 rules with ${ctx.activeTax === 0 ? 'zero income tax liability' : 'maximum eligible retiral deductions applied'}.
+            </div>
+          </div>
+        `;
+      } else {
+        suggestionsEl.innerHTML = suggestions.map(s => `
+          <div class="p-3.5 rounded-xl subtle-box space-y-1">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs font-bold text-slate-100">${s.title}</div>
+              <span class="px-2 py-0.5 rounded text-[11px] font-bold ${s.saving > 0 ? 'bg-emerald-950 text-emerald-300 border border-emerald-700/60' : 'bg-slate-800 text-slate-300'} tabular-nums">
+                ${s.saving > 0 ? 'Saves ' + formatINR(s.saving) + '/yr' : (s.cashBoost ? '+' + formatINR(s.cashBoost) + '/mo Cash' : s.tag)}
+              </span>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed">${s.desc}</p>
+          </div>
+        `).join('');
+      }
+    }
+
+    function applyOptimalCtcStructure() {
+      if (!optimalCtcRecommendation) return;
+      ctcState.regime = optimalCtcRecommendation.regime;
+      ctcState.basicPct = optimalCtcRecommendation.basicPct;
+      ctcState.pfRule = optimalCtcRecommendation.pfRule;
+      ctcState.npsFreq = 'yr';
+      ctcState.npsVal = optimalCtcRecommendation.npsAnnual;
+      syncCtcInputsFromState();
+      calculateCtcAndRender();
+      showToast('Optimal tax-saving CTC structure applied!');
+    }
+
+    function renderCtcChart(inHand, retirals, tax) {
+      if (typeof Chart === 'undefined') return;
+      const ctx = document.getElementById('ctcDonutChart').getContext('2d');
+      if (ctcDonutChartInstance) ctcDonutChartInstance.destroy();
+
+      ctcDonutChartInstance = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Net In-Hand', 'EPF + NPS', 'Income & Prof. Tax'],
+          datasets: [{
+            data: [Math.round(inHand), Math.round(retirals), Math.round(tax)],
+            backgroundColor: ['#10b981', '#4f46e5', '#f43f5e'],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '68%',
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: c => `${c.label}: ${formatINR(c.parsed)}` } }
+          }
+        }
+      });
+    }
+
+    // CTC Control Handlers & Worked Scenarios
+    function setCtcAmount(val) {
+      ctcState.ctc = val;
+      syncCtcInputsFromState();
+      calculateCtcAndRender();
+    }
+
+    function setCtcRegime(regime) {
+      ctcState.regime = regime;
+      syncCtcInputsFromState();
+      calculateCtcAndRender();
+    }
+
+    function setCtcVarMode(mode) {
+      if (ctcState.varMode === mode) return;
+      ctcState.varMode = mode;
+      ctcState.varVal = mode === 'pct' ? 10 : Math.round(ctcState.ctc * 0.10);
+      syncCtcInputsFromState();
+      calculateCtcAndRender();
+    }
+
+    function setCtcPfRule(rule) {
+      ctcState.pfRule = rule;
+      syncCtcInputsFromState();
+      calculateCtcAndRender();
+    }
+
+    function setCtcNpsFreq(freq) {
+      if (ctcState.npsFreq === freq) return;
+      ctcState.npsVal = freq === 'mo' ? Math.round(ctcState.npsVal / 12) : Math.round(ctcState.npsVal * 12);
+      ctcState.npsFreq = freq;
+      syncCtcInputsFromState();
+      calculateCtcAndRender();
+    }
+
+    function setNpsPresetPct(pct) {
+      const basicAnnual = ctcState.ctc * (ctcState.basicPct / 100);
+      const npsAnnual = Math.round(basicAnnual * (pct / 100));
+      ctcState.npsVal = ctcState.npsFreq === 'mo' ? Math.round(npsAnnual / 12) : npsAnnual;
+      syncCtcInputsFromState();
+      calculateCtcAndRender();
+    }
+
+    function loadCtcScenario(ctc, basicPct, varMode, varVal, varAnnual, pfRule, empPfInCtc, npsYr, ptMonthly, regime) {
+      ctcState.ctc = ctc;
+      ctcState.basicPct = basicPct;
+      ctcState.varMode = varMode;
+      ctcState.varVal = varVal;
+      ctcState.varAnnualPayout = varAnnual;
+      ctcState.pfRule = pfRule;
+      ctcState.employerPfInCtc = empPfInCtc;
+      ctcState.npsFreq = 'yr';
+      ctcState.npsVal = npsYr;
+      ctcState.ptMonthly = ptMonthly;
+      ctcState.regime = regime;
+      syncCtcInputsFromState();
+      calculateCtcAndRender();
+      document.getElementById('ctcTopAnchor').scrollIntoView({ behavior: 'smooth' });
+      showToast('Salary package loaded into CTC Calculator');
+    }
+
+    function bridgeToSipCalculator() {
+      const suggestedSip = Math.max(500, Math.round((lastCtcMonthlyInHand * 0.20) / 500) * 500);
+      state.sip = suggestedSip;
+      state.stepMode = 'pct';
+      state.stepVal = 10;
+      syncInputsFromState();
+      navigatePrimary('sip');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast(`Transferred ${formatINR(suggestedSip)}/mo (20% of take-home) to Step-Up SIP!`);
+    }
+
+    function exportCtcCSV() {
+      const headers = ['Salary Component', 'Monthly (INR)', 'Annual (INR)'];
+      const lines = [headers.join(',')];
+      ctcPayslipRows.forEach(r => {
+        lines.push([`"${r.label}"`, Math.round(r.monthly), Math.round(r.annual)].join(','));
+      });
+      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `CTC_InHand_Payslip_${Math.round(ctcState.ctc / 100000)}LPA.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('CTC Payslip CSV downloaded!');
+    }
+
+    // Shared Reset, Share Popover & Modals
+    function resetActiveDefaults() {
+      if (activeTool === 'sip') {
+        loadScenario(500000, 15000, 'pct', 10, 12, 6, 15);
+      } else {
+        ctcState = {
+          ctc: 1800000, basicPct: 40, varMode: 'pct', varVal: 10, varAnnualPayout: true,
+          pfRule: '12pct', employerPfInCtc: true, npsFreq: 'yr', npsVal: 0, ptMonthly: 200,
+          regime: 'new', dedHra: 0, ded80c: 150000, ded80d: 25000, ded80ccd1b: 0, ded24b: 0
+        };
+        syncCtcInputsFromState();
+        calculateCtcAndRender();
+      }
       toggleSharePopover(false);
     }
 
-    function toggleTheme() {
-      state.theme = state.theme === 'dark' ? 'light' : 'dark';
-      syncInputsFromState();
-      calculateAndRender();
-    }
-
-    // Share Popover & Clipboard
     function toggleSharePopover(force) {
       const pop = document.getElementById('sharePopover');
       const show = typeof force === 'boolean' ? force : pop.classList.contains('hidden');
@@ -1184,7 +2706,6 @@
       }
     }
 
-    // UTF-8 CSV Export
     function exportCSV() {
       const headers = ['Year', 'Monthly SIP (INR)', 'Total Invested (INR)', 'Nominal Maturity Value (INR)', 'Inflation-Adjusted Value (INR)'];
       const lines = [headers.join(',')];
@@ -1209,61 +2730,135 @@
       showToast('Wealth schedule CSV downloaded!');
     }
 
-    // Modals & Forms
     function openModal(id) {
       document.getElementById(id).classList.remove('hidden');
     }
+
     function closeModal(id) {
       document.getElementById(id).classList.add('hidden');
     }
+
     function handleLeadSubmit(e) {
       e.preventDefault();
       closeModal('leadModal');
       exportCSV();
       showToast('Plan saved & CSV schedule downloaded!');
     }
+
     function handleContactSubmit(e) {
       e.preventDefault();
       closeModal('contactModal');
       showToast('Thank you! Your message has been received.');
     }
 
-    // Bind Input & Slider Pairs
-    function bindPair(inputId, sliderId, key, min, max) {
+    // Bind Input & Slider Pairs with WCAG Blur Clamping & Progress Fill
+    function bindPair(inputId, sliderId, targetState, key, min, max, renderFn) {
       const inp = document.getElementById(inputId);
       const sld = document.getElementById(sliderId);
+      const group = inp.closest('.wcag-input-group');
+
       inp.addEventListener('input', () => {
-        let v = Number(inp.value);
-        if (!isNaN(v)) {
-          v = Math.min(max, Math.max(min, v));
-          state[key] = v;
-          sld.value = Math.min(Number(sld.max), v);
-          calculateAndRender();
+        if (inp.value === '') return; // Allow clearing field while typing
+        const raw = Number(inp.value);
+        if (!isNaN(raw)) {
+          const clamped = Math.min(max, Math.max(min, raw));
+          targetState[key] = clamped;
+          sld.value = Math.min(Number(sld.max), clamped);
+          updateSliderProgress(sld);
+          if (group) group.classList.toggle('is-clamped', raw < min || raw > max);
+          renderFn();
         }
       });
+
+      inp.addEventListener('blur', () => {
+        const raw = Number(inp.value);
+        const clamped = isNaN(raw) || inp.value === '' ? min : Math.min(max, Math.max(min, raw));
+        targetState[key] = clamped;
+        inp.value = clamped;
+        sld.value = Math.min(Number(sld.max), clamped);
+        updateSliderProgress(sld);
+        if (group) group.classList.remove('is-clamped');
+        if (targetState === state) syncInputsFromState();
+        else syncCtcInputsFromState();
+        renderFn();
+      });
+
       sld.addEventListener('input', () => {
         const v = Number(sld.value);
-        state[key] = v;
+        targetState[key] = v;
         inp.value = v;
-        calculateAndRender();
+        updateSliderProgress(sld);
+        if (group) group.classList.remove('is-clamped');
+        if (targetState === state) syncInputsFromState();
+        else syncCtcInputsFromState();
+        renderFn();
+      });
+    }
+
+    function bindSingleInput(inputId, targetState, key, min, max, renderFn) {
+      const inp = document.getElementById(inputId);
+      const group = inp.closest('.wcag-input-group');
+
+      inp.addEventListener('input', () => {
+        if (inp.value === '') return;
+        const raw = Number(inp.value);
+        if (!isNaN(raw)) {
+          const clamped = Math.min(max, Math.max(min, raw));
+          targetState[key] = clamped;
+          if (group) group.classList.toggle('is-clamped', raw < min || raw > max);
+          renderFn();
+        }
+      });
+
+      inp.addEventListener('blur', () => {
+        const raw = Number(inp.value);
+        const clamped = isNaN(raw) || inp.value === '' ? min : Math.min(max, Math.max(min, raw));
+        targetState[key] = clamped;
+        inp.value = clamped;
+        if (group) group.classList.remove('is-clamped');
+        renderFn();
       });
     }
 
     window.addEventListener('DOMContentLoaded', () => {
       hydrateFromURL();
+      setColorPalette(activePalette);
       syncInputsFromState();
+      syncCtcInputsFromState();
 
-      bindPair('lumpsumInput', 'lumpsumSlider', 'lumpsum', 0, 5000000);
-      bindPair('sipInput', 'sipSlider', 'sip', 500, 500000);
-      bindPair('stepInput', 'stepSlider', 'stepVal', 0, 100000);
-      bindPair('rateInput', 'rateSlider', 'rate', 1, 30);
-      bindPair('infInput', 'infSlider', 'inf', 0, 15);
-      bindPair('yearsInput', 'yearsSlider', 'years', 1, 40);
+      // Bind SIP Calculator Controls
+      bindPair('lumpsumInput', 'lumpsumSlider', state, 'lumpsum', 0, 5000000, calculateAndRender);
+      bindPair('sipInput', 'sipSlider', state, 'sip', 500, 500000, calculateAndRender);
+      bindPair('stepInput', 'stepSlider', state, 'stepVal', 0, 100000, calculateAndRender);
+      bindPair('rateInput', 'rateSlider', state, 'rate', 1, 30, calculateAndRender);
+      bindPair('infInput', 'infSlider', state, 'inf', 0, 15, calculateAndRender);
+      bindPair('yearsInput', 'yearsSlider', state, 'years', 1, 40, calculateAndRender);
 
-      calculateAndRender();
+      // Bind CTC Calculator Controls
+      bindPair('ctcInput', 'ctcSlider', ctcState, 'ctc', 300000, 15000000, calculateCtcAndRender);
+      bindPair('basicPctInput', 'basicPctSlider', ctcState, 'basicPct', 30, 60, calculateCtcAndRender);
+      bindPair('varInput', 'varSlider', ctcState, 'varVal', 0, 5000000, calculateCtcAndRender);
+      bindSingleInput('npsInput', ctcState, 'npsVal', 0, 2500000, calculateCtcAndRender);
+      bindSingleInput('ptInput', ctcState, 'ptMonthly', 0, 500, calculateCtcAndRender);
+      bindSingleInput('dedHraInput', ctcState, 'dedHra', 0, 2000000, calculateCtcAndRender);
+      bindSingleInput('ded80cInput', ctcState, 'ded80c', 0, 150000, calculateCtcAndRender);
+      bindSingleInput('ded80dInput', ctcState, 'ded80d', 0, 100000, calculateCtcAndRender);
+      bindSingleInput('ded80ccd1bInput', ctcState, 'ded80ccd1b', 0, 50000, calculateCtcAndRender);
+      bindSingleInput('ded24bInput', ctcState, 'ded24b', 0, 200000, calculateCtcAndRender);
+
+      if (primaryView === 'about') {
+        navigatePrimary('about');
+      } else {
+        navigatePrimary(activeTool);
+      }
     });
 
-    window.addEventListener('load', calculateAndRender);
+    window.addEventListener('load', () => {
+      if (primaryView === 'calculators') {
+        if (activeTool === 'sip') calculateAndRender();
+        else calculateCtcAndRender();
+      }
+    });
   </script>
 </body>
 </html>
